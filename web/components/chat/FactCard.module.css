@@ -1,0 +1,115 @@
+.card {
+  --arrive-scale: var(--from-scale);
+  overflow: hidden;
+  padding: 40px 42px 34px;
+  border-radius: 40px;
+  transform-origin: 100% 0;
+}
+
+.card:dir(rtl) {
+  transform-origin: 0 0;
+}
+
+/* The star hangs over the corner of a verified fact. */
+.star {
+  position: absolute;
+  top: -132px;
+  inset-inline-end: -124px;
+  width: 430px;
+  height: 430px;
+}
+
+.answer {
+  --delay: 0.1s;
+  position: relative;
+}
+
+.answer h2 {
+  margin: 0;
+  padding-inline-end: 200px;
+  font-size: clamp(34px, 5vw, 60px);
+  font-weight: 280;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.card[dir="rtl"] h2 {
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.answer p {
+  max-width: 62ch;
+  margin: 0;
+  padding-inline-end: 60px;
+  font-size: 18px;
+  line-height: 1.6;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.answer h2 + p {
+  margin-top: 20px;
+}
+
+.details {
+  --delay: 0.18s;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 48px;
+  margin: 30px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.details dt {
+  margin-bottom: 3px;
+  font-size: 15px;
+  color: var(--text-soft);
+}
+
+.details dd {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.details a {
+  border-radius: 4px;
+  color: inherit;
+  text-decoration-color: rgb(186 210 255 / 0.6);
+  text-underline-offset: 6px;
+}
+
+.details a:hover {
+  text-decoration-color: currentColor;
+}
+
+@media (max-width: 860px) {
+  .card {
+    padding: 28px 24px 26px;
+    border-radius: 34px;
+  }
+
+  .star {
+    top: -78px;
+    inset-inline-end: -84px;
+    width: 250px;
+    height: 250px;
+  }
+
+  .answer h2 {
+    padding-inline-end: 78px;
+  }
+
+  .answer p {
+    padding-inline-end: 0;
+    font-size: 17px;
+  }
+
+  .details {
+    gap: 16px 32px;
+  }
+}

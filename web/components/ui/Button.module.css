@@ -1,0 +1,72 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 46px;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 23px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 400;
+  transition:
+    transform 0.16s var(--ease-out),
+    background-color 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.round {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.tint {
+  background-color: rgb(128 164 240 / 0.17);
+  box-shadow: inset 0 0 0 1px rgb(196 216 255 / 0.2);
+}
+
+.primary {
+  background-color: #cb0d2c;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.32),
+    0 8px 20px rgb(2 6 22 / 0.4);
+  font-weight: 500;
+}
+
+.plain {
+  background-color: transparent;
+}
+
+.button[aria-pressed="true"] {
+  background-color: #fff;
+  color: var(--navy);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tint:hover:enabled:not([aria-pressed="true"]) {
+    background-color: rgb(148 182 255 / 0.3);
+  }
+
+  .primary:hover:enabled {
+    background-color: #e0193a;
+  }
+
+  .plain:hover:enabled {
+    background-color: rgb(150 184 255 / 0.18);
+  }
+}

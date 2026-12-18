@@ -1,0 +1,50 @@
+.questions {
+  --delay: 0.14s;
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 8px;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 16px clamp(16px, 4vh, 44px);
+  list-style: none;
+}
+
+.questions button {
+  min-height: 46px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 23px;
+  background: none;
+  color: var(--text-soft);
+  font-size: 16px;
+  line-height: 1.4;
+  transition:
+    transform 0.16s var(--ease-out),
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.questions button:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .questions button:hover {
+    background: rgb(150 184 255 / 0.16);
+    color: #fff;
+  }
+}
+
+@media (max-width: 560px) {
+  .questions {
+    justify-content: flex-start;
+    gap: 0;
+  }
+
+  .questions button {
+    min-height: 44px;
+    padding: 6px 12px;
+  }
+}

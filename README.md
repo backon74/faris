@@ -20,6 +20,7 @@ This is our capstone project (COSC 499A/B) at the American University of Bahrain
 | `backend/` | FastAPI backend: answering pipeline, API, database access |
 | `web/` | Next.js web app and admin dashboard |
 | `mobile/` | React Native (Expo) app for Android and iOS |
+| `shared/` | TypeScript shared by the web and mobile apps: API types, interface text, mascot states |
 | `data/` | Source list, data loading scripts and the knowledge base build |
 | `docs/` | Design documents, meeting log and report figures |
 
@@ -48,7 +49,9 @@ This is our capstone project (COSC 499A/B) at the American University of Bahrain
 
 ## Setup
 
-Setup instructions will be added as each part of the system is built.
+- **Web app:** see [web/README.md](web/README.md). It runs on mock data, with no keys needed.
+
+Instructions for the other parts will be added as they are built.
 
 ## Team
 
