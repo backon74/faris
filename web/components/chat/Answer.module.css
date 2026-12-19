@@ -178,6 +178,10 @@
   color: var(--text-soft);
 }
 
+.sources .englishSource {
+  margin-top: 2px;
+}
+
 .referral dl {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
