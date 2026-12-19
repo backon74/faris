@@ -7,7 +7,7 @@ import anthropic
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import chat, health
+from app.api import chat, health, me, ratings
 from app.config import Config, get_config
 from app.pipeline.answer import Pipeline
 from app.pipeline.generator import AnswerGenerator
@@ -58,6 +58,8 @@ def create_app(
     )
     app.include_router(health.router, prefix=API_PREFIX)
     app.include_router(chat.router, prefix=API_PREFIX)
+    app.include_router(ratings.router, prefix=API_PREFIX)
+    app.include_router(me.router, prefix=API_PREFIX)
     return app
 
 
