@@ -14,6 +14,11 @@ export interface ChatRequest {
 }
 
 export interface Source {
+  /** "P3" for the marker [P3] on the rag path; null for a fact. */
+  ref: string | null;
+  kind: "passage" | "fact";
+  /** Passage id or fact id. */
+  id: string;
   title: string;
   url: string;
   /** YYYY-MM-DD */
@@ -36,9 +41,14 @@ export interface Referral {
 
 export interface ChatFinal {
   log_id: string;
+  /** The conversation this answer was saved in; null for guests. */
+  conversation_id: string | null;
   path: AnswerPath;
   language: AnswerLanguage;
+  /** On the fact path, the fact's sentence(s) without the headline. */
   answer: string;
+  /** The fact's short value (fact path only), null otherwise. */
+  headline: string | null;
   sources: Source[];
   followup: Followup | null;
   referral: Referral | null;
@@ -88,17 +98,21 @@ export interface ProfileRequest extends ProfileFields {
   consent?: true;
 }
 
-/**
- * One item of GET /me/conversations. The contract does not give this shape yet,
- * so it follows the conversations and messages tables (Section 4).
- */
-export interface SavedConversation {
+/** One item of GET /me/conversations, newest first. */
+export interface ConversationSummary {
   id: string;
   created_at: string;
-  messages: {
-    sender: Sender;
-    content: string;
-    path: AnswerPath | null;
-    sources: Source[] | null;
-  }[];
+  first_question: string;
+}
+
+/** One item of GET /me/conversations/{id}, oldest first. Saved answers have no log id (NFR5). */
+export interface SavedMessage {
+  sender: Sender;
+  content: string;
+  path: AnswerPath | null;
+  headline: string | null;
+  sources: Source[] | null;
+  followup: Followup | null;
+  referral: Referral | null;
+  created_at: string;
 }

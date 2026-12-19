@@ -1,6 +1,6 @@
-import { isSignedIn, savedConversations, unauthorized } from "@/mocks/student";
+import { conversationList, isSignedIn, unauthorized } from "@/mocks/student";
 
 // Mock of GET /me/conversations.
 export async function GET(request: Request) {
-  return isSignedIn(request) ? Response.json(savedConversations) : unauthorized();
+  return isSignedIn(request) ? Response.json(conversationList()) : unauthorized();
 }

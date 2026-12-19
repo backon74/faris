@@ -2,17 +2,23 @@ import { useEffect, useRef } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import type { Chat } from "@/lib/useChat";
 import styles from "./Sidebar.module.css";
+
+/** A chat in the list: one of this visit, or a saved one from the server. */
+export interface ChatItem {
+  id: string;
+  /** The first question. */
+  title: string;
+}
 
 interface SidebarProps {
   open: boolean;
   signedIn: boolean;
-  chats: Chat[];
+  chats: ChatItem[];
   currentId: string;
   onClose: () => void;
   onNewChat: () => void;
-  onSelect: (chat: Chat) => void;
+  onSelect: (id: string) => void;
   onSignIn: () => void;
   onSignOut: () => void;
   onAbout: () => void;
@@ -68,9 +74,9 @@ export function Sidebar({
                   className={styles.chat}
                   dir="auto"
                   aria-current={chat.id === currentId ? "page" : undefined}
-                  onClick={() => onSelect(chat)}
+                  onClick={() => onSelect(chat.id)}
                 >
-                  {chat.turns[0].question}
+                  {chat.title}
                 </button>
               </li>
             ))}

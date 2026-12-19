@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { ChatFinal, ChatRequest, SavedConversation, UiLanguage } from "@shared/api";
+import type { ChatFinal, ChatRequest, SavedMessage, UiLanguage } from "@shared/api";
 import type { MascotEvent } from "@shared/mascot";
 import { askFaris } from "./api";
 import { detectTextLanguage } from "./format";
@@ -13,7 +13,7 @@ export interface Turn {
   /** The text that has been streamed so far (path "rag" only). */
   text: string;
   final: ChatFinal | null;
-  /** From GET /me/conversations. A saved answer has no log id (NFR5). */
+  /** From GET /me/conversations/{id}. A saved answer has no log id (NFR5). */
   saved: boolean;
 }
 
@@ -46,10 +46,10 @@ function toHistory(turns: Turn[]): ChatRequest["history"] {
     ]);
 }
 
-/** Turns one item of GET /me/conversations into a chat. */
-export function fromSaved({ id, messages }: SavedConversation): Chat {
+/** Turns the messages of GET /me/conversations/{id} into a chat. */
+export function fromSaved(id: string, messages: SavedMessage[]): Chat {
   const turns: Turn[] = [];
-  for (const { sender, content, path, sources } of messages) {
+  for (const { sender, content, path, headline, sources, followup, referral } of messages) {
     if (sender === "student") {
       turns.push({ id: newId(), question: content, status: "failed", text: "", final: null, saved: true });
       continue;
@@ -57,15 +57,18 @@ export function fromSaved({ id, messages }: SavedConversation): Chat {
     const turn = turns.at(-1);
     if (!turn) continue;
     turn.status = "done";
+    const finalPath = path ?? "rag";
     turn.final = {
       log_id: "",
-      path: path ?? "rag",
+      conversation_id: id,
+      path: finalPath,
       language: detectTextLanguage(content),
       answer: content,
+      headline,
       sources: sources ?? [],
-      followup: null,
-      referral: null,
-      mascot_state: "answering",
+      followup,
+      referral,
+      mascot_state: finalPath === "fact" || finalPath === "rag" ? "answering" : "unsure",
     };
   }
   return { id, conversationId: id, turns };
@@ -134,6 +137,12 @@ export function useChat(language: UiLanguage, send: (event: MascotEvent) => void
           finished = true;
           const final = event.data;
           update({ status: final.path === "error" ? "failed" : "done", final });
+          // The server creates the conversation on the first question of a
+          // signed-in student. Later questions of this chat send its id.
+          if (final.conversation_id) {
+            const conversationId = final.conversation_id;
+            setChat((now) => (now.conversationId ? now : { ...now, conversationId }));
+          }
           send({ type: "final", state: final.mascot_state });
         }
       }

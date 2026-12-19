@@ -44,14 +44,13 @@ The mock knows only the answers in `mocks/answers.ts`. For any other question it
 2. The backend must allow requests from the address of the web app (CORS), with the headers `Authorization` and `Content-Type`.
 3. Replace the mock sign-in in `lib/session.ts` with Supabase Auth. No other file knows how sign-in works.
 
-The app follows Section 5 of the design contract, and `tests/chat.spec.ts` checks it. The contract leaves these details open, so the app assumes them:
+The app follows Section 5 of the design contract (v4.1), and `tests/chat.spec.ts` checks it:
 
-- A fact answer has the short answer on its first line and the full sentence below.
-- `[1]` or `[P1]` in an answer means the first item of `sources`.
-- If the Citation Checker stops an answer, `final.answer` holds the closing sentence. The sentences that were already shown stay above it.
-- The audio field of `POST /speech/transcribe` is named `audio`.
-- `GET /me/profile` returns 404 when there is no profile. Fields that are not shared are `null`.
-- `GET /me/conversations` returns the shape of `SavedConversation` in `../shared/api.ts`.
+- A fact card shows `final.headline` large, then `final.answer`.
+- Citation markers are `[P1]`, `[P3]`. On screen they are numbered 1, 2, 3 in the order they first appear, which is the order of `final.sources`.
+- When the Citation Checker stops an answer, `final.answer` equals the streamed text, and the referral card starts with "For the rest of this answer, please contact:".
+- The `conversation_id` of the first `final` is sent with every later question of the chat.
+- The chats panel lists `GET /me/conversations` and opens a chat with `GET /me/conversations/{id}`.
 
 ## Where things are
 

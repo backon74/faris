@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { setTimeout as wait } from "node:timers/promises";
 import type { ChatEvent, ChatRequest } from "@shared/api";
 import { detectLanguage, findAnswer, toFinal } from "@/mocks/answers";
+import { isSignedIn } from "@/mocks/student";
 
 // Mock of POST /chat (design contract, Section 5). It sends the same events in
 // the same order as the backend will.
@@ -19,7 +20,9 @@ export async function POST(request: Request) {
 
   const lastAnswer = body.history?.findLast(({ sender }) => sender === "faris")?.content;
   const language = detectLanguage(question);
-  const final = toFinal(findAnswer(question, lastAnswer), language, randomUUID());
+  // Like the backend, a signed-in student's first question starts a conversation.
+  const conversationId = isSignedIn(request) ? (body.conversation_id ?? randomUUID()) : null;
+  const final = toFinal(findAnswer(question, lastAnswer), language, randomUUID(), conversationId);
 
   const encoder = new TextEncoder();
   const pause = (ms: number) => wait(ms, undefined, { signal: request.signal });
