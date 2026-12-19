@@ -39,7 +39,7 @@ The API connects to Postgres and then switches to `service_role`, so it has the 
 7. **Citation Checker** (`citation_checker.py`): a sentence without a valid marker is never sent; the answer stops and ends as a referral (contract Section 5, Stopped answers).
 8. **Query Logger** (`services/logging.py`): `query_logs` (no user id, date only, contact details scrubbed), and `messages` rows for signed-in students.
 
-The referral office is the fact's office, else the office of the top passage's document, else the AUBH main contact. Follow-up questions and the referral and error sentences are in `referral.py`; their Arabic needs checking by a team member.
+The referral office is the fact's office, else the office of the top passage's document, else the AUBH main contact. An office with no email, phone or helpdesk form is skipped. Follow-up questions and the referral and error sentences are in `referral.py`; their Arabic needs checking by a team member.
 
 ## Admin API
 
@@ -63,6 +63,16 @@ Under `/api/v1/admin`, for the dashboard (contract Section 5). `staff_editor` an
 ```
 
 `ingest` can run again at any time. It updates rows in place and embeds a text again only when it has changed. See `data/README.md` for the files it reads.
+
+## The 20-question proof of concept
+
+```bash
+.venv/bin/python -m scripts.poc            # asks the running API; needs ./dev.sh
+.venv/bin/python -m scripts.poc --summary ../data/test_questions/results.csv
+.venv/bin/python -m scripts.poc --no-llm   # only the search steps, without Claude
+```
+
+The first command saves every answer and its times in `data/test_questions/results.csv`. Read each answer, write `y` or `n` in the `correct` column, then run the second command for the results table. Publish the checked facts first: drafts are never matched. See `data/test_questions/README.md`.
 
 ## Tests
 
