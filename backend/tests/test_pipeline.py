@@ -259,6 +259,19 @@ async def test_visa_questions_are_referred_without_searching(parts):
     assert generator.calls == 0
 
 
+async def test_an_office_without_contact_details_becomes_the_main_contact(db):
+    async with db.transaction() as c:
+        await c.execute("reset role")
+        office = await (
+            await c.execute(
+                "insert into public.offices (name_en, name_ar) values ('Empty office', 'مكتب') returning id"
+            )
+        ).fetchone()
+        assert (await referral.office(c, office["id"]))["name_en"] == "AUBH main contact"
+        await c.execute("delete from public.offices where id = %s", (office["id"],))
+        await c.execute("set role service_role")
+
+
 async def test_weak_evidence_is_referred(parts):
     pipeline, _, generator = parts
     assert (await ask(pipeline, "Something nothing in the knowledge base is about"))[-1][1][

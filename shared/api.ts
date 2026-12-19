@@ -33,10 +33,11 @@ export interface Followup {
 
 export interface Referral {
   office: string;
-  email: string;
-  phone: string;
-  location: string;
-  helpdesk_url: string;
+  /** null when the office has not given this detail, as in the backend. */
+  email: string | null;
+  phone: string | null;
+  location: string | null;
+  helpdesk_url: string | null;
 }
 
 export interface ChatFinal {
