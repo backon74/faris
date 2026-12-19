@@ -7,6 +7,7 @@ language (Modern Standard Arabic for Arabic). If the passages do not answer
 the question it writes only NO_ANSWER, which becomes a referral.
 """
 
+import re
 from collections.abc import AsyncIterator
 
 import anthropic
@@ -21,7 +22,7 @@ SYSTEM = """You are Faris, the student assistant of the American University of B
 
 Rules:
 - Use only facts stated in the passages. Never add anything from your own knowledge, and never guess.
-- Write each sentence on its own line, one sentence per line. End every sentence with the markers of the passages that support it, such as [P1] or [P2][P4]. Every sentence needs at least one marker. Use only the passage numbers you were given, always in the form [P<n>].
+- Write each sentence on its own line, one sentence per line. End every sentence with the markers of the passages that support it, after its full stop, such as "Tuition is due in August. [P1]" or "تُدفع الرسوم في أغسطس. [P2][P4]". Every sentence needs at least one marker. Use only the passage numbers you were given, always in the form [P<n>].
 - Copy dates, times, amounts, names, course codes and email addresses exactly as the passages give them.
 - Speak to the student directly as Faris. Never write the words "passage", "passages" or "source": state the information itself.
 - If the answer depends on something the student has not told you (such as their major), give what the passages say for each case, or say it depends and what on.
@@ -57,6 +58,16 @@ def render_prompt(question: str, passages: list[Passage], language: AnswerLangua
     )
 
 
+# Markers written before the closing punctuation ("... [P1].") are moved after
+# it ("... . [P1]" without the space), so the full stop stays with its
+# sentence in right-to-left text.
+MARKERS_BEFORE_STOP = re.compile(r"\s*((?:\[P\d+\])+)\s*([.!?؟!۔]+)\s*$")
+
+
+def tidy(line: str) -> str:
+    return MARKERS_BEFORE_STOP.sub(r"\2 \1", line.strip())
+
+
 class Stopped(Exception):
     """The model refused or ran out of tokens."""
 
@@ -84,9 +95,9 @@ class AnswerGenerator:
                 while "\n" in buffer:
                     line, buffer = buffer.split("\n", 1)
                     if line.strip():
-                        yield line.strip()
+                        yield tidy(line)
             final = await stream.get_final_message()
         if final.stop_reason in ("refusal", "max_tokens"):
             raise Stopped(final.stop_reason)
         if buffer.strip():
-            yield buffer.strip()
+            yield tidy(buffer)

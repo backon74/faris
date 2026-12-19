@@ -85,3 +85,12 @@ def test_the_heuristic_detects_the_language():
     assert heuristic("When is add/drop?").language == "en"
     assert heuristic("متى الحذف والإضافة؟").language == "ar"
     assert heuristic("متى add/drop؟").language == "mixed"
+
+
+def test_markers_move_after_the_full_stop():
+    from app.pipeline.generator import tidy
+
+    assert tidy("يجب أن يتضمن كل دفع الرقم الجامعي [P2].") == "يجب أن يتضمن كل دفع الرقم الجامعي. [P2]"
+    assert tidy("Pay online [P1][P3]. ") == "Pay online. [P1][P3]"
+    assert tidy("Pay online. [P1]") == "Pay online. [P1]"
+    assert tidy("هل تقيم في البحرين [P1]؟") == "هل تقيم في البحرين؟ [P1]"
