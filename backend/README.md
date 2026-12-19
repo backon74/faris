@@ -1,6 +1,6 @@
 # Backend
 
-FastAPI backend and answering pipeline (design contract, Sections 3 to 6). Built so far: the app base (config, database, auth, API models, health), the answering pipeline with `POST /chat`, `POST /ratings`, `/me/profile` and `/me/conversations`, the Ingestion Script and the embeddings service. Speech and admin endpoints come next.
+FastAPI backend and answering pipeline (design contract, Sections 3 to 6). Built so far: the app base (config, database, auth, API models, health), the answering pipeline with `POST /chat`, `POST /ratings`, `/me/profile` and `/me/conversations`, the admin API, the Ingestion Script and the embeddings service. Speech (ElevenLabs) comes next.
 
 ## Set up
 
@@ -41,6 +41,20 @@ The API connects to Postgres and then switches to `service_role`, so it has the 
 
 The referral office is the fact's office, else the office of the top passage's document, else the AUBH main contact. Follow-up questions and the referral and error sentences are in `referral.py`; their Arabic needs checking by a team member.
 
+## Admin API
+
+Under `/api/v1/admin`, for the dashboard (contract Section 5). `staff_editor` and `admin` can use everything except settings and ingest, which are `admin` only. Every write runs in `staff_transaction`, so `audit_log` names the staff member.
+
+- **Content:** `GET, POST, PATCH, DELETE` on `facts`, `documents`, `offices` and `terms`; `GET` and `PATCH` also by id (`/terms/{code}`). `PATCH` changes only the fields sent.
+  - A fact is created with its `question_forms`, and these are embedded on save. Sending `question_forms` in a `PATCH` replaces the list, and only new texts are embedded.
+  - A second published fact with the same `fact_key` and term gets 409. An unknown office or term, or deleting an office or term that is still used, gets 422.
+- **`GET /review?status=open&limit&offset`:** referred, follow-up, error, low-rated and citation-stopped questions, newest day first. `PATCH /review/{log_id}` sets `review_status`.
+- **`GET /stats?from&to`:** questions per day by path, ratings, citation stops and median times. It defaults to the last 30 days.
+- **`GET, PUT /settings`:** model names and thresholds, checked against their ranges. Only the keys sent change.
+- **`POST /ingest[?document_id=]`:** fetches every published document (or one) from its `source_url` again, rebuilds its passages, and embeds what changed, plus any fact question forms that have no embedding yet. It returns counts and the URLs that failed. It never changes facts.
+
+**Two ways to load content.** `scripts/ingest.py` loads `data/` from a terminal for the first load, and it archives any fact that is not in `data/facts/facts.csv`. Once staff manage facts in the dashboard, don't run it again with facts, or their facts will be archived. Use `POST /admin/ingest` to refresh documents instead.
+
 ## Load the knowledge base
 
 ```bash
@@ -66,6 +80,8 @@ The database tests (ingest, pipeline, `db`, `/health/db`) need `TEST_DATABASE_UR
 | `app/api/health.py` | `/health`, `/health/db` |
 | `app/api/chat.py` | `POST /chat` (SSE) |
 | `app/api/ratings.py` | `POST /ratings` (anyone, by `log_id`) |
+| `app/api/admin.py` | Admin API (below) |
+| `app/services/refresh.py` | `POST /admin/ingest`: fetch published documents again and rebuild their passages |
 | `app/api/me.py` | `/me/profile` (GET, PUT with first-time consent, DELETE) and `/me/conversations` |
 | `app/pipeline/` | The answering pipeline (above) |
 | `app/services/logging.py` | Query Logger |
