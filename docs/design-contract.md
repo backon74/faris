@@ -1,6 +1,6 @@
 # Faris Design Contract (Chapter V / Progress Report 4)
 
-> Status: v4.1, 19 December 2026. v4.1 adds response details the web app had to assume (Section 5: error bodies, `/speech/transcribe` field name, `/me/profile` without a profile, `/me/conversations/{id}` body, fact `answer` without the headline, how the client numbers sources). v4: v3 + Hamza's review: audit trigger fixed, `conversation_id` and `headline` added to `final`, sources carry ids, stopped answers defined, saved chats keep referral and follow-up details, next-term facts, query logs keep the date only, guest rule merged, embedding model id fixed as `BAAI/bge-m3` on DeepInfra, reranker deferred to Semester 2). Proposed by Hana; Hamza to confirm. Owner: both. Both agents read this file before any design, diagram, report or code task.
+> Status: v4.2, 19 December 2026. v4.2: passages are English only; Arabic questions are embedded as is for dense search and translated to English (`question_en`) for full-text search; `data/glossary.csv`; starting setting values (Sections 2, 4, 5, 6, 11, 12). v4.1: response details the web app had to assume (Section 5: error bodies, `/speech/transcribe` field name, `/me/profile` without a profile, `/me/conversations/{id}` body, fact `answer` without the headline, how the client numbers sources). v4: v3 + Hamza's review: audit trigger fixed, `conversation_id` and `headline` added to `final`, sources carry ids, stopped answers defined, saved chats keep referral and follow-up details, next-term facts, query logs keep the date only, guest rule merged, embedding model id fixed as `BAAI/bge-m3` on DeepInfra, reranker deferred to Semester 2, passages kept in English only with Arabic questions translated for search). Proposed by Hana; Hamza to confirm. Owner: both. Both agents read this file before any design, diagram, report or code task.
 > Rule: never rename anything defined here. To change it, open a pull request that edits this file, and the other person reviews it.
 > Where this file and an older report disagree, this file wins. Every change from Progress Report 2 or 3 is listed in Section 11 so it can be written up as a refinement in V.9.4.
 
@@ -51,7 +51,7 @@ faris/
   mobile/         Expo app
   shared/         TS types, i18n strings (en.json, ar.json), mascot state machine
   supabase/       migrations/, seed.sql
-  data/           sources/, facts/ (CSV), test_questions/ (practice set and locked set)
+  data/           sources/, facts/ (CSV), glossary.csv, test_questions/ (practice set and locked set)
   docs/           design-contract.md, diagrams/*.drawio, figures/*.pdf
   render.yaml
   .github/workflows/  ci.yml, keepalive.yml
@@ -106,7 +106,7 @@ All primary keys are `uuid default gen_random_uuid()` unless noted. All tables h
 | `facts` | `id`, `fact_key text not null` (same key for the same fact in every term, e.g. `add_drop_end`), `category fact_category`, `term_code FK terms null` (null = valid until edited), `headline_en null`, `headline_ar null`, `answer_en`, `answer_ar`, `event_date date null`, `applies_to jsonb default '{}'`, `office_id FK offices`, `source_url`, `last_verified date`, `status content_status`. Unique `(fact_key, coalesce(term_code, ''))` where `status = 'published'` |
 | `fact_question_forms` | `id`, `fact_id FK facts on delete cascade`, `language lang`, `text`, `embedding vector(1024)` |
 | `documents` | `id`, `title_en`, `title_ar`, `doc_type text`, `source_url`, `office_id FK offices null`, `term_code FK terms null`, `last_verified date`, `status content_status` |
-| `passages` | `id`, `document_id FK documents on delete cascade`, `position int`, `heading`, `text_en`, `text_ar`, `applies_to jsonb`, `embedding_en vector(1024)`, `embedding_ar vector(1024)`, `tsv_en tsvector generated (english)`, `tsv_ar tsvector generated (simple)` |
+| `passages` | `id`, `document_id FK documents on delete cascade`, `position int`, `heading`, `text_en`, `applies_to jsonb`, `embedding_en vector(1024)`, `tsv_en tsvector generated (english)`. English only: AUBH publishes in English, and Arabic questions are searched against this text (Section 6, step 3) |
 | `profiles` | `user_id uuid PK FK auth.users on delete cascade`, `nationality`, `residency`, `major`, `year smallint check 1..6`, `is_commuter bool`, `preferred_language lang`, `consent_at timestamptz not null` |
 | `user_roles` | `user_id uuid PK FK auth.users on delete cascade`, `role app_role` |
 | `conversations` | `id`, `user_id FK auth.users on delete cascade` (signed-in students only) |
@@ -123,15 +123,15 @@ All primary keys are `uuid default gen_random_uuid()` unless noted. All tables h
 
 **Fact text format (used by the fact card):**
 - `headline_en` / `headline_ar`: the single value shown large on the card, such as a date, time, amount or place (`Sunday, 28 March 2027`, `BHD 150`). No full sentence and no full stop; aim for 40 characters or fewer. Null when the fact has no single value (for example a list of office hours); the card then shows only the answer.
-- `answer_en` / `answer_ar`: one or two full sentences that make sense on their own and repeat the value, because they are also used for text to speech, screen readers and chat history. Example: "Add/drop for Spring 2027 ends on Sunday, 28 March 2027."
+- `answer_en` / `answer_ar`: one or two full sentences that make sense on their own and repeat the value, because they are also used for text to speech, screen readers and chat history. The Arabic (`answer_ar`, `headline_ar`, Arabic question forms) is written or checked by a team member using `data/glossary.csv`; raw machine translation is never published. Example: "Add/drop for Spring 2027 ends on Sunday, 28 March 2027."
 - `event_date`: the date the fact is about, for deadline-type facts only; used to pick between terms (Section 6, step 2).
 
-**Indexes:** HNSW (`vector_cosine_ops`) on `fact_question_forms.embedding`, `passages.embedding_en`, `passages.embedding_ar`; GIN on `tsv_en`, `tsv_ar`; GIN trigram on `fact_question_forms.text` (NFR8 fallback); B-tree on `facts(category, term_code, status)`, `query_logs(log_date)`, `query_logs(path)`; partial B-tree on `query_logs(log_date) where review_status = 'open' and (path in ('referral','followup','error') or rating = -1 or citation_failed)` for the review queue (FR9).
+**Indexes:** HNSW (`vector_cosine_ops`) on `fact_question_forms.embedding`, `passages.embedding_en`; GIN on `passages.tsv_en`; GIN trigram on `fact_question_forms.text` (NFR8 fallback); B-tree on `facts(category, term_code, status)`, `query_logs(log_date)`, `query_logs(path)`; partial B-tree on `query_logs(log_date) where review_status = 'open' and (path in ('referral','followup','error') or rating = -1 or citation_failed)` for the review queue (FR9).
 
 **Database functions and triggers (in migrations, not in Python):**
-- `hybrid_search(query_embedding vector, query_text text, lang lang, profile jsonb, match_count int, rrf_k int)`: dense and full-text search plus reciprocal rank fusion in one SQL call, returns passage ids, RRF scores, ranks and each passage's dense cosine similarity (used by the Evidence Gate while there is no reranker). Called by `pipeline/retriever.py`.
+- `hybrid_search(query_embedding vector, query_text_en text, profile jsonb, match_count int, rrf_k int)`: dense search on `embedding_en` with the embedding of the original question, full-text search on `tsv_en` with `question_en`, and reciprocal rank fusion, in one SQL call; returns passage ids, RRF scores, ranks and each passage's dense cosine similarity (used by the Evidence Gate while there is no reranker). Called by `pipeline/retriever.py`.
 - `match_facts(query_embedding vector, profile jsonb, term_code text, match_count int)`: published, profile-matching facts in the eligible terms (Section 6, step 2) by cosine similarity; `term_code` is null unless the question names a term. Called by `pipeline/fact_matcher.py`. `match_facts_trgm(query_text text, profile jsonb, term_code text, match_count int)` applies the same filters with `pg_trgm` similarity (NFR8 fallback).
-- `normalize_ar(text) returns text immutable`: strips diacritics and unifies alef, ya and ta marbuta; used in the `tsv_ar` generated column and on the query.
+- `normalize_ar(text) returns text immutable`: strips diacritics and unifies alef, ya and ta marbuta; used on Arabic fact question forms and on Arabic questions in `match_facts_trgm`.
 - Trigger `set_updated_at` on all content tables: sets `updated_at = now()` and `updated_by` from the acting user (below).
 - Trigger `write_audit_log(pk_column)` on the tables listed under `audit_log`, with the primary key column passed as the trigger argument: `'id'` for `facts`, `documents`, `offices`; `'code'` for `terms`; `'key'` for `settings`; `'user_id'` for `user_roles`. It stores that column's value as text in `record_id`, read from `to_jsonb(NEW)` or, for deletes, `to_jsonb(OLD)`.
 - **Acting user:** FastAPI writes with the service role key, so `auth.uid()` is null. Every staff write goes through `services/db.py`'s `staff_transaction(actor_id)`, which opens a transaction, runs `select set_config('app.actor_id', <JWT user id>, true)`, does the write and commits. Both triggers read `coalesce(nullif(current_setting('app.actor_id', true), '')::uuid, auth.uid())`. This covers inserts, updates, deletes and `user_roles` alike, because it does not depend on `updated_by`. The setting is local to the transaction, so it works with the Supabase connection pooler. `POST /admin/ingest` passes the admin's id; `actor_id` is null only for migrations, `seed.sql` and ingestion run from a team member's terminal.
@@ -139,7 +139,7 @@ All primary keys are `uuid default gen_random_uuid()` unless noted. All tables h
 
 **Row level security:** on for every table. Students read and write only their own `profiles`, `conversations`, `messages`. Content tables are readable through the API only. Writes to content tables need `staff_editor` or `admin`. `user_roles` and `settings` writes need `admin`. The backend uses the service role key only inside FastAPI, never in a client.
 
-Normal form: 3NF. Both languages sit in the same row on purpose, because an entry and its translation are one fact (O1 requires both). Saved messages keep `referral_office_id` rather than a copy of the office's contact details, so a reopened chat always shows the office's current email and phone.
+Normal form: 3NF. In `facts`, `offices`, `terms` and `documents`, both languages sit in the same row on purpose, because an entry and its translation are one fact (O1 requires both). `passages` hold the English source text only; the Arabic answer is written from it at answer time. Saved messages keep `referral_office_id` rather than a copy of the office's contact details, so a reopened chat always shows the office's current email and phone.
 
 ---
 
@@ -199,7 +199,8 @@ A signed-in student sends `conversation_id: null` for the first question of a ne
 - `conversation_id`: the conversation this answer was saved in; `null` for guests.
 - `headline`: the fact's headline in the answer's language on the `fact` path; `null` on every other path, and `null` for facts without one.
 - `answer` on the `fact` path is the fact's `answer_en` or `answer_ar` only. It never starts with the headline; the client shows the headline from `headline`.
-- `sources`: on the `rag` path, one entry per passage cited in `answer`, with `ref` equal to the marker in the text (`"P3"` for `[P3]`) and `id` the passage id. Markers keep the number the passage had in the Answer Generator's prompt, so `[P1]` and `[P3]` can appear without `[P2]`. On the `fact` path, one entry with `kind: "fact"`, `ref: null` and `id` the fact id. Several entries can share a `url` when two passages come from one document; the client may group them for display. Citation markers are always `[P<n>]`, never a bare `[n]`. The client numbers sources on screen by their position in `sources` (1, 2, 3...) and maps each marker to its entry through `ref`, so `[P1]` and `[P3]` show as 1 and 2.
+- `sources`: on the `rag` path, one entry per passage cited in `answer`, with `ref` equal to the marker in the text (`"P3"` for `[P3]`) and `id` the passage id. Markers keep the number the passage had in the Answer Generator's prompt, so `[P1]` and `[P3]` can appear without `[P2]`. On the `fact` path, one entry with `kind: "fact"`, `ref: null` and `id` the fact id. Several entries can share a `url` when two passages come from one document; the client may group them for display. Citation markers are always `[P<n>]`, never a bare `[n]`. `sources` lists the passages in the order their markers first appear in `answer`, and the client numbers them on screen 1, 2, 3 in that order, mapping each marker to its entry through `ref`, so `[P1]` and `[P3]` show as 1 and 2.
+- Passage sources are always English pages. `title` is in the answer's language (`title_ar` for Arabic answers), and in an Arabic answer the client labels each passage source "English source" (i18n string `sources.english_source`).
 - `followup` and `referral` are `null` when not used.
 - `answer`: on the `referral` path with nothing streamed, one short sentence from the Referral Service in the question's language saying who can help; the contact details are in `referral`.
 
@@ -225,21 +226,32 @@ The web chat can be built against these shapes with mock data before the backend
 
 ## 6. Answering pipeline (authoritative order)
 
-1. **Question Understanding:** small model detects language (`en`, `ar`, `mixed`) and rewrites follow-ups into a full question using the last 4 turns. It also extracts `session_details` (profile fields the student states in the conversation), `term_code` when the question names a term ("next semester", "Spring", "this summer"), and a flag when the student declined a follow-up. These are used for this request only and never stored.
+1. **Question Understanding:** small model detects language (`en`, `ar`, `mixed`) and rewrites follow-ups into a full question using the last 4 turns. It also outputs `question_en`, the full question in plain English (the question itself when it is already English), turning Gulf dialect and mixed Arabic-English into standard terms with the help of `data/glossary.csv`. It also extracts `session_details` (profile fields the student states in the conversation), `term_code` when the question names a term ("next semester", "Spring", "this summer"), and a flag when the student declined a follow-up. These are used for this request only and never stored.
 2. **Fact Matcher:** embed the question; cosine similarity against `fact_question_forms` for published facts whose `applies_to` fits the profile and whose term is eligible.
    - **Eligible terms:** facts with no term, plus the current term (the one whose dates include today) and the next term (the earliest `starts_on` after today). A term's facts count only once they are published, so the next term joins as soon as staff publish its facts. If the question names a term, only that term's facts (and facts with no term) are eligible.
    - **Same fact in two terms:** when the top results share a `fact_key` (for example Fall and Spring `add_drop_end`), keep one: the term the question names; otherwise the one with the earliest `event_date` that is today or later; otherwise (no `event_date`) the current term. So in December, "When does add/drop end?" returns Spring, while "When are finals?" still returns Fall until Fall's finals date has passed.
    - **Decision:** score ≥ `fact_threshold` and ahead of the next result with a different `fact_key` by at least `fact_margin` → return the fact in the question's language, with its headline. The answer always names the term, so the student can see which one it is. If the best fact needs a profile field the student has not given, hand over to the Evidence Gate for a follow-up. No language model call. If the embedding API fails, use `match_facts_trgm` instead (NFR8).
-3. **Hybrid Retriever:** dense search on the embedding column of the question's language (both columns when the language is `mixed`), plus full-text search on the matching `tsv` column(s); merge with reciprocal rank fusion, k = 60 [18]; filter by `applies_to` against the profile; keep top 20.
+3. **Hybrid Retriever:** passages are English only. Dense search on `embedding_en` uses the embedding of the full question in its original language (BGE-M3 matches Arabic to English directly), so a poor `question_en` cannot hide a good passage. Full-text search on `tsv_en` uses `question_en`, because Arabic words cannot match English full text. Merge with reciprocal rank fusion, k = 60 [18]; filter by `applies_to` against the profile; keep top 20.
 4. **Reranker:** keep top `passages_k` (start at 5). **Semester 1:** `pipeline/reranker.py` exists but passes through the top `passages_k` by RRF rank with no API call, so the rest of the pipeline does not change when the real reranker is added in Semester 2.
 5. **Evidence Gate:** rules in this order: (a) topic is legal, visa, personal, or out of scope → referral; (b) a needed profile field is missing from both the saved profile and `session_details` → one follow-up question, unless one was already asked for that field in this conversation or the student declined, in which case give the general answer covering every case if the passages allow it, otherwise a referral; (c) evidence score < `evidence_threshold` → referral (FR3: refer when unsure); (d) otherwise → Answer Generator. The evidence score is the best reranker score; in Semester 1 it is the best dense cosine similarity among the kept passages, and `evidence_threshold` is tuned again when the reranker is added.
-6. **Answer Generator:** larger model, answers only from the passages, which are labeled `P1` to `Pk` in the order they were kept; cites each sentence as `[P1]`, `[P2]`.
+6. **Answer Generator:** larger model, answers only from the passages, which are labeled `P1` to `Pk` in the order they were kept; cites each sentence as `[P1]`, `[P2]`. It reads the English passages and writes the answer in the question's language (Arabic answers in Modern Standard Arabic), using `data/glossary.csv` for AUBH terms and copying dates, amounts and names exactly. The Citation Checker checks the answer against the same English passages.
 7. **Citation Checker:** runs on each sentence before it is streamed as a `token` event. Every cited id must be in the passage set and every sentence must cite. A failing sentence is never sent; generation stops and the answer ends as a referral, as defined under "Stopped answers" in Section 5. The log gets `path = 'referral'` and `citation_failed = true`.
 8. **Query Logger:** write `query_logs` (no user id, date only); signed-in students also get `messages` rows for the question and the answer, including `headline`, `sources`, `followup` and `referral_office_id`.
 
 **Guest rule (core design principle):** every question and every step above works for a guest with no sign-in and no profile, and no endpoint used for answering may require a token. The profile used in steps 2, 3 and 5 is the saved profile for a signed-in student, otherwise `session_details`, otherwise empty. A follow-up is always optional, and not sharing a detail never blocks an answer. A guest's reply to a follow-up lives only in the `history` the client sends and is never stored. If the student skips or declines, Faris does not ask again for that field in that conversation: it gives a general answer listing the options for each case when the passages cover them, otherwise a referral. Question Understanding flags a declined follow-up so the Evidence Gate can apply this.
 
-Settings keys: `small_model`, `large_model`, `embedding_model`, `reranker_model`, `fact_threshold`, `fact_margin`, `evidence_threshold`, `passages_k`, `rrf_k`. Starting values are set in the seed and tuned on the practice question set only.
+Settings keys: `small_model`, `large_model`, `embedding_model`, `reranker_model`, `fact_threshold`, `fact_margin`, `evidence_threshold`, `passages_k`, `rrf_k`. Starting values are set in the seed and tuned on the practice question set only:
+
+| Key | Starting value | Notes |
+|---|---|---|
+| `embedding_model` | `BAAI/bge-m3` | Fixed |
+| `fact_threshold` | 0.75 | Cosine similarity; tuned on the practice set |
+| `fact_margin` | 0.05 | Gap to the next result with a different `fact_key`; tuned on the practice set |
+| `evidence_threshold` | 0.55 | Semester 1: dense cosine similarity; retuned when the reranker is added |
+| `passages_k` | 5 | |
+| `rrf_k` | 60 | From [18]; not tuned |
+
+The report gives these as starting values. The tuned values, and how they were chosen, go in V.9.3 once the practice set has been run.
 
 ---
 
@@ -292,7 +304,7 @@ Chapter V, sections numbered V.x. Figures and tables are referenced only by `\la
 | V.11 Summary | Hana (Hamza reviews) | none |
 | V.12 Project Management and Teamwork | Hamza (Hana adds her rows) | `tab:milestones`, `fig:kanban`, `tab:contributions` |
 
-V.8.3 must include the remaining NFR5 risk from Section 4 and the full list of outside services from the privacy notice in Section 1. `fig:seq-staff-edit` shows `staff_transaction` setting `app.actor_id` before the write and the audit trigger reading it.
+V.4 (knowledge base) explains why passages are English only and Arabic questions are translated for search; V.8.6 lists it as a limitation with the Semester 2 fallback in Section 12. V.8.3 must include the remaining NFR5 risk from Section 4 and the full list of outside services from the privacy notice in Section 1. `fig:seq-staff-edit` shows `staff_transaction` setting `app.actor_id` before the write and the audit trigger reading it.
 
 **Diagram rules:** draw.io, black and white only, Times New Roman, export as PDF (vector) plus a 300 dpi PNG, no title inside the image. UML 2.5 notation for sequence, activity, state and deployment diagrams; crow's foot for the ER diagram; Gane-Sarson for DFDs. Every name in a diagram must match Sections 3 to 7 exactly.
 
@@ -333,6 +345,7 @@ Git: one branch per task (`hana/<topic>`, `hamza/<topic>`), pull request reviewe
 | Evidence gate in v2: weak evidence led to a follow-up question | Weak evidence leads to a referral; only a missing profile field leads to a follow-up | Matches FR3 and FR5 as written in Chapter IV |
 | No audit trail of staff edits | `audit_log` table filled by database triggers, with the acting staff member passed from FastAPI in a transaction setting | Staff changes to answers can be traced and reversed, including deletes and role changes; supports NFR9 and the OWASP controls |
 | Hybrid search done in Python | `hybrid_search()` SQL function | One database round trip instead of two; easier to test and to time with `EXPLAIN ANALYZE` |
+| Passages stored in English and Arabic | Passages stored in English only; the Arabic question is embedded as is for dense search and translated to English (`question_en`) for full-text search; Arabic answers are written from the English text | AUBH publishes in English only. Machine-translated passages could carry wrong dates, amounts or terms into the evidence, and would need reviewing. Translating the question also turns Gulf dialect into standard terms. Facts, which are shown word for word, stay hand-written in both languages |
 | `messages.query_log_id` linked chat history to the anonymous log | Link removed; ratings use the `log_id` from the `final` event; `query_logs` keeps the date only | The link, or an exact timestamp, would let a signed-in student's questions be traced in `query_logs`, breaking NFR5 |
 | Facts matched only the current term | Facts from the current and next term, chosen by the term the student names or by the next upcoming date | Students ask about next term's deadlines before it starts (for example Spring add/drop in December) |
 | Faris animated in Rive in Semester 1 | Mascot logic and API built now; visuals deferred to Semester 2 behind a `MascotSlot` component | Keeps Semester 1 on the core question-and-answer path; the character can be added without changing other code |
@@ -344,6 +357,8 @@ Git: one branch per task (`hana/<topic>`, `hamza/<topic>`), pull request reviewe
 
 - R1 (Semester 2): reranker provider. Planned: `bge-reranker-v2-m3` through Pinecone Inference, since DeepInfra's public reranker list did not include it on 19 December 2026. Alternative: Qwen3-Reranker-0.6B on DeepInfra. Decide by comparing both on the practice question set against the Semester 1 baseline (Hana).
 - Embeddings: `BAAI/bge-m3` on DeepInfra chosen; DeepInfra account and `DEEPINFRA_API_KEY` set up by Hana.
+- Arabic retrieval: if the proof of concept shows Arabic or Gulf dialect questions clearly below the NFR1 targets because the right passage is not found, add reviewed Arabic passages in Semester 2 (Hana).
+- `data/glossary.csv` (`term_en`, `term_ar`): first version with the AUBH terms used in the facts, before the Arabic facts are written (Hana).
 - Section owners in Section 8 differ from the PR4 outline document for V.7.1, V.8.1, V.8.3 (now Hamza) and V.10, V.11 (now Hana). Both confirm before writing.
 - Database backups: confirm what the Supabase plan includes; if none, add a scheduled `pg_dump` in GitHub Actions.
 - PR4 due date: **[confirm]**.
