@@ -26,6 +26,8 @@ class Database:
     def __init__(self, url: str, role: str = "service_role", min_size: int = 1, max_size: int = 10):
         if not ROLE_NAME.match(role):
             raise ValueError(f"invalid database role {role!r}")
+        self.url = url
+        self.role = role
         self._role = role
         self.pool = AsyncConnectionPool(
             url,
@@ -67,6 +69,10 @@ class Database:
     async def ping(self) -> None:
         async with self.connection() as connection:
             await connection.execute("select 1")
+
+    def forget_settings(self) -> None:
+        """Read the settings table again on the next call (after an admin change)."""
+        self._settings_read_at = 0.0
 
     async def settings(self) -> dict[str, Any]:
         """The settings table (model names, thresholds), cached for a minute."""

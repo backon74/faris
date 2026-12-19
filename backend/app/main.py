@@ -7,14 +7,14 @@ import anthropic
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import chat, health, me, ratings
+from app.api import admin, chat, health, me, ratings
 from app.config import Config, get_config
 from app.pipeline.answer import Pipeline
 from app.pipeline.generator import AnswerGenerator
 from app.pipeline.understand import QuestionUnderstanding
 from app.services.auth import TokenVerifier
 from app.services.db import Database
-from app.services.embeddings import DeepInfraEmbedder
+from app.services.embeddings import DeepInfraEmbedder, Embedder
 
 API_PREFIX = "/api/v1"
 
@@ -24,6 +24,7 @@ def create_app(
     db: Database | None = None,
     verifier: TokenVerifier | None = None,
     pipeline: Pipeline | None = None,
+    embedder: Embedder | None = None,
 ) -> FastAPI:
     config = config or get_config()
 
@@ -34,14 +35,15 @@ def create_app(
         await app.state.db.open()
         if pipeline is not None:
             app.state.pipeline = pipeline
+            app.state.embedder = embedder or getattr(pipeline, "embedder", None)
         else:
             settings = await app.state.db.settings()
+            app.state.embedder = embedder or DeepInfraEmbedder(
+                config.deepinfra_api_key, settings["embedding_model"]
+            )
             claude = anthropic.AsyncAnthropic(api_key=config.anthropic_api_key or None)
             app.state.pipeline = Pipeline(
-                app.state.db,
-                DeepInfraEmbedder(config.deepinfra_api_key, settings["embedding_model"]),
-                QuestionUnderstanding(claude),
-                AnswerGenerator(claude),
+                app.state.db, app.state.embedder, QuestionUnderstanding(claude), AnswerGenerator(claude)
             )
         try:
             yield
@@ -60,6 +62,7 @@ def create_app(
     app.include_router(chat.router, prefix=API_PREFIX)
     app.include_router(ratings.router, prefix=API_PREFIX)
     app.include_router(me.router, prefix=API_PREFIX)
+    app.include_router(admin.router, prefix=API_PREFIX)
     return app
 
 

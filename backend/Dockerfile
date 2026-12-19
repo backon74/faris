@@ -9,6 +9,7 @@ COPY backend/pyproject.toml ./
 RUN pip install --no-cache-dir .
 
 COPY backend/app ./app
+COPY backend/scripts ./scripts
 COPY data/glossary.csv ./data/glossary.csv
 
 RUN useradd --create-home faris
