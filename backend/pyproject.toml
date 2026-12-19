@@ -1,0 +1,27 @@
+[project]
+name = "faris-backend"
+version = "0.1.0"
+description = "Faris API and answering pipeline"
+requires-python = ">=3.12"
+dependencies = [
+  "httpx>=0.28",
+  "openai>=1.60",
+  "psycopg[binary]>=3.2",
+  "pypdf>=5.0",
+  "python-dotenv>=1.0",
+  "trafilatura>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.setuptools]
+packages = []

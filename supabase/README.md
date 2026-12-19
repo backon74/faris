@@ -21,11 +21,13 @@ supabase test db      # run the pgTAP tests
 
 ## Hosted project
 
-1. `supabase link --project-ref <ref>`, then `supabase db push` to apply the migrations.
-2. Run `seed.sql` once in the SQL editor.
+1. Put the project's Postgres connection string in `backend/.env` as `DATABASE_URL`, then apply the migrations with `supabase db push --db-url "$DATABASE_URL"` (or `supabase link --project-ref <ref>` and `supabase db push`).
+2. Run `seed.sql` once, with `psql "$DATABASE_URL" -f supabase/seed.sql` or in the SQL editor.
 3. Enable the hook in the dashboard: Authentication > Hooks > Customize Access Token (JWT) Claims, function `public.custom_access_token_hook`.
 
 Never run `supabase db reset` against the hosted project: it deletes all data.
+
+Newer Supabase projects give `anon`, `authenticated` and `service_role` no rights on tables and functions that migrations create, so `20261219120500_grants.sql` grants them explicitly. A new table or function needs its own grant in its migration.
 
 ## Notes for the backend
 
