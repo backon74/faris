@@ -1,6 +1,6 @@
 begin;
 \ir ../helpers.psql
-select plan(17);
+select plan(19);
 
 -- Terms around today (Asia/Bahrain).
 with today as (select (now() at time zone 'Asia/Bahrain')::date as d)
@@ -136,7 +136,21 @@ select results_eq(
       exists (select 1 from public.hybrid_search(tests.unit_vector(12), 'zzz', 'mixed', '{}', 20, 60) where right(passage_id::text, 1) = '4')
     ]$$,
   $$values (array[false, true])$$,
-  'an English question searches only English columns; a mixed one searches both'
+  'only Arabic and mixed questions search the Arabic columns'
+);
+select is(
+  (select right(passage_id::text, 1)
+   from public.hybrid_search(tests.near_vector(10, 20, 0.9), 'كيف أدفع رسوم الجامعة؟', 'ar', '{}', 5, 60)
+   order by dense_rank nulls last limit 1),
+  '1',
+  'an Arabic question finds an English passage through embedding_en'
+);
+select is(
+  (select text_rank
+   from public.hybrid_search(tests.unit_vector(30), 'كيف أدفع رسوم الجامعة؟', 'ar', '{}', 20, 60, 'How do I pay university tuition?')
+   where right(passage_id::text, 1) = '1'),
+  1,
+  'english_text searches the English full text for an Arabic question'
 );
 
 select * from finish();

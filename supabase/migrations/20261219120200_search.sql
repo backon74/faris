@@ -148,9 +148,14 @@ $$;
 
 -- ------------------------------------------------------ Passages
 --
--- Hybrid Retriever (Section 6, step 3): dense search on the embedding column
--- of the question's language (both when mixed) and full-text search on the
--- matching tsv column(s), merged with reciprocal rank fusion. Only passages
+-- Hybrid Retriever (Section 6, step 3). Most passages are English only, so
+-- every question is searched against the English columns: dense search on
+-- embedding_en (BGE-M3 places Arabic and English in one vector space) and
+-- full-text search on tsv_en with english_text, the English rewrite of an
+-- Arabic or mixed question (the question itself when it is English). Arabic
+-- and mixed questions also search embedding_ar and tsv_ar, which are filled
+-- only for sources that have an Arabic version. The lists are merged with
+-- reciprocal rank fusion. Only passages
 -- of published documents whose applies_to fits the profile. dense_similarity
 -- is the cosine similarity used by the Evidence Gate while there is no
 -- reranker (Section 6, step 5).
@@ -160,7 +165,8 @@ create function public.hybrid_search(
   lang public.lang,
   profile jsonb default '{}',
   match_count int default 20,
-  rrf_k int default 60
+  rrf_k int default 60,
+  english_text text default null
 )
 returns table (
   passage_id uuid,
@@ -174,7 +180,7 @@ stable
 set search_path = public, extensions
 as $$
   with queries as (
-    select replace(plainto_tsquery('english', query_text)::text, '&', '|')::tsquery as en,
+    select replace(plainto_tsquery('english', coalesce(english_text, query_text))::text, '&', '|')::tsquery as en,
            replace(plainto_tsquery('simple', public.normalize_ar(query_text))::text, '&', '|')::tsquery as ar
   ),
   eligible as not materialized (
@@ -188,7 +194,7 @@ as $$
   dense_en as (
     select id, embedding_en <=> query_embedding as distance
     from eligible
-    where hybrid_search.lang in ('en', 'mixed') and embedding_en is not null
+    where embedding_en is not null
     order by embedding_en <=> query_embedding
     limit match_count * 2
   ),
@@ -208,13 +214,12 @@ as $$
   text_hits as (
     select e.id,
            greatest(
-             case when hybrid_search.lang in ('en', 'mixed') and e.tsv_en @@ queries.en
-                  then ts_rank_cd(e.tsv_en, queries.en) end,
+             case when e.tsv_en @@ queries.en then ts_rank_cd(e.tsv_en, queries.en) end,
              case when hybrid_search.lang in ('ar', 'mixed') and e.tsv_ar @@ queries.ar
                   then ts_rank_cd(e.tsv_ar, queries.ar) end
            ) as score
     from eligible e, queries
-    where (hybrid_search.lang in ('en', 'mixed') and e.tsv_en @@ queries.en)
+    where e.tsv_en @@ queries.en
        or (hybrid_search.lang in ('ar', 'mixed') and e.tsv_ar @@ queries.ar)
     order by score desc
     limit match_count * 2
@@ -236,7 +241,7 @@ as $$
          fused.dense_rank,
          fused.text_rank,
          greatest(
-           case when hybrid_search.lang in ('en', 'mixed') then 1 - (p.embedding_en <=> query_embedding) end,
+           1 - (p.embedding_en <=> query_embedding),
            case when hybrid_search.lang in ('ar', 'mixed') then 1 - (p.embedding_ar <=> query_embedding) end
          )::real
   from fused
@@ -251,5 +256,5 @@ revoke execute on function
   public.eligible_terms(text),
   public.match_facts(extensions.vector, jsonb, text, int),
   public.match_facts_trgm(text, jsonb, text, int),
-  public.hybrid_search(extensions.vector, text, public.lang, jsonb, int, int)
+  public.hybrid_search(extensions.vector, text, public.lang, jsonb, int, int, text)
 from public, anon, authenticated;
