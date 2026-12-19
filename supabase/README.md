@@ -32,6 +32,6 @@ Never run `supabase db reset` against the hosted project: it deletes all data.
 - Search functions (`match_facts`, `match_facts_trgm`, `hybrid_search`) are callable with the service role key only.
 - `match_facts` returns every matching fact with its `term_code`, `event_date` and `missing_fields`. The backend keeps one fact per `fact_key` and applies `fact_threshold` and `fact_margin` (Section 6, step 2).
 - `applies_to` never excludes an entry for a field the student has not given. Those fields are listed in `missing_fields`, so the Evidence Gate can ask a follow-up question.
-- Passages are in the language of their source, mostly English. For an Arabic or mixed question, pass the English rewrite from Question Understanding as `english_text` to `hybrid_search`, so English full-text search can match too (contract v4.2).
+- Passages are English only (contract v4.2). `hybrid_search` takes the embedding of the question in its original language and `query_text_en`, the question in English from Question Understanding, for full-text search.
 - Staff writes go through `staff_transaction(actor_id)`, which sets `app.actor_id` for the transaction. The audit and `updated_by` triggers read it.
 - `audit_log` cannot be changed, even with the service role key.

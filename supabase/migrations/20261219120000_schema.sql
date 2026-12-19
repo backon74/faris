@@ -20,8 +20,8 @@ create type public.lang as enum ('en', 'ar', 'mixed');
 -- ------------------------------------------------- Arabic normalization
 
 -- Strips diacritics and tatweel, and unifies the forms of alef, ya and ta
--- marbuta, so that full-text search matches spelling variants. Used in the
--- tsv_ar generated column and on the query (hybrid_search).
+-- marbuta, so that spelling variants match. Used on Arabic fact question
+-- forms and on Arabic questions in match_facts_trgm.
 create function public.normalize_ar(input text)
 returns text
 language sql
@@ -37,6 +37,9 @@ as $$
 $$;
 
 -- ------------------------------------------------------------- Tables
+--
+-- Passages are English only: AUBH publishes in English, and Arabic questions
+-- are searched against the English text (contract Section 6, step 3).
 
 create table public.terms (
   code text primary key,
@@ -118,22 +121,16 @@ create table public.passages (
   document_id uuid not null references public.documents on delete cascade,
   position int not null,
   heading text,
-  text_en text,
-  text_ar text,
+  text_en text not null,
   applies_to jsonb not null default '{}',
   embedding_en extensions.vector(1024),
-  embedding_ar extensions.vector(1024),
   tsv_en tsvector generated always as (
-    to_tsvector('english'::regconfig, coalesce(heading, '') || ' ' || coalesce(text_en, ''))
-  ) stored,
-  tsv_ar tsvector generated always as (
-    to_tsvector('simple'::regconfig, public.normalize_ar(coalesce(text_ar, '')))
+    to_tsvector('english'::regconfig, coalesce(heading, '') || ' ' || text_en)
   ) stored,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   updated_by uuid references auth.users on delete set null,
   unique (document_id, position),
-  check (text_en is not null or text_ar is not null),
   check (jsonb_typeof(applies_to) = 'object')
 );
 
@@ -230,15 +227,13 @@ create index fact_question_forms_embedding
   on public.fact_question_forms using hnsw (embedding extensions.vector_cosine_ops);
 create index passages_embedding_en
   on public.passages using hnsw (embedding_en extensions.vector_cosine_ops);
-create index passages_embedding_ar
-  on public.passages using hnsw (embedding_ar extensions.vector_cosine_ops);
 
 create index passages_tsv_en on public.passages using gin (tsv_en);
-create index passages_tsv_ar on public.passages using gin (tsv_ar);
 
--- NFR8 fallback when the embedding API is down (match_facts_trgm).
+-- NFR8 fallback when the embedding API is down (match_facts_trgm). On the
+-- normalized text, so Arabic spelling variants match.
 create index fact_question_forms_text_trgm
-  on public.fact_question_forms using gin (text extensions.gin_trgm_ops);
+  on public.fact_question_forms using gin (public.normalize_ar(text) extensions.gin_trgm_ops);
 
 create index facts_category_term_status on public.facts (category, term_code, status);
 create index query_logs_log_date on public.query_logs (log_date);
