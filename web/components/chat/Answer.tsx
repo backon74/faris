@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { SmallStar } from "@/components/stage/SmallStar";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { detectTextLanguage, displayLanguage, formatDate, formatNumber } from "@/lib/format";
+import { citationNumbers, detectTextLanguage, displayLanguage, formatDate, formatNumber } from "@/lib/format";
 import { useSteadyText } from "@/lib/useSteadyText";
 import type { Turn } from "@/lib/useChat";
 import type { Speech } from "@/lib/useSpeech";
@@ -23,14 +23,11 @@ interface AnswerProps {
 }
 
 /**
- * The whole text of an answer. When the Citation Checker stops an answer
- * halfway, the sentences that were already shown stay above the referral.
+ * The whole text of an answer. After the final event it is final.answer, which
+ * equals the streamed text, also when the Citation Checker stops an answer
+ * halfway (design contract, Section 5).
  */
-function fullText({ text, final }: Turn) {
-  if (!final) return text;
-  const shown = text.trim();
-  return final.answer.startsWith(shown) ? final.answer : `${shown}\n\n${final.answer}`;
-}
+const fullText = ({ text, final }: Turn) => final?.answer ?? text;
 
 /** An answer is shown in its own language, which can differ from the interface. */
 export function Answer({ turn, newest, speech, onAsk, onCopied }: AnswerProps) {
@@ -40,6 +37,7 @@ export function Answer({ turn, newest, speech, onAsk, onCopied }: AnswerProps) {
   const [live] = useState(turn.status === "writing");
   const text = fullText(turn);
   const steady = useSteadyText(text, final !== null, live);
+  const numbers = citationNumbers(text);
 
   const language = final ? displayLanguage(final.language, text) : detectTextLanguage(text);
   const t = strings[language].answer;
@@ -69,6 +67,7 @@ export function Answer({ turn, newest, speech, onAsk, onCopied }: AnswerProps) {
             text={steady.text}
             live={live}
             citeLabel={t.source}
+            numberOf={(ref) => numbers.get(ref) ?? 0}
             formatNumber={(value) => formatNumber(value, language)}
             onCite={(number) =>
               card.current?.querySelector<HTMLElement>(`[data-source="${number}"]`)?.focus()
@@ -83,6 +82,7 @@ export function Answer({ turn, newest, speech, onAsk, onCopied }: AnswerProps) {
             {final.referral && (
               <ReferralDetails
                 referral={final.referral}
+                partial={turn.text.trim() !== ""}
                 question={turn.question}
                 language={language}
                 onCopied={onCopied}
@@ -104,7 +104,7 @@ function Sources({ sources, language }: { sources: Source[]; language: UiLanguag
       <h3>{t.sources}</h3>
       <ol>
         {sources.map((source, index) => (
-          <li key={source.url}>
+          <li key={source.id}>
             <span className={styles.number}>{formatNumber(index + 1, language)}</span>
             <div>
               <a href={source.url} target="_blank" rel="noopener noreferrer" data-source={index + 1}>
@@ -125,11 +125,14 @@ function Sources({ sources, language }: { sources: Source[]; language: UiLanguag
 
 function ReferralDetails({
   referral,
+  partial,
   question,
   language,
   onCopied,
 }: {
   referral: Referral;
+  /** True when the Citation Checker stopped an answer after some sentences. */
+  partial: boolean;
   question: string;
   language: UiLanguage;
   onCopied: () => void;
@@ -147,6 +150,7 @@ function ReferralDetails({
 
   return (
     <section className={`arrive ${styles.referral}`}>
+      {partial && <p>{t.partial_intro}</p>}
       <h3>{referral.office}</h3>
       <dl>
         <div>

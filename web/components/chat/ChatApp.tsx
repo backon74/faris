@@ -10,10 +10,11 @@ import { MascotSlot } from "@/components/mascot/MascotSlot";
 import type { View } from "@/components/stage/engine";
 import { useStage } from "@/components/stage/Stage";
 import { Toast } from "@/components/ui/Toast";
-import { getConversations, transcribe } from "@/lib/api";
+import { getConversation, getConversations, transcribe } from "@/lib/api";
 import { glide, leave } from "@/lib/motion";
 import { getToken, signOut } from "@/lib/session";
 import { fromSaved, isWaiting, useChat, type Chat, type Turn } from "@/lib/useChat";
+import type { ConversationSummary } from "@shared/api";
 import { useRecorder } from "@/lib/useRecorder";
 import { useSpeech } from "@/lib/useSpeech";
 import styles from "./ChatApp.module.css";
@@ -21,7 +22,7 @@ import { Composer } from "./Composer";
 import { Conversation } from "./Conversation";
 import { Header } from "./Header";
 import { Questions } from "./Questions";
-import { Sidebar } from "./Sidebar";
+import { Sidebar, type ChatItem } from "./Sidebar";
 import { Splash } from "./Splash";
 
 type ScreenName = "splash" | "notice" | "signIn" | "profile" | "chat";
@@ -41,7 +42,7 @@ export function ChatApp() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [agreed, setAgreed] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
-  const [savedChats, setSavedChats] = useState<Chat[]>([]);
+  const [savedChats, setSavedChats] = useState<ConversationSummary[]>([]);
   const [draft, setDraft] = useState("");
   const [spoken, setSpoken] = useState(false);
   const [transcribing, setTranscribing] = useState(false);
@@ -108,7 +109,7 @@ export function ChatApp() {
 
   const loadChats = useCallback(async () => {
     try {
-      setSavedChats((await getConversations()).map(fromSaved));
+      setSavedChats(await getConversations());
     } catch {
       setSavedChats([]); // The chats panel then shows no saved chats.
     }
@@ -156,9 +157,27 @@ export function ChatApp() {
     setVisited((all) => [chat, ...all.filter(({ id }) => id !== chat.id)]);
   };
   const current = empty ? [] : [chat];
-  const chats = [...current, ...visited, ...savedChats].filter(
+  const local = [...current, ...visited].filter(
     ({ id }, index, all) => all.findIndex((other) => other.id === id) === index,
   );
+  // A chat of this visit that the server saved is listed once, as the local one.
+  const known = new Set(local.map(({ id, conversationId }) => conversationId ?? id));
+  const chats: ChatItem[] = [
+    ...local.map(({ id, turns }) => ({ id, title: turns[0].question })),
+    ...savedChats
+      .filter(({ id }) => !known.has(id))
+      .map(({ id, first_question }) => ({ id, title: first_question })),
+  ];
+
+  async function selectChat(id: string) {
+    const open = local.find((item) => item.id === id);
+    if (open) return openChat(open);
+    try {
+      await openChat(fromSaved(id, await getConversation(id)));
+    } catch {
+      show(t.toast.chatFailed);
+    }
+  }
 
   async function openChat(next?: Chat) {
     speech.stop();
@@ -253,7 +272,7 @@ export function ChatApp() {
         currentId={chat.id}
         onClose={useCallback(() => setMenuOpen(false), [])}
         onNewChat={() => (agreed ? openChat() : go("notice"))}
-        onSelect={(next) => openChat(next)}
+        onSelect={selectChat}
         onSignIn={() => go("signIn")}
         onSignOut={leaveAccount}
         onAbout={() => go("notice")}

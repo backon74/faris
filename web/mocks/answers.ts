@@ -10,6 +10,8 @@ interface MockAnswer {
   path: "fact" | "rag" | "followup" | "referral";
   matches: RegExp[];
   answer: Text;
+  /** The short value of a fact, shown large on the fact card. */
+  headline?: Text;
   sources?: (keyof typeof SOURCES)[];
   followup?: Record<UiLanguage, Followup>;
   referral?: Record<UiLanguage, Referral>;
@@ -72,8 +74,8 @@ const credits = (
   path: "rag",
   matches: [matches],
   answer: {
-    en: `${name.en} needs ${count.en} credits. [1]\n\nYou also need a cumulative GPA of at least 2.00 out of 4.00 to graduate. [1]`,
-    ar: `يتطلب تخصص ${name.ar} ${count.ar} ساعة معتمدة. [1]\n\nوتحتاج أيضًا إلى معدل تراكمي لا يقل عن ٢٫٠٠ من ٤٫٠٠ للتخرج. [1]`,
+    en: `${name.en} needs ${count.en} credits. [P1]\n\nYou also need a cumulative GPA of at least 2.00 out of 4.00 to graduate. [P1]`,
+    ar: `يتطلب تخصص ${name.ar} ${count.ar} ساعة معتمدة. [P1]\n\nوتحتاج أيضًا إلى معدل تراكمي لا يقل عن ٢٫٠٠ من ٤٫٠٠ للتخرج. [P1]`,
   },
   sources: [id],
 });
@@ -91,8 +93,8 @@ const anyMajor: MockAnswer = {
   path: "rag",
   matches: [],
   answer: {
-    en: "It depends on your major. These are four examples:\n\n- Computer Science needs 127 credits. [1]\n- Computer Engineering needs 124 credits. [2]\n- Finance needs 125 credits. [3]\n- Management needs 125 credits. [4]\n\nIn all four you also need a cumulative GPA of at least 2.00 out of 4.00. [1][2][3][4]",
-    ar: "يعتمد ذلك على تخصصك. هذه أربعة أمثلة:\n\n- علوم الحاسوب: ١٢٧ ساعة معتمدة. [1]\n- هندسة الحاسوب: ١٢٤ ساعة معتمدة. [2]\n- المالية: ١٢٥ ساعة معتمدة. [3]\n- الإدارة: ١٢٥ ساعة معتمدة. [4]\n\nوتحتاج في التخصصات الأربعة إلى معدل تراكمي لا يقل عن ٢٫٠٠ من ٤٫٠٠. [1][2][3][4]",
+    en: "It depends on your major. These are four examples:\n\n- Computer Science needs 127 credits. [P1]\n- Computer Engineering needs 124 credits. [P2]\n- Finance needs 125 credits. [P3]\n- Management needs 125 credits. [P4]\n\nIn all four you also need a cumulative GPA of at least 2.00 out of 4.00. [P1][P2][P3][P4]",
+    ar: "يعتمد ذلك على تخصصك. هذه أربعة أمثلة:\n\n- علوم الحاسوب: ١٢٧ ساعة معتمدة. [P1]\n- هندسة الحاسوب: ١٢٤ ساعة معتمدة. [P2]\n- المالية: ١٢٥ ساعة معتمدة. [P3]\n- الإدارة: ١٢٥ ساعة معتمدة. [P4]\n\nوتحتاج في التخصصات الأربعة إلى معدل تراكمي لا يقل عن ٢٫٠٠ من ٤٫٠٠. [P1][P2][P3][P4]",
   },
   sources: ["computerScience", "computerEngineering", "finance", "management"],
 };
@@ -102,9 +104,10 @@ const answers: MockAnswer[] = [
     id: "withdraw",
     path: "fact",
     matches: [WHEN, /withdraw|[اأ]?نسح[اب]|سحب/i],
+    headline: { en: "Sunday, 28 March 2027", ar: "الأحد ٢٨ مارس ٢٠٢٧" },
     answer: {
-      en: "Sunday, 28 March 2027\nThis is the last day to withdraw from a course in Spring 2027.",
-      ar: "الأحد ٢٨ مارس ٢٠٢٧\nهذا آخر يوم للانسحاب من مقرر في فصل ربيع ٢٠٢٧.",
+      en: "The last day to withdraw from a course in Spring 2027 is Sunday, 28 March 2027.",
+      ar: "آخر يوم للانسحاب من مقرر في فصل ربيع ٢٠٢٧ هو الأحد ٢٨ مارس ٢٠٢٧.",
     },
     sources: ["calendar"],
   },
@@ -112,9 +115,10 @@ const answers: MockAnswer[] = [
     id: "add-drop",
     path: "fact",
     matches: [WHEN, /add\s*(\/|and|&|or)\s*drop|الحذف/i],
+    headline: { en: "Thursday, 28 January 2027", ar: "الخميس ٢٨ يناير ٢٠٢٧" },
     answer: {
-      en: "Thursday, 28 January 2027\nThis is the last day to add or drop a course in Spring 2027.",
-      ar: "الخميس ٢٨ يناير ٢٠٢٧\nهذا آخر يوم لحذف المقررات أو إضافتها في فصل ربيع ٢٠٢٧.",
+      en: "The last day to add or drop a course in Spring 2027 is Thursday, 28 January 2027.",
+      ar: "آخر يوم لحذف المقررات أو إضافتها في فصل ربيع ٢٠٢٧ هو الخميس ٢٨ يناير ٢٠٢٧.",
     },
     sources: ["calendar"],
   },
@@ -122,9 +126,10 @@ const answers: MockAnswer[] = [
     id: "registrar",
     path: "fact",
     matches: [/registrar|(مكتب|قسم) التسجيل|المسجل/i],
+    headline: { en: "Student Commons, first floor", ar: "مبنى Student Commons، الطابق الأول" },
     answer: {
-      en: "Student Commons, first floor\nThe Registrar’s Office is in the Student Commons. You can also write to registrar@aubh.edu.bh.",
-      ar: "مبنى Student Commons، الطابق الأول\nيقع مكتب التسجيل في مبنى Student Commons. ويمكنك أيضًا الكتابة إلى registrar@aubh.edu.bh.",
+      en: "The Registrar’s Office is on the first floor of the Student Commons. You can also write to registrar@aubh.edu.bh.",
+      ar: "يقع مكتب التسجيل في الطابق الأول من مبنى Student Commons. ويمكنك أيضًا الكتابة إلى registrar@aubh.edu.bh.",
     },
     sources: ["registrar"],
   },
@@ -133,8 +138,8 @@ const answers: MockAnswer[] = [
     path: "rag",
     matches: [/gpa|معدل/i, /withdraw|\bw\b|نسح|سحب/i],
     answer: {
-      en: "No. A W shows on your transcript, but it has no impact on your GPA. [1]\n\nYou still pay the tuition and fees of the course. If you take it again later, you pay for it again. [1]\n\nThe last day to withdraw in Spring 2027 is 28 March 2027. [2]",
-      ar: "لا. تظهر علامة W في كشف درجاتك، لكنها لا تؤثر على معدلك. [1]\n\nتبقى ملزمًا بدفع رسوم المقرر. وإذا سجلت فيه مرة أخرى لاحقًا، تدفع رسومه من جديد. [1]\n\nآخر يوم للانسحاب في فصل ربيع ٢٠٢٧ هو ٢٨ مارس ٢٠٢٧. [2]",
+      en: "No. A W shows on your transcript, but it has no impact on your GPA. [P1]\n\nYou still pay the tuition and fees of the course. If you take it again later, you pay for it again. [P1]\n\nThe last day to withdraw in Spring 2027 is 28 March 2027. [P2]",
+      ar: "لا. تظهر علامة W في كشف درجاتك، لكنها لا تؤثر على معدلك. [P1]\n\nتبقى ملزمًا بدفع رسوم المقرر. وإذا سجلت فيه مرة أخرى لاحقًا، تدفع رسومه من جديد. [P1]\n\nآخر يوم للانسحاب في فصل ربيع ٢٠٢٧ هو ٢٨ مارس ٢٠٢٧. [P2]",
     },
     sources: ["handbook", "calendar"],
   },
@@ -143,8 +148,8 @@ const answers: MockAnswer[] = [
     path: "rag",
     matches: [/\bpay|tuition|\bfees?\b|أدفع|ادفع|دفع|الرسوم/i],
     answer: {
-      en: "The main way is online, in the Student Portal, with any major debit or credit card. [1]\n\nYou can also pay in other ways:\n\n- Fawateer, in your bank’s app or BenefitPay. Choose Education, then American University of Bahrain. [1]\n- A payment link that you ask the Finance Department for. [1]\n- A bank transfer. Send the proof of payment to the Finance Department. [1]\n- A card payment on campus, or a cash deposit at a Khaleeji Bank branch. [1]\n\nAlways include your student ID and full name. Without them, the payment may not reach your account until it is checked. [1]",
-      ar: "الطريقة الأساسية هي الدفع إلكترونيًا عبر بوابة الطالب بأي بطاقة خصم أو ائتمان رئيسية. [1]\n\nويمكنك أيضًا الدفع بطرق أخرى:\n\n- خدمة فواتير في تطبيق مصرفك أو بنفت بي. اختر التعليم ثم الجامعة الأمريكية بالبحرين. [1]\n- رابط دفع تطلبه من قسم المالية. [1]\n- تحويل مصرفي، مع إرسال إثبات الدفع إلى قسم المالية. [1]\n- الدفع بالبطاقة في الحرم الجامعي، أو الإيداع النقدي في أي فرع لمصرف Khaleeji Bank. [1]\n\nاكتب دائمًا رقمك الجامعي واسمك الكامل. من دونهما قد لا يصل المبلغ إلى حسابك قبل التحقق منه. [1]",
+      en: "The main way is online, in the Student Portal, with any major debit or credit card. [P1]\n\nYou can also pay in other ways:\n\n- Fawateer, in your bank’s app or BenefitPay. Choose Education, then American University of Bahrain. [P1]\n- A payment link that you ask the Finance Department for. [P1]\n- A bank transfer. Send the proof of payment to the Finance Department. [P1]\n- A card payment on campus, or a cash deposit at a Khaleeji Bank branch. [P1]\n\nAlways include your student ID and full name. Without them, the payment may not reach your account until it is checked. [P1]",
+      ar: "الطريقة الأساسية هي الدفع إلكترونيًا عبر بوابة الطالب بأي بطاقة خصم أو ائتمان رئيسية. [P1]\n\nويمكنك أيضًا الدفع بطرق أخرى:\n\n- خدمة فواتير في تطبيق مصرفك أو بنفت بي. اختر التعليم ثم الجامعة الأمريكية بالبحرين. [P1]\n- رابط دفع تطلبه من قسم المالية. [P1]\n- تحويل مصرفي، مع إرسال إثبات الدفع إلى قسم المالية. [P1]\n- الدفع بالبطاقة في الحرم الجامعي، أو الإيداع النقدي في أي فرع لمصرف Khaleeji Bank. [P1]\n\nاكتب دائمًا رقمك الجامعي واسمك الكامل. من دونهما قد لا يصل المبلغ إلى حسابك قبل التحقق منه. [P1]",
     },
     sources: ["payment"],
   },
@@ -208,10 +213,20 @@ export function detectLanguage(question: string): AnswerLanguage {
   return "en";
 }
 
+/** A fixed id, so a saved chat shows the same sources as a live one. */
+const mockId = (kind: Source["kind"], index: number) =>
+  `00000000-0000-4000-${kind === "fact" ? "9" : "8"}000-${String(index + 1).padStart(12, "0")}`;
+
+const sourceKeys = Object.keys(SOURCES);
+
 export function sourcesOf(item: MockAnswer, language: UiLanguage): Source[] {
-  return (item.sources ?? []).map((id) => {
-    const source: { title: Text; url: string; term?: Text } = SOURCES[id];
+  return (item.sources ?? []).map((key, index) => {
+    const source: { title: Text; url: string; term?: Text } = SOURCES[key];
+    const fact = item.path === "fact";
     return {
+      ref: fact ? null : `P${index + 1}`,
+      kind: fact ? "fact" : "passage",
+      id: fact ? mockId("fact", answers.indexOf(item)) : mockId("passage", sourceKeys.indexOf(key)),
       title: source.title[language],
       url: source.url,
       last_verified: LAST_VERIFIED,
@@ -220,13 +235,20 @@ export function sourcesOf(item: MockAnswer, language: UiLanguage): Source[] {
   });
 }
 
-export function toFinal(item: MockAnswer, language: AnswerLanguage, logId: string): ChatFinal {
+export function toFinal(
+  item: MockAnswer,
+  language: AnswerLanguage,
+  logId: string,
+  conversationId: string | null,
+): ChatFinal {
   const answerIn: UiLanguage = language === "en" ? "en" : "ar";
   return {
     log_id: logId,
+    conversation_id: conversationId,
     path: item.path,
     language,
     answer: item.answer[answerIn],
+    headline: item.headline?.[answerIn] ?? null,
     sources: sourcesOf(item, answerIn),
     followup: item.followup?.[answerIn] ?? null,
     referral: item.referral?.[answerIn] ?? null,

@@ -76,7 +76,8 @@
     "phone": "Phone",
     "location": "Location",
     "helpdesk": "Open a helpdesk request",
-    "copyQuestion": "Copy my question"
+    "copyQuestion": "Copy my question",
+    "partial_intro": "For the rest of this answer, please contact:"
   },
   "error": {
     "title": "Faris can’t answer right now",
@@ -206,6 +207,7 @@
     "noVoice": "Voice is not available right now. You can still read the answer.",
     "signedIn": "You are signed in",
     "signedOut": "You are signed out",
-    "copied": "Question copied"
+    "copied": "Question copied",
+    "chatFailed": "This chat could not be opened. Try again."
   }
 }

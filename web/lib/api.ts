@@ -3,8 +3,9 @@ import type {
   ChatRequest,
   Profile,
   ProfileRequest,
+  ConversationSummary,
   RatingRequest,
-  SavedConversation,
+  SavedMessage,
   SpeechRequest,
   Transcript,
 } from "@shared/api";
@@ -94,6 +95,12 @@ export async function deleteProfile() {
   await send("DELETE", "/me/profile");
 }
 
-export async function getConversations(): Promise<SavedConversation[]> {
+/** The student's saved chats, newest first. */
+export async function getConversations(): Promise<ConversationSummary[]> {
   return (await send("GET", "/me/conversations")).json();
+}
+
+/** The messages of one saved chat, oldest first. */
+export async function getConversation(id: string): Promise<SavedMessage[]> {
+  return (await send("GET", `/me/conversations/${encodeURIComponent(id)}`)).json();
 }

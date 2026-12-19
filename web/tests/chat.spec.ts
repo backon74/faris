@@ -24,13 +24,25 @@ async function signIn(page: Page) {
   await expect(page.getByRole("button", { name: "My profile" })).toBeVisible();
 }
 
+const passage = (ref: string, title: string) => ({
+  ref,
+  kind: "passage" as const,
+  id: `00000000-0000-4000-8000-00000000000${ref.slice(1)}`,
+  title,
+  url: `https://aubh.edu.bh/${title.toLowerCase().replace(/ /g, "-")}/`,
+  last_verified: "2026-12-19",
+  term: null,
+});
+
 const final = (data: Partial<ChatFinal>): ChatEvent => ({
   event: "final",
   data: {
     log_id: "11111111-1111-4111-8111-111111111111",
+    conversation_id: null,
     path: "rag",
     language: "en",
     answer: "",
+    headline: null,
     sources: [],
     followup: null,
     referral: null,
@@ -141,7 +153,7 @@ test.describe("design contract, Section 5", () => {
     const requests = await serve(page, [
       { event: "state", data: { state: "thinking" } },
       { event: "meta", data: { path: "fact" } },
-      final({ path: "fact", answer: "Short answer\nFull sentence." }),
+      final({ path: "fact", headline: "Short answer", answer: "Full sentence." }),
     ]);
     await openChat(page);
     for (let count = 1; count <= 6; count++) {
@@ -156,7 +168,44 @@ test.describe("design contract, Section 5", () => {
     });
     expect(requests[5].history).toHaveLength(8);
     expect(requests[5].history[0]).toEqual({ sender: "student", content: "Question 2" });
-    expect(requests[5].history[1]).toEqual({ sender: "faris", content: "Short answer\nFull sentence." });
+    expect(requests[5].history[1]).toEqual({ sender: "faris", content: "Full sentence." });
+  });
+
+  test("the conversation id from the final event is sent with the next question", async ({ page }) => {
+    const id = "22222222-2222-4222-8222-222222222222";
+    const requests = await serve(page, [final({ path: "fact", answer: "Done", conversation_id: id })]);
+    await openChat(page);
+    await ask(page, "First");
+    await expect(page.getByRole("button", { name: "Copy" })).toHaveCount(1);
+    await ask(page, "Second");
+    await expect.poll(() => requests.length).toBe(2);
+    expect(requests[0].conversation_id).toBeNull();
+    expect(requests[1].conversation_id).toBe(id);
+  });
+
+  test("a fact without a headline shows only its sentence", async ({ page }) => {
+    await serve(page, [final({ path: "fact", answer: "The library is open every day." })]);
+    await openChat(page);
+    await ask(page, "When is the library open?");
+    await expect(page.getByText("The library is open every day.")).toBeVisible();
+    await expect(page.getByRole("log").getByRole("heading", { level: 2 })).toHaveCount(0);
+  });
+
+  test("markers keep the prompt numbers but are shown as 1, 2", async ({ page }) => {
+    await serve(page, [
+      { event: "meta", data: { path: "rag" } },
+      { event: "token", data: { text: "First point. [P1] " } },
+      { event: "token", data: { text: "Second point. [P3]" } },
+      final({
+        answer: "First point. [P1] Second point. [P3]",
+        sources: [passage("P1", "Student Handbook"), passage("P3", "Methods of Payment")],
+      }),
+    ]);
+    await openChat(page);
+    await ask(page, "Two sources");
+    await expect(page.getByRole("button", { name: "Source 3" })).toHaveCount(0);
+    await page.getByRole("button", { name: "Source 2" }).click();
+    await expect(page.getByRole("link", { name: "Methods of Payment" })).toBeFocused();
   });
 
   test("the history contains the follow-up question, so the server knows what was asked", async ({ page }) => {
@@ -183,10 +232,11 @@ test.describe("design contract, Section 5", () => {
     await serve(page, [
       { event: "state", data: { state: "thinking" } },
       { event: "meta", data: { path: "rag" } },
-      { event: "token", data: { text: "The first sentence has a source. [P1] " } },
+      { event: "token", data: { text: "The first sentence has a source. [P1]" } },
       final({
         path: "referral",
-        answer: "This office can tell you the rest.",
+        answer: "The first sentence has a source. [P1]",
+        sources: [passage("P1", "Student Handbook")],
         referral: {
           office: "Registrar’s Office",
           email: "registrar@aubh.edu.bh",
@@ -200,7 +250,7 @@ test.describe("design contract, Section 5", () => {
     await openChat(page);
     await ask(page, "A question with half an answer");
     await expect(page.getByText("The first sentence has a source.")).toBeVisible();
-    await expect(page.getByText("This office can tell you the rest.")).toBeVisible();
+    await expect(page.getByText("For the rest of this answer, please contact:")).toBeVisible();
     await expect(page.getByRole("heading", { name: "Registrar’s Office" })).toBeVisible();
   });
 
@@ -325,7 +375,9 @@ test.describe("account", () => {
     await openChat(page);
     await signIn(page);
     await page.getByRole("button", { name: "Chats" }).click();
+    const loaded = page.waitForResponse("**/api/v1/me/conversations/*");
     await page.getByRole("button", { name: "When is the last day to withdraw from a course?" }).click();
+    expect((await loaded).ok()).toBe(true);
     await expect(page.getByRole("heading", { name: "Sunday, 28 March 2027" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Copy" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Helpful", exact: true })).toHaveCount(0);

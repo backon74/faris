@@ -1,5 +1,5 @@
 import { SmallStar } from "@/components/stage/SmallStar";
-import { displayLanguage, formatDate, keepDateTogether, splitFact } from "@/lib/format";
+import { displayLanguage, formatDate, keepDateTogether } from "@/lib/format";
 import type { ChatFinal } from "@shared/api";
 import { direction, strings } from "@shared/i18n";
 import styles from "./FactCard.module.css";
@@ -8,17 +8,16 @@ import styles from "./FactCard.module.css";
 export function FactCard({ final, live }: { final: ChatFinal; live: boolean }) {
   const language = displayLanguage(final.language, final.answer);
   const t = strings[language].answer;
-  const { headline, body } = splitFact(final.answer);
 
   return (
     <section className={`glass arrive ${styles.card}`} lang={language} dir={direction(language)}>
       <SmallStar live={live} className={styles.star} />
       <div className={`arrive ${styles.answer}`}>
-        {headline && <h2>{keepDateTogether(headline)}</h2>}
-        <p>{body}</p>
+        {final.headline && <h2>{keepDateTogether(final.headline)}</h2>}
+        <p>{final.answer}</p>
       </div>
       {final.sources.map((source) => (
-        <dl key={source.url} className={`arrive ${styles.details}`}>
+        <dl key={source.id} className={`arrive ${styles.details}`}>
           <div>
             <dt>{t.source}</dt>
             <dd>
