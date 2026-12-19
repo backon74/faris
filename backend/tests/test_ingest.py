@@ -50,6 +50,8 @@ def data(tmp_path: Path) -> Path:
 @pytest.fixture
 def db():
     with psycopg.connect(DATABASE_URL) as connection:
+        # Opens the outer transaction. Without it, Ingest.run() commits its own.
+        connection.execute("select 1")
         yield connection
         connection.rollback()
 

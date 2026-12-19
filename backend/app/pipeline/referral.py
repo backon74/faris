@@ -54,11 +54,16 @@ def referral_sentence(office_en: str, office_ar: str, language: AnswerLanguage) 
 
 
 async def office(connection: AsyncConnection, office_id: UUID | None) -> dict:
-    """The office's current row, or the AUBH main contact."""
+    """The office's current row, or the AUBH main contact when there is no
+    office or it has no email, phone or helpdesk form yet."""
     row = None
     if office_id is not None:
         row = await (
-            await connection.execute("select * from public.offices where id = %s", (office_id,))
+            await connection.execute(
+                """select * from public.offices
+                   where id = %s and coalesce(email, phone, helpdesk_url) is not null""",
+                (office_id,),
+            )
         ).fetchone()
     if row is None:
         row = await (

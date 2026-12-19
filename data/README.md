@@ -10,6 +10,7 @@ Everything the Knowledge Base is loaded from. `backend/scripts/ingest.py` loads 
 | `facts/question_forms.csv` | Ways students ask for each `fact_key`, in English, Arabic, Gulf dialect and mixed. Used for that fact in every term |
 | `sources/sources.csv` | Pages and PDFs that become documents and passages |
 | `sources/pages/` | Text saved by `backend/scripts/collect.py`. Not committed: the repository is public and the text is AUBH's. Run the script to rebuild it |
+| `test_questions/` | The 20 practice questions of the proof of concept |
 | `glossary.csv` | AUBH terms in English and Arabic (`term_en`, `term_ar`). Used when the Arabic facts are written, by Question Understanding and by the Answer Generator |
 
 ## Facts status

@@ -254,6 +254,29 @@ test.describe("design contract, Section 5", () => {
     await expect(page.getByRole("heading", { name: "Registrar’s Office" })).toBeVisible();
   });
 
+  test("a referral to an office without a phone or helpdesk form still shows", async ({ page }) => {
+    await serve(page, [
+      final({
+        path: "referral",
+        answer: "For this question, please contact: Registrar’s Office.",
+        referral: {
+          office: "Registrar’s Office",
+          email: "registrar@aubh.edu.bh",
+          phone: null,
+          location: "Student Commons, first floor",
+          helpdesk_url: null,
+        },
+        mascot_state: "unsure",
+      }),
+    ]);
+    await openChat(page);
+    await ask(page, "When are finals?");
+    await expect(page.getByRole("heading", { name: "Registrar’s Office" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "registrar@aubh.edu.bh" })).toBeVisible();
+    await expect(page.getByText("Phone", { exact: true })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Open a helpdesk request" })).toHaveCount(0);
+  });
+
   test("path error and a stream without a final event both show the error card", async ({ page }) => {
     await serve(
       page,

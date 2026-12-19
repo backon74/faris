@@ -166,30 +166,39 @@ function ReferralDetails({
     <section className={`arrive ${styles.referral}`}>
       {partial && <p>{t.partial_intro}</p>}
       <h3>{referral.office}</h3>
+      {/* An office may have no phone, email, location or form yet. */}
       <dl>
-        <div>
-          <dt>{t.email}</dt>
-          <dd>
-            <a href={`mailto:${referral.email}`}>{referral.email}</a>
-          </dd>
-        </div>
-        <div>
-          <dt>{t.phone}</dt>
-          <dd>
-            <a href={`tel:${referral.phone.replace(/\s/g, "")}`} className={styles.phone}>
-              {referral.phone}
-            </a>
-          </dd>
-        </div>
-        <div>
-          <dt>{t.location}</dt>
-          <dd>{referral.location}</dd>
-        </div>
+        {referral.email && (
+          <div>
+            <dt>{t.email}</dt>
+            <dd>
+              <a href={`mailto:${referral.email}`}>{referral.email}</a>
+            </dd>
+          </div>
+        )}
+        {referral.phone && (
+          <div>
+            <dt>{t.phone}</dt>
+            <dd>
+              <a href={`tel:${referral.phone.replace(/\s/g, "")}`} className={styles.phone}>
+                {referral.phone}
+              </a>
+            </dd>
+          </div>
+        )}
+        {referral.location && (
+          <div>
+            <dt>{t.location}</dt>
+            <dd>{referral.location}</dd>
+          </div>
+        )}
       </dl>
       <div className={styles.buttons}>
-        <a className={styles.helpdesk} href={referral.helpdesk_url} target="_blank" rel="noopener noreferrer">
-          {t.helpdesk}
-        </a>
+        {referral.helpdesk_url && (
+          <a className={styles.helpdesk} href={referral.helpdesk_url} target="_blank" rel="noopener noreferrer">
+            {t.helpdesk}
+          </a>
+        )}
         <Button onClick={copyQuestion}>
           <Icon name="copy" />
           {t.copyQuestion}
