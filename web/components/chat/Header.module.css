@@ -31,6 +31,26 @@
   }
 }
 
+.staff {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 23px;
+  background-color: rgb(13 26 66 / 0.62);
+  box-shadow: inset 0 0 0 1px rgb(196 216 255 / 0.2);
+  color: #fff;
+  font-size: 15px;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .staff:hover {
+    background-color: rgb(38 64 138 / 0.8);
+  }
+}
+
 .mark {
   width: 44px;
   height: 44px;
@@ -47,7 +67,8 @@
   }
 
   /* Sign in is also in the chats panel. */
-  .header .signIn {
+  .header .signIn,
+  .header .staff {
     display: none;
   }
 

@@ -96,7 +96,7 @@ def test_an_unknown_role_is_ignored(client):
 @pytest.mark.parametrize(
     "bad_token",
     [
-        token(exp=int(time.time()) - 10),
+        token(exp=int(time.time()) - 60),
         token(aud="anon"),
         token(iss="https://evil.example/auth/v1"),
         token(key=OTHER_KEY),
@@ -122,3 +122,9 @@ def test_staff_endpoints_refuse_students(client):
 def test_admin_endpoints_refuse_staff_editors(client):
     assert client.get("/admin", headers=auth(token(user_role="staff_editor"))).status_code == 403
     assert client.get("/admin", headers=auth(token(user_role="admin"))).status_code == 200
+
+
+def test_a_token_from_a_clock_slightly_ahead_is_accepted(client):
+    now = int(time.time())
+    response = client.get("/student", headers=auth(token(iat=now + 10)))
+    assert response.status_code == 200

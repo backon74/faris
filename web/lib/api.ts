@@ -20,14 +20,16 @@ export class ApiError extends Error {
   constructor(
     public status: number,
     request: string,
+    /** The server's {"detail": "..."} message, when it sent one. */
+    public detail: string | null = null,
   ) {
     super(`${request} failed with status ${status}`);
   }
 }
 
 /** Sends one request. Guests send no token (design contract, Section 5). */
-async function send(
-  method: "GET" | "POST" | "PUT" | "DELETE",
+export async function send(
+  method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE",
   path: string,
   body?: object,
   signal?: AbortSignal,
@@ -44,7 +46,11 @@ async function send(
     body: isForm ? body : body && JSON.stringify(body),
     signal,
   });
-  if (!response.ok) throw new ApiError(response.status, `${method} ${path}`);
+  if (!response.ok) {
+    const body = await response.json().catch(() => null);
+    const detail = typeof body?.detail === "string" ? body.detail : null;
+    throw new ApiError(response.status, `${method} ${path}`, detail);
+  }
   return response;
 }
 

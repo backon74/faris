@@ -12,7 +12,7 @@ import { useStage } from "@/components/stage/Stage";
 import { Toast } from "@/components/ui/Toast";
 import { getConversation, getConversations, transcribe } from "@/lib/api";
 import { glide, leave } from "@/lib/motion";
-import { getToken, signOut } from "@/lib/session";
+import { getRole, getToken, signOut } from "@/lib/session";
 import { fromSaved, isWaiting, useChat, type Chat, type Turn } from "@/lib/useChat";
 import type { ConversationSummary } from "@shared/api";
 import { useRecorder } from "@/lib/useRecorder";
@@ -42,6 +42,7 @@ export function ChatApp() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [agreed, setAgreed] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
+  const [staff, setStaff] = useState(false);
   const [savedChats, setSavedChats] = useState<ConversationSummary[]>([]);
   const [draft, setDraft] = useState("");
   const [spoken, setSpoken] = useState(false);
@@ -70,6 +71,15 @@ export function ChatApp() {
             ? "think"
             : "chat";
   useEffect(() => engine?.set(view, mascot, language === "ar"), [engine, view, mascot, language]);
+
+  // Staff see a way to their dashboard. The backend checks the role itself.
+  useEffect(() => {
+    let live = true;
+    (signedIn ? getRole() : Promise.resolve(null)).then((role) => live && setStaff(role !== null));
+    return () => {
+      live = false;
+    };
+  }, [signedIn]);
 
   // --- Messages at the bottom ---
 
@@ -283,6 +293,7 @@ export function ChatApp() {
       <div className={styles.page} inert={menuOpen}>
         <Header
           signedIn={signedIn}
+          staff={staff}
           menuOpen={menuOpen}
           onHome={() => go("splash")}
           onMenu={() => setMenuOpen(true)}
