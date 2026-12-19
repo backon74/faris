@@ -32,3 +32,6 @@ playwright-report/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Source pages saved by backend/scripts/collect.py (AUBH text; rebuilt, not committed)
+data/sources/pages/

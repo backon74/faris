@@ -1,0 +1,42 @@
+fact_key,language,text
+first_day_of_classes,en,When do classes start?
+first_day_of_classes,en,What is the first day of classes?
+first_day_of_classes,en,When does the semester begin?
+first_day_of_classes,ar,متى تبدأ الدراسة؟
+first_day_of_classes,ar,ما هو أول يوم للدراسة؟
+first_day_of_classes,ar,متى يبدأ الفصل الدراسي؟
+first_day_of_classes,mixed,متى يبدأ الـ semester؟
+add_drop_end,en,When does add/drop end?
+add_drop_end,en,What is the last day to add or drop a course?
+add_drop_end,en,Until when can I drop a class?
+add_drop_end,ar,متى تنتهي فترة الحذف والإضافة؟
+add_drop_end,ar,ما هو آخر يوم لحذف أو إضافة مقرر؟
+add_drop_end,ar,لين متى أقدر أضيف أو أحذف مادة؟
+add_drop_end,mixed,متى آخر يوم add/drop؟
+withdraw_deadline,en,When is the last day to withdraw from a course?
+withdraw_deadline,en,What is the withdrawal deadline?
+withdraw_deadline,en,Until when can I withdraw from a class?
+withdraw_deadline,ar,متى آخر يوم للانسحاب من مقرر؟
+withdraw_deadline,ar,ما هو الموعد النهائي للانسحاب؟
+withdraw_deadline,ar,لين متى أقدر أنسحب من مادة؟
+withdraw_deadline,mixed,متى آخر يوم أسوي withdraw؟
+last_day_of_classes,en,When is the last day of classes?
+last_day_of_classes,en,When do classes end?
+last_day_of_classes,ar,متى آخر يوم للدراسة؟
+last_day_of_classes,ar,متى تنتهي الدراسة؟
+last_day_of_classes,mixed,متى آخر يوم classes؟
+final_exams,en,When are final exams?
+final_exams,en,When is the finals period?
+final_exams,ar,متى الاختبارات النهائية؟
+final_exams,ar,متى تبدأ الاختبارات النهائية؟
+final_exams,mixed,متى الـ finals؟
+grades_release,en,When are grades released?
+grades_release,en,When will I get my final grades?
+grades_release,ar,متى تصدر الدرجات؟
+grades_release,ar,متى تطلع الدرجات؟
+grades_release,mixed,متى تطلع الـ grades؟
+registrar_location,en,Where is the Registrar’s Office?
+registrar_location,en,Where can I find the Registrar?
+registrar_location,ar,أين يقع مكتب التسجيل؟
+registrar_location,ar,وين مكتب التسجيل؟
+registrar_location,mixed,وين الـ registrar؟
