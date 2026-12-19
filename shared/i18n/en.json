@@ -120,6 +120,9 @@
     "emailError": "Enter your email address, for example name@aubh.edu.bh.",
     "passwordError": "Enter your password.",
     "failed": "We could not sign you in. Check your email and password, then try again.",
+    "create": "Create an account",
+    "checkEmail": "Check your email and open the link to confirm your account. Then sign in here.",
+    "createFailed": "We could not create your account. Use a password of at least 6 characters, or sign in if you already have an account.",
     "demo": "This is a prototype without real accounts. Type any email and password, but not your real AUBH password."
   },
   "profile": {

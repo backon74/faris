@@ -123,9 +123,11 @@ export function ChatApp() {
     } catch {
       // The browser blocks storage, so the notice is shown every time.
     }
-    if (!getToken()) return;
-    setSignedIn(true);
-    loadChats();
+    getToken().then((token) => {
+      if (!token) return;
+      setSignedIn(true);
+      loadChats();
+    });
   }, [loadChats]);
 
   function agree() {

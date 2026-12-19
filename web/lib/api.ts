@@ -33,7 +33,7 @@ async function send(
   signal?: AbortSignal,
 ) {
   const headers = new Headers();
-  const token = getToken();
+  const token = await getToken();
   if (token) headers.set("Authorization", `Bearer ${token}`);
   const isForm = body instanceof FormData;
   if (body && !isForm) headers.set("Content-Type", "application/json");
