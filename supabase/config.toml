@@ -1,0 +1,15 @@
+# Local Supabase (supabase start). Only the settings Faris changes are listed;
+# everything else keeps the CLI defaults.
+project_id = "faris"
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[auth]
+site_url = "http://localhost:3000"
+
+# Copies user_roles into the JWT (migration 20261219120400_auth_hook.sql).
+[auth.hook.custom_access_token]
+enabled = true
+uri = "pg-functions://postgres/public/custom_access_token_hook"
