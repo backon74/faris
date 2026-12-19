@@ -1,25 +1,59 @@
 import { IS_MOCK } from "./config";
+import { supabase } from "./supabase";
 
-// The student's session. Supabase Auth replaces signIn, signOut and getToken
-// when the project exists. Nothing else in the app knows how sign-in works.
+// The student's session. With the mock API the app signs in locally; with
+// the real API it uses Supabase Auth (email and password). Nothing else in
+// the app knows how sign-in works.
 
-const KEY = "faris_session";
+const MOCK_KEY = "faris_session";
 
-export function getToken(): string | null {
-  try {
-    return localStorage.getItem(KEY);
-  } catch {
-    return null; // The browser blocks storage.
+/** The access token for the API, or null for a guest. Supabase refreshes it. */
+export async function getToken(): Promise<string | null> {
+  if (IS_MOCK) {
+    try {
+      return localStorage.getItem(MOCK_KEY);
+    } catch {
+      return null; // The browser blocks storage.
+    }
   }
+  const { data } = await supabase().auth.getSession();
+  return data.session?.access_token ?? null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars -- the mock never reads the password
 export async function signIn(email: string, password: string) {
-  if (!IS_MOCK) throw new Error("Supabase Auth is not connected yet");
-  await new Promise((resolve) => setTimeout(resolve, 500));
-  localStorage.setItem(KEY, "mock-student");
+  if (IS_MOCK) {
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    localStorage.setItem(MOCK_KEY, "mock-student");
+    return;
+  }
+  const { error } = await supabase().auth.signInWithPassword({ email, password });
+  if (error) throw error;
+}
+
+/**
+ * Creates an account. Returns true when the student is signed in at once,
+ * false when Supabase first sends a confirmation email.
+ */
+export async function signUp(email: string, password: string): Promise<boolean> {
+  if (IS_MOCK) {
+    await signIn(email, password);
+    return true;
+  }
+  const { data, error } = await supabase().auth.signUp({
+    email,
+    password,
+    options: { emailRedirectTo: window.location.origin },
+  });
+  if (error) throw error;
+  return data.session !== null;
 }
 
 export async function signOut() {
-  localStorage.removeItem(KEY);
+  if (IS_MOCK) {
+    localStorage.removeItem(MOCK_KEY);
+    return;
+  }
+  const { error } = await supabase().auth.signOut();
+  // Offline: sign out this device anyway.
+  if (error) await supabase().auth.signOut({ scope: "local" });
 }

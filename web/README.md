@@ -41,8 +41,10 @@ The mock knows only the answers in `mocks/answers.ts`. For any other question it
 ## Connect the backend
 
 1. Set `NEXT_PUBLIC_API_BASE_URL` in `.env.local`, for example `http://localhost:8000/api/v1`, and restart.
-2. The backend must allow requests from the address of the web app (CORS), with the headers `Authorization` and `Content-Type`.
-3. Replace the mock sign-in in `lib/session.ts` with Supabase Auth. No other file knows how sign-in works.
+2. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (see `.env.example`). With the real API, `lib/session.ts` signs in with Supabase Auth (email and password) and sends the access token to the backend; with the mock it signs in locally. No other file knows how sign-in works.
+3. The backend allows requests from `localhost:3000` and the Vercel addresses (CORS), with the headers `Authorization` and `Content-Type`.
+
+"Create an account" on the sign-in screen calls Supabase sign-up. When the project requires email confirmation, the student confirms by email, then signs in.
 
 The app follows Section 5 of the design contract (v4.1), and `tests/chat.spec.ts` checks it:
 
