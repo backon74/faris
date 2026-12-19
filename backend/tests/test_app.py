@@ -17,7 +17,9 @@ class DownDatabase(Database):
 
 
 def test_health_answers_without_the_database(config):
-    with TestClient(create_app(config, db=DownDatabase("postgresql://localhost/none"))) as client:
+    with TestClient(
+        create_app(config, db=DownDatabase("postgresql://localhost/none"), pipeline=object())
+    ) as client:
         assert client.get("/api/v1/health").json() == {"status": "ok"}
         response = client.get("/api/v1/health/db")
         assert response.status_code == 503
@@ -25,7 +27,9 @@ def test_health_answers_without_the_database(config):
 
 
 def test_cors_allows_the_web_app_and_the_auth_header(config):
-    with TestClient(create_app(config, db=DownDatabase("postgresql://localhost/none"))) as client:
+    with TestClient(
+        create_app(config, db=DownDatabase("postgresql://localhost/none"), pipeline=object())
+    ) as client:
         for origin in ("http://localhost:3000", "https://faris-git-main-team.vercel.app"):
             response = client.options(
                 "/api/v1/health",
@@ -45,5 +49,5 @@ def test_cors_allows_the_web_app_and_the_auth_header(config):
 
 @needs_database
 def test_health_db_reaches_the_database(config):
-    with TestClient(create_app(config, db=Database(TEST_DATABASE_URL))) as client:
+    with TestClient(create_app(config, db=Database(TEST_DATABASE_URL), pipeline=object())) as client:
         assert client.get("/api/v1/health/db").json() == {"status": "ok"}
