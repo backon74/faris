@@ -403,6 +403,19 @@ test.describe("languages", () => {
     await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
   });
 
+  test("an Arabic answer labels its passages as English sources", async ({ page }) => {
+    await openChat(page);
+    await ask(page, "هل تؤثر علامة W على معدلي؟");
+    await expect(page.getByRole("link", { name: "دليل الطالب ٢٠٢٦-٢٠٢٧" })).toHaveAttribute("hreflang", "en");
+    await expect(page.getByText("مصدر باللغة الإنجليزية")).toHaveCount(2);
+
+    await ask(page, "Does a W affect my GPA?");
+    // A streamed answer shows its sources once the text is written.
+    await expect(page.getByRole("button", { name: "Copy" })).toHaveCount(2, { timeout: 15_000 });
+    await expect(page.getByRole("link", { name: "Student Handbook 2026-2027" })).toBeVisible();
+    await expect(page.getByText("English source")).toHaveCount(0);
+  });
+
   test("switching the language keeps the chat", async ({ page }) => {
     await openChat(page);
     await ask(page, "Where is the Registrar?");

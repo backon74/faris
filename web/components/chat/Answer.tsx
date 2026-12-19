@@ -97,8 +97,13 @@ export function Answer({ turn, newest, speech, onAsk, onCopied }: AnswerProps) {
   );
 }
 
+/**
+ * Passages are English pages (design contract, Section 5). In an Arabic
+ * answer their titles are Arabic, so each one is labeled as an English source.
+ */
 function Sources({ sources, language }: { sources: Source[]; language: UiLanguage }) {
   const t = strings[language].answer;
+  const englishSource = strings[language].sources.english_source;
   return (
     <section className={`arrive ${styles.sources}`}>
       <h3>{t.sources}</h3>
@@ -107,9 +112,18 @@ function Sources({ sources, language }: { sources: Source[]; language: UiLanguag
           <li key={source.id}>
             <span className={styles.number}>{formatNumber(index + 1, language)}</span>
             <div>
-              <a href={source.url} target="_blank" rel="noopener noreferrer" data-source={index + 1}>
+              <a
+                href={source.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                hrefLang={source.kind === "passage" ? "en" : undefined}
+                data-source={index + 1}
+              >
                 {source.title}
               </a>
+              {language === "ar" && source.kind === "passage" && (
+                <p className={styles.englishSource}>{englishSource}</p>
+              )}
               <p>
                 {t.lastVerified}{" "}
                 <time dateTime={source.last_verified}>{formatDate(source.last_verified, language)}</time>

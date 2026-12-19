@@ -209,5 +209,8 @@
     "signedOut": "You are signed out",
     "copied": "Question copied",
     "chatFailed": "This chat could not be opened. Try again."
+  },
+  "sources": {
+    "english_source": "English source"
   }
 }
