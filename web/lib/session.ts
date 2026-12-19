@@ -57,3 +57,22 @@ export async function signOut() {
   // Offline: sign out this device anyway.
   if (error) await supabase().auth.signOut({ scope: "local" });
 }
+
+export type StaffRole = "staff_editor" | "admin";
+
+/**
+ * The staff role in the access token (the Custom Access Token hook adds it).
+ * Only decides what the dashboard shows: the backend checks the role on
+ * every request.
+ */
+export async function getRole(): Promise<StaffRole | null> {
+  const token = await getToken();
+  if (!token || IS_MOCK) return null;
+  try {
+    const payload = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    const role = JSON.parse(atob(payload)).user_role;
+    return role === "staff_editor" || role === "admin" ? role : null;
+  } catch {
+    return null;
+  }
+}

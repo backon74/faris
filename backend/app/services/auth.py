@@ -34,6 +34,9 @@ class InvalidToken(Exception):
     pass
 
 
+CLOCK_LEEWAY_SECONDS = 30
+
+
 class TokenVerifier:
     def __init__(self, supabase_url: str):
         base = supabase_url.rstrip("/")
@@ -50,6 +53,9 @@ class TokenVerifier:
                 audience="authenticated",
                 issuer=self.issuer,
                 options={"require": ["exp", "sub", "aud", "iss"]},
+                # A token made a moment ago can look a few seconds early when
+                # this computer's clock is behind Supabase's.
+                leeway=CLOCK_LEEWAY_SECONDS,
             )
             user_id = UUID(claims["sub"])
         except (jwt.PyJWTError, ValueError) as error:

@@ -71,3 +71,9 @@ export function citationNumbers(text: string): Map<string, number> {
 /** The answer without source numbers and list marks, for the voice and the clipboard. */
 export const plainText = (answer: string) =>
   answer.replace(/ ?\[P\d+\]/g, "").replace(/^- /gm, "");
+
+/** A date as "2026-12-20" in this computer's time zone (toISOString gives UTC). */
+export function localDay(date = new Date()) {
+  const pad = (value: number) => String(value).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
