@@ -1,0 +1,182 @@
+import { useRef, useState } from "react";
+import { SmallStar } from "@/components/stage/SmallStar";
+import { Button } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
+import { detectTextLanguage, displayLanguage, formatDate, formatNumber } from "@/lib/format";
+import { useSteadyText } from "@/lib/useSteadyText";
+import type { Turn } from "@/lib/useChat";
+import type { Speech } from "@/lib/useSpeech";
+import type { Referral, Source, UiLanguage } from "@shared/api";
+import { direction, strings } from "@shared/i18n";
+import styles from "./Answer.module.css";
+import { AnswerActions } from "./AnswerActions";
+import { FactCard } from "./FactCard";
+import { FollowupChoices } from "./FollowupChoices";
+import { RichText } from "./RichText";
+
+interface AnswerProps {
+  turn: Turn;
+  newest: boolean;
+  speech: Speech;
+  onAsk: (question: string) => void;
+  onCopied: () => void;
+}
+
+/**
+ * The whole text of an answer. When the Citation Checker stops an answer
+ * halfway, the sentences that were already shown stay above the referral.
+ */
+function fullText({ text, final }: Turn) {
+  if (!final) return text;
+  const shown = text.trim();
+  return final.answer.startsWith(shown) ? final.answer : `${shown}\n\n${final.answer}`;
+}
+
+/** An answer is shown in its own language, which can differ from the interface. */
+export function Answer({ turn, newest, speech, onAsk, onCopied }: AnswerProps) {
+  const { final } = turn;
+  const card = useRef<HTMLDivElement>(null);
+  // Saved answers, and answers without streaming, are there at once.
+  const [live] = useState(turn.status === "writing");
+  const text = fullText(turn);
+  const steady = useSteadyText(text, final !== null, live);
+
+  const language = final ? displayLanguage(final.language, text) : detectTextLanguage(text);
+  const t = strings[language].answer;
+  const frame = { lang: language, dir: direction(language) };
+  const actions = final && steady.finished && (
+    <AnswerActions final={final} text={text} turnId={turn.id} canRate={!turn.saved} speech={speech} />
+  );
+
+  if (final?.path === "fact") {
+    return (
+      <div className={styles.answer}>
+        <FactCard final={final} live={newest} />
+        {actions}
+      </div>
+    );
+  }
+
+  return (
+    <div className={styles.answer}>
+      <div ref={card} className={`glass arrive ${styles.card}`} {...frame}>
+        <div className={styles.plate}>
+          <SmallStar live={newest} className={styles.star} />
+        </div>
+        <div className={styles.text}>
+          {final?.followup && <h2>{final.followup.question}</h2>}
+          <RichText
+            text={steady.text}
+            live={live}
+            citeLabel={t.source}
+            formatNumber={(value) => formatNumber(value, language)}
+            onCite={(number) =>
+              card.current?.querySelector<HTMLElement>(`[data-source="${number}"]`)?.focus()
+            }
+          />
+        </div>
+        {steady.finished && final && (
+          <>
+            {final.followup && newest && (
+              <FollowupChoices field={final.followup.field} language={language} onAsk={onAsk} />
+            )}
+            {final.referral && (
+              <ReferralDetails
+                referral={final.referral}
+                question={turn.question}
+                language={language}
+                onCopied={onCopied}
+              />
+            )}
+            {final.sources.length > 0 && <Sources sources={final.sources} language={language} />}
+          </>
+        )}
+      </div>
+      {!final?.followup && actions}
+    </div>
+  );
+}
+
+function Sources({ sources, language }: { sources: Source[]; language: UiLanguage }) {
+  const t = strings[language].answer;
+  return (
+    <section className={`arrive ${styles.sources}`}>
+      <h3>{t.sources}</h3>
+      <ol>
+        {sources.map((source, index) => (
+          <li key={source.url}>
+            <span className={styles.number}>{formatNumber(index + 1, language)}</span>
+            <div>
+              <a href={source.url} target="_blank" rel="noopener noreferrer" data-source={index + 1}>
+                {source.title}
+              </a>
+              <p>
+                {t.lastVerified}{" "}
+                <time dateTime={source.last_verified}>{formatDate(source.last_verified, language)}</time>
+                {source.term && ` (${source.term})`}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function ReferralDetails({
+  referral,
+  question,
+  language,
+  onCopied,
+}: {
+  referral: Referral;
+  question: string;
+  language: UiLanguage;
+  onCopied: () => void;
+}) {
+  const t = strings[language].referral;
+
+  async function copyQuestion() {
+    try {
+      await navigator.clipboard.writeText(question);
+      onCopied();
+    } catch {
+      // The browser blocked the clipboard. The question can still be selected.
+    }
+  }
+
+  return (
+    <section className={`arrive ${styles.referral}`}>
+      <h3>{referral.office}</h3>
+      <dl>
+        <div>
+          <dt>{t.email}</dt>
+          <dd>
+            <a href={`mailto:${referral.email}`}>{referral.email}</a>
+          </dd>
+        </div>
+        <div>
+          <dt>{t.phone}</dt>
+          <dd>
+            <a href={`tel:${referral.phone.replace(/\s/g, "")}`} className={styles.phone}>
+              {referral.phone}
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt>{t.location}</dt>
+          <dd>{referral.location}</dd>
+        </div>
+      </dl>
+      <div className={styles.buttons}>
+        <a className={styles.helpdesk} href={referral.helpdesk_url} target="_blank" rel="noopener noreferrer">
+          {t.helpdesk}
+        </a>
+        <Button onClick={copyQuestion}>
+          <Icon name="copy" />
+          {t.copyQuestion}
+        </Button>
+      </div>
+    </section>
+  );
+}

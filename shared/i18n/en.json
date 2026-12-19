@@ -1,0 +1,211 @@
+{
+  "appName": "Faris",
+  "tagline": "AUBH student assistant",
+  "university": "American University of Bahrain",
+  "switchLanguage": "العربية",
+  "nav": {
+    "label": "Main",
+    "open": "Open menu",
+    "close": "Close menu",
+    "newChat": "New chat",
+    "signInPrompt": "Sign in to save your chats and get answers for your major and year.",
+    "signIn": "Sign in",
+    "yourChats": "Your chats",
+    "myProfile": "My profile",
+    "aboutAi": "About this AI",
+    "chats": "Chats",
+    "home": "About Faris",
+    "signOut": "Sign out",
+    "noChats": "Your saved chats will appear here."
+  },
+  "splash": {
+    "title": "Meet Faris",
+    "subtitle": "Your personal AUBH assistant",
+    "about": "Ask me about deadlines, fees, registration or campus offices. I answer in English and Arabic, and I show you where every answer comes from.",
+    "name": "Faris is Arabic for knight.",
+    "start": "Ask your first question"
+  },
+  "start": {
+    "title": "What do you want to know about AUBH?",
+    "questions": [
+      "When does add/drop end?",
+      "How can I pay my tuition?",
+      "Does a W affect my GPA?",
+      "How many credits do I need to graduate?",
+      "Where is the Registrar?"
+    ]
+  },
+  "composer": {
+    "label": "Your question",
+    "placeholder": "Ask Faris…",
+    "talk": "Talk to Faris",
+    "send": "Send",
+    "disclaimer": "Faris is an AI and can make mistakes. Check the source before you decide.",
+    "stopTalking": "Finish",
+    "cancel": "Cancel",
+    "listening": "Listening",
+    "release": "Release to finish",
+    "tapToFinish": "Tap the red button to finish",
+    "transcribing": "Writing down what you said…",
+    "check": "Check your question, then send it."
+  },
+  "answer": {
+    "log": "Conversation",
+    "thinking": "Thinking…",
+    "source": "Source",
+    "lastVerified": "Last verified",
+    "term": "Term",
+    "listen": "Listen",
+    "copy": "Copy",
+    "copied": "Copied",
+    "helpful": "Helpful",
+    "notHelpful": "Not helpful",
+    "reading": "Reading the sources…",
+    "sources": "Sources",
+    "stop": "Stop",
+    "loading": "Loading…",
+    "openSource": "Open source"
+  },
+  "followup": {
+    "skip": "Skip and show a general answer",
+    "note": "Faris uses this for this chat only.",
+    "skipMessage": "I’d rather not say. Show me a general answer."
+  },
+  "referral": {
+    "email": "Email",
+    "phone": "Phone",
+    "location": "Location",
+    "helpdesk": "Open a helpdesk request",
+    "copyQuestion": "Copy my question"
+  },
+  "error": {
+    "title": "Faris can’t answer right now",
+    "body": "Something went wrong on our side. Your question is still here, so you can try again.",
+    "retry": "Try again",
+    "edit": "Edit question",
+    "call": "Need an answer now? Call AUBH on",
+    "or": "or use the",
+    "gateway": "Student Gateway"
+  },
+  "notice": {
+    "title": "Before you start",
+    "lead": "Faris is an AI assistant for AUBH students. It is not a person.",
+    "points": [
+      {
+        "title": "Answers can be wrong",
+        "body": "Every answer shows its source. Check it before you decide anything important."
+      },
+      {
+        "title": "Your questions leave Bahrain",
+        "body": "Cloud AI providers process them: Anthropic writes answers, DeepInfra searches AUBH information, and ElevenLabs handles voice."
+      },
+      {
+        "title": "We keep questions without your name",
+        "body": "Staff use them to improve answers. If you sign in, your chats are also saved to your account. Please leave out personal details."
+      }
+    ],
+    "agree": "I have read this and agree to my questions being processed this way.",
+    "start": "Agree and continue",
+    "back": "Back"
+  },
+  "signIn": {
+    "title": "Sign in",
+    "lead": "Optional. Signing in saves your chats and your profile.",
+    "email": "Email",
+    "password": "Password",
+    "show": "Show password",
+    "submit": "Sign in",
+    "guest": "Continue as a guest",
+    "emailError": "Enter your email address, for example name@aubh.edu.bh.",
+    "passwordError": "Enter your password.",
+    "failed": "We could not sign you in. Check your email and password, then try again.",
+    "demo": "This is a prototype without real accounts. Type any email and password, but not your real AUBH password."
+  },
+  "profile": {
+    "title": "My profile",
+    "lead": "Faris uses these details to choose the answers that apply to you. Every field is optional.",
+    "editTitle": "Edit profile",
+    "editLead": "Fill in only what you want to share. You can leave any field empty.",
+    "empty": "You have not added any details yet. Faris gives you general answers until you do.",
+    "add": "Add my details",
+    "nationality": "Nationality",
+    "residency": "Residency",
+    "major": "Major",
+    "year": "Year",
+    "is_commuter": "Commuter",
+    "preferred_language": "Preferred language",
+    "none": "Not shared",
+    "consentedOn": "You agreed to save this on {date}.",
+    "consent": "I agree that Faris saves these details and uses them to personalize my answers. I can delete them at any time.",
+    "consentError": "Select the box to agree before you save.",
+    "edit": "Edit profile",
+    "delete": "Delete profile",
+    "save": "Save profile",
+    "cancel": "Cancel",
+    "back": "Back to chat",
+    "failed": "We could not reach your profile. Try again.",
+    "saved": "Profile saved",
+    "deleted": "Profile deleted",
+    "deleteTitle": "Delete your profile?",
+    "deleteBody": "Your nationality, residency, major, year and other details are removed right away. This can’t be undone.",
+    "deleteNote": "Your account and saved chats stay. Faris will give general answers.",
+    "keep": "Keep profile"
+  },
+  "options": {
+    "nationality": {
+      "bahraini": "Bahraini",
+      "saudi": "Saudi",
+      "emirati": "Emirati",
+      "kuwaiti": "Kuwaiti",
+      "omani": "Omani",
+      "qatari": "Qatari",
+      "other": "Another nationality"
+    },
+    "residency": {
+      "resident": "Resident of Bahrain",
+      "non_resident": "Not a resident of Bahrain"
+    },
+    "major": {
+      "computer_science": "Computer Science",
+      "computer_engineering": "Computer Engineering",
+      "software_engineering": "Software Engineering",
+      "cybersecurity": "Cybersecurity",
+      "data_science_ai": "Data Science and AI",
+      "civil_engineering": "Civil Engineering",
+      "mechanical_engineering": "Mechanical Engineering",
+      "industrial_engineering": "Industrial Engineering",
+      "finance": "Finance",
+      "management": "Management",
+      "digital_marketing": "Digital Marketing and Social Media",
+      "human_resources": "Human Resource Management",
+      "accounting_technology": "Accounting Technology",
+      "multimedia_design": "Multimedia Design",
+      "other": "Another major"
+    },
+    "year": {
+      "1": "Year 1",
+      "2": "Year 2",
+      "3": "Year 3",
+      "4": "Year 4",
+      "5": "Year 5",
+      "6": "Year 6"
+    },
+    "is_commuter": {
+      "true": "Yes, I commute to campus",
+      "false": "No, I live nearby"
+    },
+    "preferred_language": {
+      "en": "English",
+      "ar": "Arabic"
+    }
+  },
+  "toast": {
+    "micBlocked": "Faris can’t hear you. Allow the microphone in your browser, then try again.",
+    "micFailed": "We could not turn your voice into text. Try again, or type your question.",
+    "tooShort": "That was too short. Hold the button while you talk.",
+    "noVoice": "Voice is not available right now. You can still read the answer.",
+    "signedIn": "You are signed in",
+    "signedOut": "You are signed out",
+    "copied": "Question copied"
+  }
+}

@@ -1,0 +1,108 @@
+.scroller {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable both-edges;
+  container-type: size;
+}
+
+.scroller:focus-visible {
+  outline-offset: -3px;
+}
+
+.turn {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  max-width: 868px;
+  margin: 0 auto;
+  padding: 24px 24px 40px;
+}
+
+/* Leaves room below the newest question, so it can move to the top. */
+.turn:last-child {
+  min-height: 100cqh;
+}
+
+.question {
+  align-self: flex-end;
+  max-width: 82%;
+  margin: 0;
+  padding: 14px 24px;
+  background: #2754b4;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.24);
+  font-size: 17px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  animation-duration: 0.45s;
+}
+
+/* dir="auto" can turn the bubble around; its tail stays on the page's end side. */
+[dir="ltr"] .question {
+  border-radius: 27px 27px 8px 27px;
+  transform-origin: 100% 100%;
+}
+
+[dir="rtl"] .question {
+  border-radius: 27px 27px 27px 8px;
+  transform-origin: 0% 100%;
+}
+
+/* The same place and size as the "think" view in stage/engine.ts. */
+.waiting {
+  --star: min(38.4dvh, 26.4vw);
+  position: fixed;
+  inset-inline: 0;
+  top: 46dvh;
+  pointer-events: none;
+}
+
+/* A soft veil over the star. It has no edge, and it is frosted like the cards,
+   so the star does not change its look when the answer arrives. */
+.lens {
+  position: absolute;
+  left: 50%;
+  width: calc(var(--star) * 1.9);
+  aspect-ratio: 1;
+  background: radial-gradient(rgb(14 26 64 / 0.3), rgb(14 26 64 / 0.42) 45%, transparent 70%);
+  transform: translate(-50%, -50%);
+  -webkit-backdrop-filter: blur(2.5px) saturate(0.9);
+  backdrop-filter: blur(2.5px) saturate(0.9);
+  -webkit-mask: radial-gradient(#000 50%, transparent 70%);
+  mask: radial-gradient(#000 50%, transparent 70%);
+  animation: show 0.9s 0.15s ease backwards;
+}
+
+.waiting p {
+  position: relative;
+  margin: 0;
+  padding-top: calc(var(--star) * 0.67 + 14px);
+  font-size: 17px;
+  font-weight: 300;
+  text-align: center;
+  color: var(--text-soft);
+  animation: show 0.6s 0.35s ease backwards;
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .scroller {
+    scrollbar-gutter: auto;
+  }
+
+  .turn {
+    gap: 26px;
+    padding: 14px 16px 32px;
+  }
+
+  .waiting {
+    --star: min(28.5dvh, 52vw);
+  }
+}

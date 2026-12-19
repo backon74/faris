@@ -1,0 +1,23 @@
+.actions {
+  --delay: 0.24s;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  animation-duration: 0.45s;
+}
+
+.rating {
+  display: flex;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+@media (max-width: 560px) {
+  .actions button {
+    padding-inline: 15px;
+  }
+
+  .rating {
+    margin-inline-start: 0;
+  }
+}

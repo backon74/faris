@@ -1,0 +1,40 @@
+.toast {
+  position: absolute;
+  inset-inline: 16px;
+  bottom: 148px;
+  z-index: 2;
+  width: fit-content;
+  max-width: min(60ch, calc(100% - 32px));
+  margin-inline: auto;
+  padding: 14px 24px;
+  border-radius: 26px;
+  background: #f2f6ff;
+  color: var(--navy);
+  font-size: 16px;
+  line-height: 1.5;
+  box-shadow: 0 18px 44px rgb(2 6 22 / 0.4);
+  opacity: 0;
+  transform: translateY(var(--shift));
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s;
+}
+
+.toast[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition-duration: 0.4s;
+}
+
+.toast p {
+  margin: 0;
+}
+
+.toast p:first-child {
+  position: absolute;
+  clip-path: inset(50%);
+}

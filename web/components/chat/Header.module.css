@@ -1,0 +1,61 @@
+.header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 22px clamp(20px, 3.4vw, 56px) 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  margin-inline-end: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+/* Dark enough to read when the light runs through the roof behind it. */
+.header button:not(.brand) {
+  background-color: rgb(13 26 66 / 0.62);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .header button:not(.brand):hover {
+    background-color: rgb(38 64 138 / 0.8);
+  }
+}
+
+.mark {
+  width: 44px;
+  height: 44px;
+}
+
+@media (max-width: 560px) {
+  .header {
+    gap: 8px;
+    padding: 14px 16px 10px;
+  }
+
+  .header button:not(.brand) {
+    padding: 0 14px;
+  }
+
+  /* Sign in is also in the chats panel. */
+  .header .signIn {
+    display: none;
+  }
+
+  .wide {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

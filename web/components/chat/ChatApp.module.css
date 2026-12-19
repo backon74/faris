@@ -1,0 +1,65 @@
+.shell {
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.chat {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+/* The star hangs above the title. */
+.title {
+  margin: auto auto 0;
+  padding: 22vh 24px clamp(14px, 2.6vh, 26px);
+  font-size: clamp(30px, 4vw, 54px);
+  font-weight: 280;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+[dir="rtl"] .title {
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.dock {
+  position: relative;
+  flex: none;
+  width: 100%;
+  max-width: 868px;
+  margin: 0 auto;
+  padding: 8px 24px 16px;
+}
+
+/* Long answers fade out behind the question box. */
+.dock[data-over="true"]::before {
+  content: "";
+  position: absolute;
+  inset-block: -64px 0;
+  left: 50%;
+  width: 100vw;
+  background: linear-gradient(transparent, rgb(9 13 29 / 0.92) 64px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+@media (max-width: 860px) {
+  .dock {
+    padding: 8px 16px 12px;
+  }
+}
