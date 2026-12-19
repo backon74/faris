@@ -1,6 +1,6 @@
 # Backend
 
-FastAPI backend and answering pipeline (design contract, Sections 3 to 6). Built so far: the app base (config, database, auth, API models, health), the answering pipeline with `POST /chat`, the Ingestion Script and the embeddings service. Ratings, profile, conversations, speech and admin endpoints come next.
+FastAPI backend and answering pipeline (design contract, Sections 3 to 6). Built so far: the app base (config, database, auth, API models, health), the answering pipeline with `POST /chat`, `POST /ratings`, `/me/profile` and `/me/conversations`, the Ingestion Script and the embeddings service. Speech and admin endpoints come next.
 
 ## Set up
 
@@ -65,6 +65,8 @@ The database tests (ingest, pipeline, `db`, `/health/db`) need `TEST_DATABASE_UR
 | `app/models/api.py` | Request and response shapes of contract Section 5 |
 | `app/api/health.py` | `/health`, `/health/db` |
 | `app/api/chat.py` | `POST /chat` (SSE) |
+| `app/api/ratings.py` | `POST /ratings` (anyone, by `log_id`) |
+| `app/api/me.py` | `/me/profile` (GET, PUT with first-time consent, DELETE) and `/me/conversations` |
 | `app/pipeline/` | The answering pipeline (above) |
 | `app/services/logging.py` | Query Logger |
 | `app/services/db.py` | Connection pool, `staff_transaction`, cached `settings` table |
