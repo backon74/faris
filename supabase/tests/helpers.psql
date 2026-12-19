@@ -1,0 +1,79 @@
+-- Helpers for the pgTAP tests in database/. Each test file includes this file
+-- with \ir ../helpers.psql inside a transaction that is rolled back, so
+-- nothing is left behind. The .psql extension keeps `supabase test db` from
+-- running it as a test.
+
+create extension if not exists pgtap with schema extensions;
+set local search_path = public, extensions;
+
+create schema tests;
+grant usage on schema tests to authenticated, service_role;
+alter default privileges in schema tests grant execute on functions to authenticated, service_role;
+
+-- A unit vector with 1 at position n (1 to 1024), so cosine similarity
+-- between test vectors is 1 (same n) or 0 (different n).
+create function tests.unit_vector(n int)
+returns extensions.vector
+language sql
+as $$
+  select (array_fill(0::real, array[n - 1]) || 1::real || array_fill(0::real, array[1024 - n]))::extensions.vector;
+$$;
+
+-- A vector close to unit_vector(n), with cosine similarity `similarity` to it.
+create function tests.near_vector(n int, other int, similarity real)
+returns extensions.vector
+language sql
+as $$
+  select (
+    select array_agg(
+      case when i = n then similarity
+           when i = other then sqrt(1 - similarity * similarity)::real
+           else 0::real end
+      order by i)
+    from generate_series(1, 1024) as i
+  )::extensions.vector;
+$$;
+
+-- Acts as a signed-in user with an optional staff role in the JWT.
+create function tests.act_as(user_id uuid, staff_role text default null)
+returns void
+language plpgsql
+as $$
+begin
+  reset role;
+  perform set_config(
+    'request.jwt.claims',
+    jsonb_build_object('sub', user_id, 'role', 'authenticated', 'user_role', staff_role)::text,
+    true
+  );
+  set local role authenticated;
+end;
+$$;
+
+create function tests.act_as_backend()
+returns void
+language plpgsql
+as $$
+begin
+  reset role;
+  perform set_config('request.jwt.claims', '', true);
+  set local role service_role;
+end;
+$$;
+
+-- Back to the migration owner (postgres), as for seed.sql and ingestion.
+create function tests.act_as_owner()
+returns void
+language plpgsql
+as $$
+begin
+  reset role;
+  perform set_config('request.jwt.claims', '', true);
+end;
+$$;
+
+-- Three users: two students and one member of staff.
+insert into auth.users (id, email) values
+  ('00000000-0000-4000-a000-000000000001', 'student.a@example.com'),
+  ('00000000-0000-4000-a000-000000000002', 'student.b@example.com'),
+  ('00000000-0000-4000-a000-000000000003', 'staff@example.com');
