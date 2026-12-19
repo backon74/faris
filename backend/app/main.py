@@ -1,0 +1,48 @@
+"""Faris API (design contract, Section 5). Base path /api/v1."""
+
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.api import health
+from app.config import Config, get_config
+from app.services.auth import TokenVerifier
+from app.services.db import Database
+
+API_PREFIX = "/api/v1"
+
+
+def create_app(
+    config: Config | None = None,
+    db: Database | None = None,
+    verifier: TokenVerifier | None = None,
+) -> FastAPI:
+    config = config or get_config()
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        app.state.db = db or Database(config.database_url, config.database_role)
+        app.state.verifier = verifier or TokenVerifier(config.supabase_url)
+        await app.state.db.open()
+        try:
+            yield
+        finally:
+            await app.state.db.close()
+
+    app = FastAPI(title="Faris API", version="0.1.0", lifespan=lifespan)
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=config.cors_origins,
+        allow_origin_regex=config.cors_origin_regex,
+        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
+        allow_headers=["Authorization", "Content-Type"],
+    )
+    app.include_router(health.router, prefix=API_PREFIX)
+    return app
+
+
+def app() -> FastAPI:
+    """Factory for uvicorn: uvicorn app.main:app --factory"""
+    return create_app()
