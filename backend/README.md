@@ -4,6 +4,8 @@ FastAPI backend and answering pipeline (design contract, Sections 3 to 6). Built
 
 ## Set up
 
+`./setup.sh` in the repository root does all of this. By hand:
+
 Needs Python 3.12 or newer.
 
 ```bash

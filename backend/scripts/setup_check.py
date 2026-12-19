@@ -1,0 +1,97 @@
+"""Checks used by ./setup.sh. Not meant to be run by hand.
+
+keys      the database, DeepInfra and Claude answer with the keys in backend/.env
+database  exit code 0 when the migrations and the seed are already applied
+facts     how many facts are published
+admin     gives an account the admin role
+"""
+
+import sys
+
+import psycopg
+
+from app.config import get_config
+
+SMALL_MODEL = "claude-haiku-5-5"
+
+
+def connect() -> psycopg.Connection:
+    return psycopg.connect(get_config().database_url, connect_timeout=15, autocommit=True)
+
+
+def reason(error: Exception) -> str:
+    return str(error).strip().splitlines()[0][:200]
+
+
+def keys() -> int:
+    import anthropic
+
+    from app.services.embeddings import DeepInfraEmbedder
+
+    config = get_config()
+
+    def database() -> None:
+        connect().close()
+
+    def deepinfra() -> None:
+        DeepInfraEmbedder(config.deepinfra_api_key).embed(["hello"])
+
+    def claude() -> None:
+        anthropic.Anthropic(api_key=config.anthropic_api_key).messages.create(
+            model=SMALL_MODEL, max_tokens=16, messages=[{"role": "user", "content": "Say hi"}]
+        )
+
+    failed = False
+    for name, key, check in (
+        ("Supabase database", "DATABASE_URL", database),
+        ("DeepInfra", "DEEPINFRA_API_KEY", deepinfra),
+        ("Claude", "ANTHROPIC_API_KEY", claude),
+    ):
+        try:
+            check()
+            print(f"{name}: works")
+        except Exception as error:  # noqa: BLE001 - every failure is shown to the person
+            failed = True
+            print(f"{name}: does not work. {reason(error)}")
+            print(f"  Check the key and the account's credit. To enter it again, delete the {key} line")
+            print("  in backend/.env and run ./setup.sh")
+    return int(failed)
+
+
+def database() -> int:
+    with connect() as connection:
+        if connection.execute("select to_regclass('public.settings')").fetchone()[0] is None:
+            return 1
+        return int(connection.execute("select count(*) from public.settings").fetchone()[0] == 0)
+
+
+def facts() -> int:
+    with connect() as connection:
+        published, total = connection.execute(
+            "select count(*) filter (where status = 'published'), count(*) from public.facts where status <> 'archived'"
+        ).fetchone()
+    print(f"{published} of {total} facts are published.")
+    if published < total:
+        print("Faris does not use drafts. Read their Arabic and publish them with:")
+        print('  cd backend && .venv/bin/python -m scripts.check_facts "Your Name"')
+    return 0
+
+
+def admin(email: str) -> int:
+    with connect() as connection:
+        done = connection.execute(
+            """insert into public.user_roles (user_id, role)
+               select id, 'admin' from auth.users where lower(email) = lower(%s)
+               on conflict (user_id) do update set role = 'admin' returning user_id""",
+            (email,),
+        ).fetchone()
+    if done is None:
+        print(f"No account with the email {email}. Create it in the app first.")
+        return 1
+    print(f"{email} is an admin now. Sign out and in again, then open http://localhost:3000/admin")
+    return 0
+
+
+if __name__ == "__main__":
+    command, *rest = sys.argv[1:]
+    sys.exit({"keys": keys, "database": database, "facts": facts, "admin": admin}[command](*rest))

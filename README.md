@@ -52,26 +52,32 @@ This is our capstone project (COSC 499A/B) at the American University of Bahrain
 ### Run the whole app on your computer
 
 ```bash
+./setup.sh        # once: packages, keys, database and knowledge base
 ./dev.sh          # backend on http://localhost:8000, web app on http://localhost:3000
-./dev.sh --mock   # only the web app, on its mock API (no keys needed)
+./dev.sh --mock   # only the web app, on its mock API (no setup or keys needed)
 ```
 
-`./dev.sh` needs, once:
+`./setup.sh` needs Node 22 and Python 3.12 or newer. It asks for five values, checks that they work, and saves them in `backend/.env` and `web/.env.local`, which git ignores. Run it again at any time: finished steps are skipped.
 
-1. **Backend:** `cd backend && python3.12 -m venv .venv && .venv/bin/pip install -e ".[dev]"`, then `cp .env.example .env` and fill in `DATABASE_URL`, `SUPABASE_URL`, `DEEPINFRA_API_KEY` and `ANTHROPIC_API_KEY`. `ELEVENLABS_*` is optional: without it the microphone is unavailable and answers are read with the browser's voice. See [backend/README.md](backend/README.md).
-2. **Database:** the Supabase project with the migrations and data loaded. See [supabase/README.md](supabase/README.md) and "Load the knowledge base" in the backend README.
-3. **Web app:** `cd web && npm install`, and `web/.env.local` with `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. See [web/README.md](web/README.md).
+| Value | Where it comes from |
+|---|---|
+| Project URL, publishable key, database address | A [Supabase](https://supabase.com) project. Each team member can use their own free project |
+| `DEEPINFRA_API_KEY` | [deepinfra.com](https://deepinfra.com), for the embeddings |
+| `ANTHROPIC_API_KEY` | [platform.claude.com](https://platform.claude.com), for understanding questions and writing answers |
+
+`ELEVENLABS_*` in `backend/.env` is optional: without it the microphone is unavailable and answers are read with the browser's voice.
+
+**Publish the facts.** Faris does not use drafts. Someone who reads Arabic checks them one by one with:
+
+```bash
+cd backend && .venv/bin/python -m scripts.check_facts "Your Name"
+```
+
+**Staff dashboard.** Create an account in the app, run `./setup.sh --admin your@email`, then sign out and in again and open http://localhost:3000/admin.
+
+The steps by hand are in [backend/README.md](backend/README.md), [supabase/README.md](supabase/README.md) and [web/README.md](web/README.md).
 
 The web app keeps its mock API (`web/app/api/v1`, `web/mocks`) for `--mock`, the Playwright tests and demos without keys. `./dev.sh` points it at the backend through `NEXT_PUBLIC_API_BASE_URL`, so `.env.local` does not change.
-
-To get an admin account: sign up in the app, then run in the Supabase SQL editor:
-
-```sql
-insert into public.user_roles (user_id, role)
-select id, 'admin' from auth.users where email = 'your-email';
-```
-
-Sign out and in again so the token carries the role.
 
 ## Team
 
