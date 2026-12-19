@@ -1,6 +1,6 @@
 # Backend
 
-FastAPI backend and answering pipeline (design contract, Sections 3 to 6). Built so far: the app base (config, database, auth, API models, health), the answering pipeline with `POST /chat`, `POST /ratings`, `/me/profile` and `/me/conversations`, the admin API, the Ingestion Script and the embeddings service. Speech (ElevenLabs) comes next.
+FastAPI backend and answering pipeline (design contract, Sections 3 to 6). Built so far: the app base (config, database, auth, API models, health), the answering pipeline with `POST /chat`, `POST /ratings`, `/me/profile` and `/me/conversations`, the admin API, speech (ElevenLabs), the Ingestion Script and the embeddings service.
 
 ## Set up
 
@@ -81,6 +81,7 @@ The database tests (ingest, pipeline, `db`, `/health/db`) need `TEST_DATABASE_UR
 | `app/api/chat.py` | `POST /chat` (SSE) |
 | `app/api/ratings.py` | `POST /ratings` (anyone, by `log_id`) |
 | `app/api/admin.py` | Admin API (below) |
+| `app/api/speech.py`, `app/services/speech.py` | `/speech/transcribe` and `/speech/synthesize` through ElevenLabs; 503 without `ELEVENLABS_API_KEY` |
 | `app/services/refresh.py` | `POST /admin/ingest`: fetch published documents again and rebuild their passages |
 | `app/api/me.py` | `/me/profile` (GET, PUT with first-time consent, DELETE) and `/me/conversations` |
 | `app/pipeline/` | The answering pipeline (above) |

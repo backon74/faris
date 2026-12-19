@@ -32,10 +32,20 @@ LATIN = re.compile(r"[A-Za-z]")
 Topic = Literal["university", "legal", "visa", "personal", "out_of_scope"]
 
 
+# The same codes as the profile form (shared/i18n options), so a detail
+# stated in the chat and a saved profile match applies_to the same way.
+Nationality = Literal["bahraini", "saudi", "emirati", "kuwaiti", "omani", "qatari", "other"]
+Major = Literal[
+    "computer_science", "computer_engineering", "software_engineering", "cybersecurity", "data_science_ai",
+    "civil_engineering", "mechanical_engineering", "industrial_engineering", "finance", "management",
+    "digital_marketing", "human_resources", "accounting_technology", "multimedia_design", "other",
+]  # fmt: skip
+
+
 class SessionDetails(BaseModel):
-    nationality: str | None = Field(description="Lowercase English demonym, e.g. bahraini, saudi")
+    nationality: Nationality | None = Field(description="Any other nationality is other")
     residency: Literal["resident", "non_resident"] | None = Field(description="Resident of Bahrain or not")
-    major: str | None = Field(description="Lowercase English name of the major, e.g. computer science")
+    major: Major | None = Field(description="The student's major; any major not listed is other")
     year: int | None = Field(description="Year of study, 1 to 6")
     is_commuter: bool | None = Field(description="Travels to campus daily from outside Bahrain")
 

@@ -49,9 +49,29 @@ This is our capstone project (COSC 499A/B) at the American University of Bahrain
 
 ## Setup
 
-- **Web app:** see [web/README.md](web/README.md). It runs on mock data, with no keys needed.
+### Run the whole app on your computer
 
-Instructions for the other parts will be added as they are built.
+```bash
+./dev.sh          # backend on http://localhost:8000, web app on http://localhost:3000
+./dev.sh --mock   # only the web app, on its mock API (no keys needed)
+```
+
+`./dev.sh` needs, once:
+
+1. **Backend:** `cd backend && python3.12 -m venv .venv && .venv/bin/pip install -e ".[dev]"`, then `cp .env.example .env` and fill in `DATABASE_URL`, `SUPABASE_URL`, `DEEPINFRA_API_KEY` and `ANTHROPIC_API_KEY`. `ELEVENLABS_*` is optional: without it the microphone is unavailable and answers are read with the browser's voice. See [backend/README.md](backend/README.md).
+2. **Database:** the Supabase project with the migrations and data loaded. See [supabase/README.md](supabase/README.md) and "Load the knowledge base" in the backend README.
+3. **Web app:** `cd web && npm install`, and `web/.env.local` with `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. See [web/README.md](web/README.md).
+
+The web app keeps its mock API (`web/app/api/v1`, `web/mocks`) for `--mock`, the Playwright tests and demos without keys. `./dev.sh` points it at the backend through `NEXT_PUBLIC_API_BASE_URL`, so `.env.local` does not change.
+
+To get an admin account: sign up in the app, then run in the Supabase SQL editor:
+
+```sql
+insert into public.user_roles (user_id, role)
+select id, 'admin' from auth.users where email = 'your-email';
+```
+
+Sign out and in again so the token carries the role.
 
 ## Team
 

@@ -7,7 +7,7 @@ import anthropic
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import admin, chat, health, me, ratings
+from app.api import admin, chat, health, me, ratings, speech
 from app.config import Config, get_config
 from app.pipeline.answer import Pipeline
 from app.pipeline.generator import AnswerGenerator
@@ -15,6 +15,7 @@ from app.pipeline.understand import QuestionUnderstanding
 from app.services.auth import TokenVerifier
 from app.services.db import Database
 from app.services.embeddings import DeepInfraEmbedder, Embedder
+from app.services.speech import Speech
 
 API_PREFIX = "/api/v1"
 
@@ -25,6 +26,7 @@ def create_app(
     verifier: TokenVerifier | None = None,
     pipeline: Pipeline | None = None,
     embedder: Embedder | None = None,
+    speech_service: Speech | None = None,
 ) -> FastAPI:
     config = config or get_config()
 
@@ -33,6 +35,7 @@ def create_app(
         app.state.db = db or Database(config.database_url, config.database_role)
         app.state.verifier = verifier or TokenVerifier(config.supabase_url)
         await app.state.db.open()
+        app.state.speech = speech_service or Speech(config)
         if pipeline is not None:
             app.state.pipeline = pipeline
             app.state.embedder = embedder or getattr(pipeline, "embedder", None)
@@ -48,6 +51,7 @@ def create_app(
         try:
             yield
         finally:
+            await app.state.speech.close()
             await app.state.db.close()
 
     app = FastAPI(title="Faris API", version="0.1.0", lifespan=lifespan)
@@ -62,6 +66,7 @@ def create_app(
     app.include_router(chat.router, prefix=API_PREFIX)
     app.include_router(ratings.router, prefix=API_PREFIX)
     app.include_router(me.router, prefix=API_PREFIX)
+    app.include_router(speech.router, prefix=API_PREFIX)
     app.include_router(admin.router, prefix=API_PREFIX)
     return app
 

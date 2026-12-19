@@ -17,6 +17,13 @@ class Config(BaseSettings):
     supabase_url: str
     deepinfra_api_key: str = ""
     anthropic_api_key: str = ""
+    # ElevenLabs (speech). Without a key, /speech answers 503 and the web app
+    # reads answers with the browser's voice.
+    elevenlabs_api_key: str = ""
+    elevenlabs_voice_en: str = ""
+    elevenlabs_voice_ar: str = ""
+    elevenlabs_stt_model: str = "scribe_v2"
+    elevenlabs_tts_model: str = "eleven_multilingual_v2"
     # The role the API uses in Postgres. RLS is bypassed, but the table
     # rights of service_role still apply (audit_log stays read only).
     database_role: str = "service_role"
