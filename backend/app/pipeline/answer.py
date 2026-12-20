@@ -249,7 +249,8 @@ class Pipeline:
         gate = evidence_gate.decide(
             understanding.topic, missing, not_to_ask, score, float(settings["evidence_threshold"])
         )
-        office_id = kept[0].office_id if kept else None
+        # The handbook and the catalogs belong to no office, so the next passages can name one.
+        office_id = next((passage.office_id for passage in kept[:3] if passage.office_id), None)
         if gate.action == "followup":
             return followup_outcome(gate.field, language)
         if gate.action == "referral":

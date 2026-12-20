@@ -275,7 +275,7 @@ async def test_a_partial_answer_says_what_is_missing_and_gives_the_office(parts,
     pipeline, _, generator = parts
     generator.lines = [
         "You can pay online. [P1]",
-        "The documents I have don't say how long it takes. [office]",
+        "I couldn’t find how long it takes. [office]",
         "Tell me if you want the steps. [chat]",
         "Good luck. [chat]",
     ]
@@ -284,8 +284,7 @@ async def test_a_partial_answer_says_what_is_missing_and_gives_the_office(parts,
     assert final["path"] == "rag" and final["mascot_state"] == "answering"
     assert final["referral"]["office"] == "Registrar’s Office"
     assert final["answer"] == (
-        "You can pay online. [P1]\n\nThe documents I have don't say how long it takes.\n\n"
-        "Tell me if you want the steps."
+        "You can pay online. [P1]\n\nI couldn’t find how long it takes.\n\nTell me if you want the steps."
     ), "two lines without a source at most, and no marks"
     assert final["answer"] == "".join(data["text"] for name, data in events if name == "token")
     assert not (await logs(db))[0]["citation_failed"]
