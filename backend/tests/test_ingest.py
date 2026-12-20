@@ -79,8 +79,8 @@ def test_loads_terms_offices_facts_and_passages(db, data):
     assert count(db, "terms", "code in ('FA26', 'SP27', 'SU27')") == 3
     assert count(db, "facts", "status = 'draft'") == 17
     assert count(db, "fact_question_forms", "embedding is null") == 0
-    assert count(db, "passages") == 2
-    assert count(db, "passages", "heading = 'Methods of Payment: Bank transfer'") == 1
+    # A short page is one passage, with its headings in the text.
+    assert count(db, "passages", "heading = 'Methods of Payment' and text_en like '%Bank transfer%'") == 1
     assert report.counts["facts draft"] == 17
 
 
@@ -173,7 +173,7 @@ def test_a_passage_says_who_it_is_for(db, data):
         encoding="utf-8",
     )
     Ingest(db, FakeEmbedder(), data).run()
-    assert count(db, "passages", """applies_to = '{"major": ["finance"]}'""") == 2
+    assert count(db, "passages", """applies_to = '{"major": ["finance"]}'""") == 1
 
 
 def test_the_tuned_settings_are_written(db):

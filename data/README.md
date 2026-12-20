@@ -13,7 +13,7 @@ Everything the Knowledge Base is loaded from. `backend/scripts/ingest.py` loads 
 | `catalog/` | The course tables of the 13 undergraduate catalogs (below) |
 | `settings.csv` | Tuned values of the `settings` table, written by `ingest.py --tuned-settings` |
 | `sources/pages/` | Text saved by `backend/scripts/collect.py`. Not committed: the repository is public and the text is AUBH's. Run the script to rebuild it |
-| `test_questions/` | The 20 practice questions of the proof of concept, 110 questions written from the documents and 40 new ones |
+| `test_questions/` | The 20 practice questions of the proof of concept, 131 questions written from the documents and 40 new ones |
 | `glossary.csv` | AUBH terms in English and Arabic (`term_en`, `term_ar`). Used when the Arabic facts are written, by Question Understanding and by the Answer Generator |
 
 ## Catalogs

@@ -24,6 +24,13 @@ EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 AMOUNT = re.compile(r"(?:BHD|BD)\s*([\d,]+(?:\.\d+)?)|([\d,]+(?:\.\d+)?)\s*(?:BHD|BD\b|دينار|د\.ب)")
 ARABIC_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩٬٫", "0123456789,.")
 
+# A phone number, an IBAN or an account number, also with spaces or hyphens in it.
+LONG_NUMBER = re.compile(r"\b(?:[A-Z]{2})?\d{2,}(?:[ -]?[A-Z]{4})?(?:[ -]?\d{2,}){1,}\b")
+DATE_OR_YEARS = re.compile(
+    r"\b(?:\d{1,2}[-/.]\d{1,2}[-/.]\d{4}|\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|20\d\d ?[-–] ?20\d\d)\b"
+)
+NOT_FOUND = re.compile(r"(?:- )?(?:I couldn['’]t find|I could not find|لم أجد)\b", re.IGNORECASE)
+
 MAX_FREE_LINES = 2
 MAX_FREE_WORDS = 30
 # Words that make a claim about AUBH out of a friendly line.
@@ -32,6 +39,13 @@ CLAIM = re.compile(
     r"|يجب|موعد|رسوم|مجان|ممنوع|مسموح",
     re.IGNORECASE,
 )
+
+
+def _long_numbers(line: str) -> list[str]:
+    """Phone and account numbers: at least 8 digits, and not a date or two years."""
+    plain = DATE_OR_YEARS.sub(" ", MARKER.sub("", line).translate(ARABIC_DIGITS))
+    numbers = (re.sub(r"[ -]", "", number) for number in LONG_NUMBER.findall(plain))
+    return [number for number in numbers if sum(c.isdigit() for c in number) >= 8]
 
 
 def only_introduces(line: str) -> bool:
@@ -54,20 +68,27 @@ def _values(text: str) -> tuple[set[str], set[str], set[str]]:
 
 
 def supported(line: str, passages: list[str]) -> bool:
-    """True when every course code, amount and email address of the line is in
-    one of the passages it cites. It cannot tell whether the sentence itself
+    """True when every course code, amount, email address, phone and account
+    number of the line is in one of the passages it cites. It cannot tell whether the sentence itself
     says the same as the passage: that is measured in the evaluation (NFR2)."""
     cited = "\n".join(passages[int(n) - 1] for n in MARKER.findall(line))
     codes, emails, amounts = _values(line)
     if not codes <= _values(cited)[0] or not emails <= _values(cited)[1]:
+        return False
+    joined = re.sub(r"[\s*-]", "", cited)
+    if any(number not in joined for number in _long_numbers(line)):
         return False
     numbers = set(re.findall(r"\d+(?:\.\d+)?", cited.replace(",", "")))
     return all(amount in numbers for amount in amounts)
 
 
 def free_kind(line: str) -> Kind | None:
+    if MARKER.search(line):
+        return None
     match = FREE.search(line)
-    return match.group(1).lower() if match and not MARKER.search(line) else None  # type: ignore[return-value]
+    if match:
+        return match.group(1).lower()  # type: ignore[return-value]
+    return "gap" if NOT_FOUND.match(line) else None  # the mark was forgotten
 
 
 def free_line(line: str) -> str | None:

@@ -3,7 +3,7 @@
 | File | Questions | Use |
 |---|---|---|
 | `practice.csv` | 20 | The Semester 1 proof of concept |
-| `documents.csv` | 110 | Written from AUBH's documents: requirements, electives, prerequisites, follow-ups, fees, rules. Used to improve Faris, so a good score here is expected |
+| `documents.csv` | 131 | Written from AUBH's documents: requirements, electives, prerequisites, follow-ups, fees, rules. Used to improve Faris, so a good score here is expected |
 | `fresh.csv` | 40 | Written after the work on `documents.csv` and run once. The honest number |
 
 ## Search results without Claude, 20 December 2026
@@ -16,9 +16,23 @@ Questions whose answer is in the passages that the Answer Generator gets:
 | `fresh.csv` (40) | 10 | not run | 37 |
 | `practice.csv` (20) | 15 | not run | 20 |
 
-After that run, two of the three questions that `fresh.csv` missed were fixed, so it now gives 39 and is no longer new. The English form and the major of each question were written by a person, so these numbers do not measure Question Understanding, the answers or the Arabic. Those need Claude: `python -m scripts.poc --questions fresh`.
+Later, 21 questions about one major and a page for everyone were added to `documents.csv`, such as the fees of each program. Before the change that came with them, the search found 114 of the 121 that were counted then. Now it finds 116 of 119 (two of them turned out to have no answer in AUBH's documents).
+
+After the first run, two of the three questions that `fresh.csv` missed were fixed, so it now gives 39 and is no longer new. The English form and the major of each question were written by a person, so these numbers do not measure Question Understanding, the answers or the Arabic. Those need Claude: `python -m scripts.poc --questions fresh`.
 
 In `documents.csv`, `split` is `tune` for the questions that settings were chosen on and `check` for the rest. The failures of both were read while the search was improved.
+
+## Answers with Claude, 20 December 2026
+
+All 40 questions of `fresh.csv` and all 20 of `practice.csv` were asked with the real models and the live database, and each answer was read against the documents.
+
+| | First run | After the fixes |
+|---|---|---|
+| Right path (fact, answer or referral) | 60 of 60 | 60 of 60 |
+| Main answer right | 58 of 60 | 60 of 60 |
+| Nothing to correct in the whole answer | 53 of 60 | 57 of 60 |
+
+The first run is the honest one, because the fixes were made from its mistakes: two wrong counts, incomplete lists, and "the documents don't say" about things that they do say. First words came after 3.6 seconds (median) from a laptop in Bahrain in the second run. The target is 3 seconds (NFR3), so this is not met yet.
 
 ## The practice set
 

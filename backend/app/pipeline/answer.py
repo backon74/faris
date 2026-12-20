@@ -185,7 +185,9 @@ class Pipeline:
 
         # 2. Fact Matcher. An Arabic question is searched in English as well.
         questions = list(dict.fromkeys([understanding.question, understanding.question_en]))
-        embeddings = await self.embed(questions)
+        general_question = retriever.without_major(understanding.question_en) if majors else ""
+        embeddings = await self.embed(questions + [general_question] * bool(general_question))
+        general_embedding = embeddings.pop() if embeddings and general_question else None
         current_term = next((t["code"] for t in terms if t["starts_on"] <= day <= t["ends_on"]), None)
         async with self.db.connection() as connection:
             candidates: list[FactCandidate] = []
@@ -229,9 +231,19 @@ class Pipeline:
                 )
                 for major in majors[:MAX_MAJORS] or [None]
             ]
+            general = (
+                await retriever.retrieve(
+                    connection, [general_embedding], general_question, profile, int(settings["rrf_k"])
+                )
+                if general_embedding
+                else []
+            )
         passages = retriever.join(named, searches)
         count = int(settings["passages_k"])
-        passages = retriever.with_general(passages, count) if majors else retriever.without_crowding(passages)
+        if majors:
+            passages = retriever.with_general(passages, general or passages, count)
+        else:
+            passages = retriever.without_crowding(passages)
         # 4. Reranker (pass-through in Semester 1)
         kept = reranker.rerank(understanding.question_en, passages, count)
         score = reranker.evidence_score(kept)
@@ -249,7 +261,8 @@ class Pipeline:
         gate = evidence_gate.decide(
             understanding.topic, missing, not_to_ask, score, float(settings["evidence_threshold"])
         )
-        office_id = kept[0].office_id if kept else None
+        # The office of the page that is closest to the question. None is the main contact.
+        office_id = max(kept, key=lambda passage: passage.dense_similarity).office_id if kept else None
         if gate.action == "followup":
             return followup_outcome(gate.field, language)
         if gate.action == "referral":

@@ -42,6 +42,7 @@ from app.services.embeddings import (
     hosted_embedder,
     to_pgvector,
 )
+from scripts import courses
 from scripts.chunking import Chunk, chunk_markdown
 
 REPO = Path(__file__).resolve().parents[2]
@@ -336,6 +337,9 @@ class Ingest:
             (position, chunk.heading, chunk.text, applies_to)
             for position, chunk in enumerate(chunks, start=1)
         ]
+        for major, heading, text in courses.fee_passages(body):
+            chunks.append(Chunk(in_document(title, heading), text))
+            wanted.append((len(chunks), chunks[-1].heading, text, {"major": [major]}))
         if [tuple(row[:4]) for row in existing] == wanted and all(row[4] for row in existing):
             return
         self.db.execute("delete from public.passages where document_id = %s", (document_id,))

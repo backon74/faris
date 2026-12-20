@@ -151,3 +151,21 @@ Digital marketing is now the driving force behind many businesses.
 More study."""
     text = careers(page, "BBA in Finance")
     assert "Investment analyst" in text and "marketing" not in text and "More study" not in text
+
+
+def test_each_row_of_the_fee_table_is_a_passage_of_its_major():
+    page = """| College | Program | Semester Fees | Total Program Fees |
+|---|---|---|---|
+| College of Business & Management | Bachelor of Business Administration in Digital Marketing & Social Media | **Fall:** BHD 3,400 **Spring:** BHD 3,400 **Total Per Year:** BHD 6,800 | BHD 28,000 |
+
+| Fees | Amount (BHD) |
+|---|---|
+| Learning Resources Fee - College of Business & Administration | 100 |
+"""
+    ((major, heading, text),) = courses.fee_passages(page)
+    assert major == "digital_marketing"
+    assert heading == "Tuition fees and cost of the BBA in Digital Marketing and Social Media"
+    for line in ("- Fall: BHD 3,400", "- Total Per Year: BHD 6,800", "- Total program fees: BHD 28,000"):
+        assert line in text
+    assert "Learning Resources Fee of the college: BHD 100" in text
+    assert courses.fee_passages("No table here.") == []

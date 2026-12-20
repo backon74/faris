@@ -5,7 +5,8 @@ MAX_WORDS. Its heading names the section it is in as well ("Attendance
 Policy: Excused Absence"), because the words of the section are often not
 repeated in the text. A longer paragraph is split by sentence, and a longer
 list or table by line, with the first line of the table repeated. Short
-sections that follow each other under the same heading are kept together.
+sections that follow each other under the same heading are kept together, and
+a page that fits in one passage is not split.
 """
 
 import re
@@ -131,5 +132,10 @@ def chunk_markdown(markdown: str) -> list[Chunk]:
             merged[-1] = Block(section.path[:1], f"{before}\n\n{section.path[1]}\n{section.text}")
         else:
             merged.append(section)
+    # A short page stays whole, so that a list over several headings, such as the ways to pay, is complete.
+    one_title = len(merged) > 1 and len({s.path[:1] for s in merged}) == 1
+    if one_title and sum(words(s.text) for s in merged) <= MAX_WORDS:
+        parts = [f"{s.path[1]}\n{s.text}" if len(s.path) == 2 else s.text for s in merged]
+        merged = [Block(merged[0].path[:1], "\n\n".join(parts))]
     # The cover of a chapter ("OFFICE OF / THE REGISTRAR") says nothing.
     return [Chunk(_name(s.path), s.text) for s in merged if words(s.text) >= 4 or not s.text.isupper()]
