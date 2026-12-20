@@ -10,7 +10,7 @@ import { MascotSlot } from "@/components/mascot/MascotSlot";
 import type { View } from "@/components/stage/engine";
 import { useStage } from "@/components/stage/Stage";
 import { Toast } from "@/components/ui/Toast";
-import { getConversation, getConversations, transcribe } from "@/lib/api";
+import { ApiError, getConversation, getConversations, transcribe } from "@/lib/api";
 import { glide, leave } from "@/lib/motion";
 import { getRole, getToken, signOut } from "@/lib/session";
 import { fromSaved, isWaiting, useChat, type Chat, type Turn } from "@/lib/useChat";
@@ -255,8 +255,9 @@ export function ChatApp() {
         if (!text.trim()) throw new Error("The recording has no words");
         changeDraft(text.trim());
         setSpoken(true);
-      } catch {
-        show(t.toast.micFailed);
+      } catch (error) {
+        const off = error instanceof ApiError && error.status === 503;
+        show(off ? t.toast.micOff : t.toast.micFailed);
       }
       setTranscribing(false);
       // The student reads the text before sending it.
