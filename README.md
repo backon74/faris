@@ -2,16 +2,31 @@
 
 Faris is a bilingual AI assistant that answers AUBH students' questions in English and Arabic, including Gulf dialect and mixed Arabic-English. It answers from verified AUBH information, shows the source and last-verified date of every answer, and refers students to the right office when it is unsure.
 
+A demo has been online since 20 December 2026. Ask a team member for the address.
+
 This is our capstone project (COSC 499A/B) at the American University of Bahrain, supervised by Dr. Bara Alalawsh.
 
 ## How it works
 
 - **Facts first:** exact facts that change often (office hours, fees, deadlines, opening times) are answered directly from a verified facts table, without a language model.
-- **Grounded answers:** other questions are answered only from retrieved AUBH passages (retrieval-augmented generation), with a citation for every point.
-- **Referral:** when the evidence is weak, or a question is out of scope, legal, visa-related or personal, Faris refers the student to the responsible office.
-- **Optional profile:** students can add details such as nationality, residency or major to get personalized answers.
-- **Staff dashboard:** office staff update facts and documents and review unanswered questions without writing code.
-- **Faris the mascot:** an original young Arabian horse whose animation shows what the system is doing (idle, listening, thinking, answering, unsure).
+- **Grounded answers:** other questions are answered only from retrieved AUBH passages (retrieval-augmented generation), with a citation for every point. The direct answer comes first, then a short list with the important words in bold.
+- **Referral:** when the evidence is weak, or a question is out of scope, legal, visa-related or personal, Faris says why and refers the student to an office.
+- **Guests first:** every question works without an account. Signing in only adds saved chats and an optional profile (such as residency or major).
+- **Privacy:** questions are logged with no name and no user ID.
+- **Staff dashboard:** office staff update facts and documents, review questions that went badly and see usage, without writing code.
+- **Faris the mascot:** an original young Arabian horse whose animation will show what the system is doing (idle, listening, thinking, answering, unsure). Until then, the star of the AUBH logo shows the five states.
+
+## Status (December 2026)
+
+| Part | State |
+|---|---|
+| Web app and staff dashboard | Online, in English and Arabic |
+| Answering pipeline | Online. The reranker is planned for Semester 2 |
+| Knowledge base | 17 verified facts in both languages and 8 AUBH documents |
+| Accounts and profiles | Online |
+| Voice | Built, not connected to the speech service yet. The browser's own voice reads the answers, and the microphone is off |
+| Mobile app and mascot | Planned for Semester 2 |
+| Accuracy | Not measured yet. `data/test_questions` has the 20 practice questions |
 
 ## Repository structure
 
@@ -21,29 +36,30 @@ This is our capstone project (COSC 499A/B) at the American University of Bahrain
 | `web/` | Next.js web app and admin dashboard |
 | `mobile/` | React Native (Expo) app for Android and iOS |
 | `shared/` | TypeScript shared by the web and mobile apps: API types, interface text, mascot states |
-| `data/` | Source list, data loading scripts and the knowledge base build |
-| `docs/` | Design documents, meeting log and report figures |
+| `data/` | Source list, facts, glossary and practice questions |
+| `supabase/` | Database migrations, seed and database tests |
+| `docs/` | Design contract, deployment guide, diagrams and report figures |
 
 ## Tech stack
 
 | Area | Tool |
 |---|---|
-| Web app | Next.js (React) |
-| Mobile app | React Native with Expo |
-| Mascot animation | Rive |
-| Backend | FastAPI (Python) |
-| Database | PostgreSQL + pgvector |
-| Embeddings | BGE-M3 |
-| Language models | Cloud LLM API (a small model for rewriting questions, a larger model for answers) |
-| Speech | Cloud speech-to-text and text-to-speech |
-| Answer evaluation | RAGAS |
-| Testing | Pytest, Playwright |
-| CI and planning | GitHub Actions, GitHub Issues and Projects |
+| Web app and dashboard | Next.js (React, TypeScript) on Vercel |
+| Mobile app | React Native with Expo (planned) |
+| Mascot animation | To be decided in Semester 2 |
+| Backend | FastAPI (Python) in Docker on Render |
+| Database and accounts | Supabase: PostgreSQL with pgvector, and Supabase Auth |
+| Embeddings | BGE-M3 on Cloudflare Workers AI or DeepInfra |
+| Language models | Cloud LLM API (a small model for understanding questions, a larger model for answers) |
+| Speech | ElevenLabs (to be connected) |
+| Answer evaluation | RAGAS (planned) |
+| Testing | Pytest, Playwright, pgTAP |
+| Planning | GitHub Issues and Projects |
 
 ## Workflow
 
 - Work is planned in two-week sprints. Every requirement (FR1 to FR17, NFR1 to NFR11) is an issue with a priority, an owner and a sprint milestone.
-- Each feature is built on its own branch and merged into `main` only through a pull request that the other team member has reviewed and that passes all automated tests.
+- Each feature is built on its own branch and merged into `main` only through a pull request that the other team member has reviewed and that passes all tests. The tests are run by hand for now, and GitHub Actions is planned.
 - `main` is tagged at the end of every sprint.
 - Passwords and API keys are never committed. Use a local `.env` file (ignored by git).
 
@@ -85,6 +101,16 @@ The steps by hand are in [backend/README.md](backend/README.md), [supabase/READM
 ```
 
 Every step, from the accounts to the domain, is in [docs/deployment.md](docs/deployment.md).
+
+### Run the tests
+
+```bash
+(cd backend && .venv/bin/pytest)   # the database tests also need TEST_DATABASE_URL, see backend/README.md
+(cd web && npm run typecheck && npm run lint && npm test)
+(cd shared && npm test)
+```
+
+The database tests are in [supabase/README.md](supabase/README.md).
 
 ### Keys
 

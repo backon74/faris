@@ -1,6 +1,6 @@
 # Web app
 
-Next.js app for students, and later the staff dashboard under `/admin`.
+Next.js app for students, with the staff dashboard under `/admin`.
 
 ## Run it
 
@@ -35,7 +35,7 @@ Everything runs on the mock API, in English and Arabic (right to left).
 | Referral | "Can I work part time on my student visa?" |
 | Error | Stop the server and ask a question |
 | Voice | Hold the microphone button or Space, or tap once to start and once to finish. "Listen" reads an answer aloud |
-| Account | Sign in with any email and password to see saved chats and the profile. There are no real accounts yet |
+| Account | Sign in with any email and password to see saved chats and the profile. The mock has no real accounts |
 
 The mock knows only the answers in `mocks/answers.ts`. For any other question it gives a referral.
 
