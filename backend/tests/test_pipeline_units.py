@@ -282,3 +282,17 @@ def test_the_pages_for_everyone_are_searched_without_the_major():
         == "How much does program cost?"
     )
     assert retriever.without_major("What is the late payment fee?") == "What is the late payment fee?"
+
+
+def test_phone_and_account_numbers_must_be_in_the_cited_passage():
+    passages = [
+        "IBAN: BH30KHCB00200500492001. Call +973 7797-7005. The catalog of 2026-2027, 10-12 March, 8 to 12."
+    ]
+    for good in (
+        "Use IBAN **BH30KHCB00200500492001**. [P1]",
+        "Call **+973 7797 7005**. [P1]",
+        "From the 2026-2027 catalog, on 10-12 March. [P1]",
+    ):
+        assert citation_checker.supported(good, passages), good
+    assert not citation_checker.supported("Use IBAN BH30KHCB00200500492007. [P1]", passages)
+    assert not citation_checker.supported("Call +973 7797-7006. [P1]", passages)
