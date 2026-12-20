@@ -21,7 +21,7 @@
   "splash": {
     "title": "Meet Faris",
     "subtitle": "Your personal AUBH assistant",
-    "about": "Ask me about deadlines, fees, registration or campus offices. I answer in English and Arabic, and I show you where every answer comes from.",
+    "about": "Ask me about courses, electives, deadlines, fees or campus offices. I answer in English and Arabic, and I show you where every answer comes from.",
     "name": "Faris is Arabic for knight.",
     "start": "Ask your first question"
   },
@@ -31,7 +31,7 @@
       "When does add/drop end?",
       "How can I pay my tuition?",
       "Does a W affect my GPA?",
-      "How many credits do I need to graduate?",
+      "What electives can I take in Finance?",
       "Where is the Registrar?"
     ]
   },

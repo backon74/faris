@@ -1,7 +1,10 @@
-# Only the API code, the scripts it reuses and data/glossary.csv go into the image.
+# Only the API code, the scripts it reuses and the data they read go into the image.
 *
 !backend/pyproject.toml
 !backend/app
 !backend/scripts
 !data/glossary.csv
+!data/catalog
+!data/sources/sources.csv
+!data/sources/cuts.csv
 **/__pycache__

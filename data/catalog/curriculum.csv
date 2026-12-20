@@ -1,0 +1,1372 @@
+major,track,group,group_credits,code,title,credits,prerequisites,note,page
+finance,standard,General education requirements,38,,,,,,2
+finance,standard,National requirements,7,,,,,,2
+finance,standard,National requirements,,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non-Arabic Speakers,3,,,2
+finance,standard,National requirements,,ARHG 106,Modern History of Bahrain,2,,,2
+finance,standard,National requirements,,ARHG 107,Human Rights,2,,,2
+finance,standard,English requirements,6,,,,,,2
+finance,standard,English requirements,,ENGL 101,Composition I,3,,,2
+finance,standard,English requirements,,ENGL 102,Composition II,3,ENGL 101,,2
+finance,standard,Mathematics requirements,6,,,,,,2
+finance,standard,Mathematics requirements,,MATH 115,Introduction to Probability and Statistics,3,,,2
+finance,standard,Mathematics requirements,,MATH 130,College Algebra,3,,,2
+finance,standard,Mathematics requirements,,MATH 131,Finite Math with Calculus,3,,,2
+finance,standard,Mathematics requirements,,,,,,*Students can be exempted from these courses if they successfully completed any 100 level (NQF level 5) math course. **Students must choose between MATH 130 or MATH 131.,2
+finance,standard,ICT requirements,3,,,,,,2
+finance,standard,ICT requirements,,COSC 101,Introduction to Computing,3,,,2
+finance,standard,Lifelong learning requirements,1,,,,,,2
+finance,standard,Lifelong learning requirements,,UNSS 101,University Success,1,,,2
+finance,standard,Social and behavioral science requirements,3,,,,,,2
+finance,standard,Social and behavioral science requirements,,ENGL 205,Business Communication,3,,,2
+finance,standard,Natural science requirements,4,,,,,,2
+finance,standard,Natural science requirements,,,,,,"Students should complete a minimum of 4 credits, including at least 1 credit lab from the Natural Science list of the general Education tabulated below.",2
+finance,standard,Arts and humanities requirements,3,,,,,,2
+finance,standard,Arts and humanities requirements,,,,,,Students should complete a minimum of 3 credits from the Arts and Humanities list of the general Education tabulated below,2
+finance,standard,Free general education electives,5,,,,,,2
+finance,standard,Free general education electives,,,,,,A minimum of 5 credits can be taken from any of the General Education courses (Free General Education Electives) listed below.,2
+finance,standard,Mathematics list,,,,,,,2
+finance,standard,Mathematics list,,MATH 153,Calculus I,4,,,2
+finance,standard,Mathematics list,,MATH 154,Calculus II,4,MATH 153,,2
+finance,standard,Mathematics list,,MATH 252,Calculus III,4,MATH 154,,2
+finance,standard,Mathematics list,,MATH 203,Discrete Mathematics,3,MATH 153,,2
+finance,standard,Mathematics list,,MATH 255,Introduction to Linear Algebra,3,MATH 153,,2
+finance,standard,Mathematics list,,MATH 260,Probability and Statistics,4,MATH 154,,2
+finance,standard,Arts and humanities list,,,,,,,2
+finance,standard,Arts and humanities list,,ANTH 152,Introduction to Cultural Anthropology,3,,,2
+finance,standard,Arts and humanities list,,HUMS 101,Forms and Ideas in the Humanities,3,,,2
+finance,standard,Arts and humanities list,,HIST 201,World History,3,,,2
+finance,standard,Arts and humanities list,,TURK 101,Turkish for Beginners,3,,,2
+finance,standard,Arts and humanities list,,CCHN 101,Spoken Mandarin,3,,,2
+finance,standard,Arts and humanities list,,COMS 356,Intercultural Communication,3,ENGL 101,,2
+finance,standard,Arts and humanities list,,PHIL 101,Introduction to Philosophy,3,,,2
+finance,standard,Arts and humanities list,,PHIL 201,Oriental and Islamic Philosophy,3,,,2
+finance,standard,Arts and humanities list,,ENGL 103,Public Speaking,3,,,2
+finance,standard,Arts and humanities list,,CULT 101,Cultural Criticism,2,ENGL 101,,2
+finance,standard,Arts and humanities list,,MUSC 101,Music Appreciation,2,,,2
+finance,standard,Natural sciences list,,,,,,,2
+finance,standard,Natural sciences list,,BIOL 101,Principles of Biology I,3,co-requisite BIOL 101L,,2
+finance,standard,Natural sciences list,,BIOL 101L,Principles of Biology I Laboratory,1,co-requisite BIOL 101,,2
+finance,standard,Natural sciences list,,CHEM 101,Introductory Chemistry,3,co-requisite CHEM 101L,,2
+finance,standard,Natural sciences list,,CHEM 101L,Introductory Chemistry Laboratory,1,co-requisite CHEM 101,,2
+finance,standard,Natural sciences list,,CHEM 103,General Chemistry,3,co-requisite CHEM 103L,,2
+finance,standard,Natural sciences list,,CHEM 103L,General Chemistry Laboratory,1,co-requisite CHEM 103,,2
+finance,standard,Natural sciences list,,PHYS 101,Principles of Physics I,3,co-requisite PHYS 101L,,2
+finance,standard,Natural sciences list,,PHYS 101L,Principles of Physics I Laboratory,1,co-requisite PHYS 101,,2
+finance,standard,Natural sciences list,,PHYS 102,Principles of Physics II,3,"PHYS 101, PHYS 101L, MATH 153, co-requisite PHYS 102L",,2
+finance,standard,Natural sciences list,,PHYS 102L,Principles of Physics II Laboratory,1,"PHYS 101, PHYS 101L, MATH 153, co-requisite PHYS 102",,2
+finance,standard,Natural sciences list,,ASTR 352,Current Developments in Astronomy,3,co-requisite ASTR 352L,,2
+finance,standard,Natural sciences list,,ASTR 352L,Current Developments in Astronomy Laboratory,1,co-requisite ASTR 352,,2
+finance,standard,Natural sciences list,,ENVS 201,Environmental Science,3,co-requisite ENVS 201L,,2
+finance,standard,Natural sciences list,,ENVS 201L,Environmental Science Laboratory,1,co-requisite ENVS 201,,2
+finance,standard,Social and behavioral sciences list,,,,,,,2
+finance,standard,Social and behavioral sciences list,,PSYC 101,Introduction to Psychology,3,,,2
+finance,standard,Social and behavioral sciences list,,SOCS 101,Introduction to Sociology,3,,,2
+finance,standard,Social and behavioral sciences list,,SUST 101,Principles of Sustainability,3,,,2
+finance,standard,Social and behavioral sciences list,,POLS 321,Comparative Political Ideologies,3,,,2
+finance,standard,Social and behavioral sciences list,,PSYC 202,Mind Matters: A Practical Exploration,3,,,2
+finance,standard,Social and behavioral sciences list,,MDIA 101,New Media and Society,2,,,2
+finance,standard,Program core requirements,39,,,,,,3
+finance,standard,Program core requirements,,ACCT 201,Introduction to Financial Accounting,3,,,3
+finance,standard,Program core requirements,,ACCT 202,Introduction to Managerial Accounting,3,ACCT 201,,3
+finance,standard,Program core requirements,,BUSN 101,Introduction to Business,3,,,3
+finance,standard,Program core requirements,,BUSN 301,Business Law,3,Minimum of 60 credits,,3
+finance,standard,Program core requirements,,ECON 201,Principles of Microeconomics,3,,,3
+finance,standard,Program core requirements,,ECON 202,Principles of Macroeconomics,3,ECON 201,,3
+finance,standard,Program core requirements,,FINC 201,Essentials of Financial Analysis,3,ACCT 201,,3
+finance,standard,Program core requirements,,MGMT 101,Principles of Management,3,,,3
+finance,standard,Program core requirements,,MGMT 205,Organizational Behavior,3,MGMT 101,,3
+finance,standard,Program core requirements,,MGMT 350,Business Ethics,3,"If CBM Student: MGMT 205, co-requisite ENGL 205; If CEC Student: ENGR 100, ENGR 205",,3
+finance,standard,Program core requirements,,MGMT 410,Business Policy and Strategic Management,3,"If CBM Student: MGMT 101, minimum 75 credits; If CEC Student: ENGR 401, Passing 75 Credits",,3
+finance,standard,Program core requirements,,MRKG 101,Principles of Marketing,3,,,3
+finance,standard,Program core requirements,,MSYS 201,Principles of Management Information Systems,3,,,3
+finance,standard,Major requirements,33,,,,,,3
+finance,standard,Major requirements,,FINC 221,Banking,3,FINC 201,,3
+finance,standard,Major requirements,,FINC 231,Managerial Finance,3,FINC 201,,3
+finance,standard,Major requirements,,ACCT 311,Intermediate Accounting,3,ACCT 201,,3
+finance,standard,Major requirements,,FINC 311,Corporate Finance,3,FINC 231,,3
+finance,standard,Major requirements,,FINC 312,International Finance,3,"FINC 231, ECON 202",,3
+finance,standard,Major requirements,,FINC 411,Investments and Portfolio Management,3,FINC 231,,3
+finance,standard,Major requirements,,FINC 421,Alternative Investments,3,FINC 411,,3
+finance,standard,Major requirements,,BUSN 401,Business Research Methods,3,"MATH 115, minimum 70 credits",,3
+finance,standard,Major requirements,,FINC 499,Capstone Project,6,"BUSN 401, 90 credits, CGPA of 2.00",,3
+finance,standard,Major requirements,,FINC 480,Finance Internship,3,"Minimum 90 credits, CGPA of 2.00, MRKG 101, MGMT 101, FINC 201",,3
+finance,standard,Major electives,9,,,,,,3
+finance,standard,Major electives,,,,,,Students pursuing BBA in Finance must complete a minimum of nine major elective credits.,3
+finance,standard,Major electives,,FINC 451,Starting a New Business,3,FINC 231,,3
+finance,standard,Major electives,,FINC 461,Mergers and Acquisition,3,FINC 311,,3
+finance,standard,Major electives,,FINC 371,Financial Markets and Institutions,3,FINC 201,,3
+finance,standard,Major electives,,FINC 410,Data Mining and Machine Learning,3,FINC 231,,3
+finance,standard,Major electives,,FINC 412,Data driven Financial Analysis,3,FINC 231,,3
+finance,standard,Major electives,,FINC 414,Islamic Banking and Finance,3,FINC 231,,3
+finance,standard,Major electives,,BUSN 410,Artificial Intelligence for Business,3,"MATH 115 or MATH 153, ENGL 102, COSC 101 or MSYS 201, Minimum of 60 Credits",,3
+finance,standard,Professional electives,6,,,,,,3
+finance,standard,Professional electives,,,,,,Students pursuing a BBA in Finance must complete a minimum of 6 Professional Elective credits. Professional Elective credits may be earned via any course offered at or above the 200 level.,3
+finance,standard,Program total,125,,,,,,3
+management,standard,General education requirements,38,,,,,,2
+management,standard,National requirements,7,,,,,,2
+management,standard,National requirements,,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non-Arabic Speakers,3,,,2
+management,standard,National requirements,,ARHG 106,Modern History of Bahrain,2,,,2
+management,standard,National requirements,,ARHG 107,Human Rights,2,,,2
+management,standard,English requirements,6,,,,,,2
+management,standard,English requirements,,ENGL 101,Composition I,3,,,2
+management,standard,English requirements,,ENGL 102,Composition II,3,ENGL 101,,2
+management,standard,Mathematics requirements,6,,,,,,2
+management,standard,Mathematics requirements,,MATH 115,Introduction to Probability and Statistics,3,,,2
+management,standard,Mathematics requirements,,MATH 130,College Algebra,3,,,2
+management,standard,Mathematics requirements,,MATH 131,Finite Math with Calculus,3,,,2
+management,standard,Mathematics requirements,,,,,,*Students can be exempted from these courses if they successfully completed any 100 level (NQF level 5) math course. **Students must choose between MATH 130 or MATH 131.,2
+management,standard,ICT requirements,3,,,,,,2
+management,standard,ICT requirements,,COSC 101,Introduction to Computing,3,,,2
+management,standard,Lifelong learning requirements,1,,,,,,2
+management,standard,Lifelong learning requirements,,UNSS 101,University Success,1,,,2
+management,standard,Social and behavioral science requirements,3,,,,,,2
+management,standard,Social and behavioral science requirements,,ENGL 205,Business Communication,3,,,2
+management,standard,Natural science requirements,4,,,,,,2
+management,standard,Natural science requirements,,,,,,"Students should complete a minimum of 4 credits, including at least 1 credit lab from the Natural Science list of the general Education tabulated below.",2
+management,standard,Arts and humanities requirements,3,,,,,,2
+management,standard,Arts and humanities requirements,,,,,,Students should complete a minimum of 3 credits from the Arts and Humanities list of the general Education tabulated below,2
+management,standard,Free general education electives,5,,,,,,2
+management,standard,Free general education electives,,,,,,A minimum of 5 credits can be taken from any of the General Education courses (Free General Education Electives) listed below.,2
+management,standard,Mathematics list,,,,,,,2
+management,standard,Mathematics list,,MATH 153,Calculus I,4,,,2
+management,standard,Mathematics list,,MATH 154,Calculus II,4,MATH 153,,2
+management,standard,Mathematics list,,MATH 252,Calculus III,4,MATH 154,,2
+management,standard,Mathematics list,,MATH 203,Discrete Mathematics,3,MATH 153,,2
+management,standard,Mathematics list,,MATH 255,Introduction to Linear Algebra,3,MATH 153,,2
+management,standard,Mathematics list,,MATH 260,Probability and Statistics,4,MATH 154,,2
+management,standard,Arts and humanities list,,,,,,,2
+management,standard,Arts and humanities list,,ANTH 152,Introduction to Cultural Anthropology,3,,,2
+management,standard,Arts and humanities list,,HUMS 101,Forms and Ideas in the Humanities,3,,,2
+management,standard,Arts and humanities list,,HIST 201,World History,3,,,2
+management,standard,Arts and humanities list,,TURK 101,Turkish for Beginners,3,,,2
+management,standard,Arts and humanities list,,CCHN 101,Spoken Mandarin,3,,,2
+management,standard,Arts and humanities list,,COMS 356,Intercultural Communication,3,ENGL 101,,2
+management,standard,Arts and humanities list,,PHIL 101,Introduction to Philosophy,3,,,2
+management,standard,Arts and humanities list,,PHIL 201,Oriental and Islamic Philosophy,3,,,2
+management,standard,Arts and humanities list,,ENGL 103,Public Speaking,3,,,2
+management,standard,Arts and humanities list,,CULT 101,Cultural Criticism,2,ENGL 101,,2
+management,standard,Arts and humanities list,,MUSC 101,Music Appreciation,2,,,2
+management,standard,Natural sciences list,,,,,,,2
+management,standard,Natural sciences list,,BIOL 101,Principles of Biology I,3,co-requisite BIOL 101L,,2
+management,standard,Natural sciences list,,BIOL 101L,Principles of Biology I Laboratory,1,co-requisite BIOL 101,,2
+management,standard,Natural sciences list,,CHEM 101,Introductory Chemistry,3,co-requisite CHEM 101L,,2
+management,standard,Natural sciences list,,CHEM 101L,Introductory Chemistry Laboratory,1,co-requisite CHEM 101,,2
+management,standard,Natural sciences list,,CHEM 103,General Chemistry,3,co-requisite CHEM 103L,,2
+management,standard,Natural sciences list,,CHEM 103L,General Chemistry Laboratory,1,co-requisite CHEM 103,,2
+management,standard,Natural sciences list,,PHYS 101,Principles of Physics I,3,co-requisite PHYS 101L,,2
+management,standard,Natural sciences list,,PHYS 101L,Principles of Physics I Laboratory,1,co-requisite PHYS 101,,2
+management,standard,Natural sciences list,,PHYS 102,Principles of Physics II,3,"PHYS 101, PHYS 101L, MATH 153, co-requisite PHYS 102L",,2
+management,standard,Natural sciences list,,PHYS 102L,Principles of Physics II Laboratory,1,"PHYS 101, PHYS 101L, MATH 153, co-requisite PHYS 102",,2
+management,standard,Natural sciences list,,ASTR 352,Current Developments in Astronomy,3,co-requisite ASTR 352L,,2
+management,standard,Natural sciences list,,ASTR 352L,Current Developments in Astronomy Laboratory,1,co-requisite ASTR 352,,2
+management,standard,Natural sciences list,,ENVS 201,Environmental Science,3,co-requisite ENVS 201L,,2
+management,standard,Natural sciences list,,ENVS 201L,Environmental Science Laboratory,1,co-requisite ENVS 201,,2
+management,standard,Social and behavioral sciences list,,,,,,,2
+management,standard,Social and behavioral sciences list,,PSYC 101,Introduction to Psychology,3,,,2
+management,standard,Social and behavioral sciences list,,SOCS 101,Introduction to Sociology,3,,,2
+management,standard,Social and behavioral sciences list,,SUST 101,Principles of Sustainability,3,,,2
+management,standard,Social and behavioral sciences list,,POLS 321,Comparative Political Ideologies,3,,,2
+management,standard,Social and behavioral sciences list,,PSYC 202,Mind Matters: A Practical Exploration,3,,,2
+management,standard,Social and behavioral sciences list,,MDIA 101,New Media and Society,2,,,2
+management,standard,Program core requirements,39,,,,,,3
+management,standard,Program core requirements,,ACCT 101,Introduction to Financial Accounting,3,,,3
+management,standard,Program core requirements,,ACCT 102,Introduction to Managerial Accounting,3,ACCT 101,,3
+management,standard,Program core requirements,,BUSN 101,Introduction to Business,3,,,3
+management,standard,Program core requirements,,BUSN 301,Business Law,3,Minimum 60 credits,,3
+management,standard,Program core requirements,,ECON 101,Principles of Microeconomics,3,,,3
+management,standard,Program core requirements,,ECON 102,Principles of Macroeconomics,3,ECON 101,,3
+management,standard,Program core requirements,,FINC 101,Essentials of Financial Analysis,3,ACCT 101,,3
+management,standard,Program core requirements,,MGMT 101,Principles of Management,3,,,3
+management,standard,Program core requirements,,MGMT 205,Organizational Behavior,3,MGMT 101,,3
+management,standard,Program core requirements,,MGMT 350,Business Ethics,3,"MGMT 205, co-requisite ENGL 205",,3
+management,standard,Program core requirements,,MGMT 410,Business Policy and Strategic Management,3,MGMT 101 + Minimum 75 credits,,3
+management,standard,Program core requirements,,MRKG 101,Principles of Marketing,3,,,3
+management,standard,Program core requirements,,MSYS 101,Principles of Management Information Systems,3,,,3
+management,standard,Major requirements,30,,,,,,3
+management,standard,Major requirements,,MGMT 301,Operations Management,3,"MGMT 101, MATH 115",,3
+management,standard,Major requirements,,MGMT 302,Managing Human Resources,3,MGMT 101,,3
+management,standard,Major requirements,,MGMT 303,Management and Leadership Development,3,MGMT 101,,3
+management,standard,Major requirements,,MGMT 305,International Business,3,"MGMT 205, ECON 102",,3
+management,standard,Major requirements,,MGMT 306,Cross-Cultural Management,3,MGMT 205,,3
+management,standard,Major requirements,,MGMT 380,Project Management,3,"FINC 101, ACCT 102, ENGL 205, and MGMT 301",,3
+management,standard,Major requirements,,BUSN 401,Business Research Methods,3,"MATH 115, Min 70 credits",,3
+management,standard,Major requirements,,BUSN 402,"Case study, project or dissertation",6,"BUSN 401, 90 credits",,3
+management,standard,Major requirements,,MGMT 401,Internship,3,"minimum of 90 credits and a CGPA of 2.00, Business senior standing, MGMT 101, FINC 101, MRKG 101",,3
+management,standard,Major electives,9,,,,,,3
+management,standard,Major electives,,,,,,Students pursuing BBA in Management must complete a minimum of nine major elective credits.,3
+management,standard,Major electives,,MGMT 310,Fundamentals of Family Business,3,MGMT 101 and ACCT 102,,3
+management,standard,Major electives,,MGMT 312,Negotiations and Conflict Management,3,"MGMT 101, Minimum of 60 credits",,3
+management,standard,Major electives,,MGMT 313,Managing Change and Innovation,3,MGMT 205,,3
+management,standard,Major electives,,MGMT 314,Management Intervention and Consultation,3,MGMT 301,,3
+management,standard,Major electives,,MGMT 403,Entrepreneurship,3,MGMT 101 + min of 60 credits,,3
+management,standard,Professional electives,9,,,,,,3
+management,standard,Professional electives,,,,,,Students pursuing a BBA in Management must complete a minimum of 9 Professional Elective credits. Professional Elective credits may be earned via any course offered at or above the 200 level.,3
+management,standard,Program total,125,,,,,,3
+digital_marketing,standard,General education requirements,38,,,,,,2
+digital_marketing,standard,National requirements,7,,,,,,2
+digital_marketing,standard,National requirements,,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non-Arabic Speakers,3,,,2
+digital_marketing,standard,National requirements,,ARHG 106,Modern History of Bahrain,2,,,2
+digital_marketing,standard,National requirements,,ARHG 107,Human Rights,2,,,2
+digital_marketing,standard,English requirements,6,,,,,,2
+digital_marketing,standard,English requirements,,ENGL 101,Composition I,3,,,2
+digital_marketing,standard,English requirements,,ENGL 102,Composition II,3,ENGL 101,,2
+digital_marketing,standard,Mathematics requirements,6,,,,,,2
+digital_marketing,standard,Mathematics requirements,,MATH 115,Introduction to Probability and Statistics,3,,,2
+digital_marketing,standard,Mathematics requirements,,MATH 130,College Algebra,3,,,2
+digital_marketing,standard,Mathematics requirements,,MATH 131,Finite Math with Calculus,3,,,2
+digital_marketing,standard,Mathematics requirements,,,,,,*Students can be exempted from these courses if they successfully completed any 100 level (NQF level 5) math course. **Students must choose between MATH 130 or MATH 131.,2
+digital_marketing,standard,ICT requirements,3,,,,,,2
+digital_marketing,standard,ICT requirements,,COSC 101,Introduction to Computing,3,,,2
+digital_marketing,standard,Lifelong learning requirements,1,,,,,,2
+digital_marketing,standard,Lifelong learning requirements,,UNSS 101,University Success,1,,,2
+digital_marketing,standard,Social and behavioral science requirements,3,,,,,,2
+digital_marketing,standard,Social and behavioral science requirements,,ENGL 205,Business Communication,3,,,2
+digital_marketing,standard,Natural science requirements,4,,,,,,2
+digital_marketing,standard,Natural science requirements,,,,,,"Students should complete a minimum of 4 credits, including at least 1 credit lab from the Natural Science list of the general Education tabulated below.",2
+digital_marketing,standard,Arts and humanities requirements,3,,,,,,2
+digital_marketing,standard,Arts and humanities requirements,,,,,,Students should complete a minimum of 3 credits from the Arts and Humanities list of the general Education tabulated below,2
+digital_marketing,standard,Free general education electives,5,,,,,,2
+digital_marketing,standard,Free general education electives,,,,,,A minimum of 5 credits can be taken from any of the General Education courses (Free General Education Electives) listed below.,2
+digital_marketing,standard,Mathematics list,,,,,,,2
+digital_marketing,standard,Mathematics list,,MATH 153,Calculus I,4,,,2
+digital_marketing,standard,Mathematics list,,MATH 154,Calculus II,4,MATH 153,,2
+digital_marketing,standard,Mathematics list,,MATH 252,Calculus III,4,MATH 154,,2
+digital_marketing,standard,Mathematics list,,MATH 203,Discrete Mathematics,3,MATH 153,,2
+digital_marketing,standard,Mathematics list,,MATH 255,Introduction to Linear Algebra,3,MATH 153,,2
+digital_marketing,standard,Mathematics list,,MATH 260,Probability and Statistics,4,MATH 154,,2
+digital_marketing,standard,Arts and humanities list,,,,,,,2
+digital_marketing,standard,Arts and humanities list,,ANTH 152,Introduction to Cultural Anthropology,3,,,2
+digital_marketing,standard,Arts and humanities list,,HUMS 101,Forms and Ideas in the Humanities,3,,,2
+digital_marketing,standard,Arts and humanities list,,HIST 201,World History,3,,,2
+digital_marketing,standard,Arts and humanities list,,TURK 101,Turkish for Beginners,3,,,2
+digital_marketing,standard,Arts and humanities list,,CCHN 101,Spoken Mandarin,3,,,2
+digital_marketing,standard,Arts and humanities list,,COMS 356,Intercultural Communication,3,ENGL 101,,2
+digital_marketing,standard,Arts and humanities list,,PHIL 101,Introduction to Philosophy,3,,,2
+digital_marketing,standard,Arts and humanities list,,PHIL 201,Oriental and Islamic Philosophy,3,,,2
+digital_marketing,standard,Arts and humanities list,,ENGL 103,Public Speaking,3,,,2
+digital_marketing,standard,Arts and humanities list,,CULT 101,Cultural Criticism,2,ENGL 101,,2
+digital_marketing,standard,Arts and humanities list,,MUSC 101,Music Appreciation,2,,,2
+digital_marketing,standard,Natural sciences list,,,,,,,2
+digital_marketing,standard,Natural sciences list,,BIOL 101,Principles of Biology I,3,co-requisite BIOL 101L,,2
+digital_marketing,standard,Natural sciences list,,BIOL 101L,Principles of Biology I Laboratory,1,co-requisite BIOL 101,,2
+digital_marketing,standard,Natural sciences list,,CHEM 101,Introductory Chemistry,3,co-requisite CHEM 101L,,2
+digital_marketing,standard,Natural sciences list,,CHEM 101L,Introductory Chemistry Laboratory,1,co-requisite CHEM 101,,2
+digital_marketing,standard,Natural sciences list,,CHEM 103,General Chemistry,3,co-requisite CHEM 103L,,2
+digital_marketing,standard,Natural sciences list,,CHEM 103L,General Chemistry Laboratory,1,co-requisite CHEM 103,,2
+digital_marketing,standard,Natural sciences list,,PHYS 101,Principles of Physics I,3,co-requisite PHYS 101L,,2
+digital_marketing,standard,Natural sciences list,,PHYS 101L,Principles of Physics I Laboratory,1,co-requisite PHYS 101,,2
+digital_marketing,standard,Natural sciences list,,PHYS 102,Principles of Physics II,3,"PHYS 101, PHYS 101L, MATH 153, co-requisite PHYS 102L",,2
+digital_marketing,standard,Natural sciences list,,PHYS 102L,Principles of Physics II Laboratory,1,"PHYS 101, PHYS 101L, MATH 153, co-requisite PHYS 102",,2
+digital_marketing,standard,Natural sciences list,,ASTR 352,Current Developments in Astronomy,3,co-requisite ASTR 352L,,2
+digital_marketing,standard,Natural sciences list,,ASTR 352L,Current Developments in Astronomy Laboratory,1,co-requisite ASTR 352,,2
+digital_marketing,standard,Natural sciences list,,ENVS 201,Environmental Science,3,co-requisite ENVS 201L,,2
+digital_marketing,standard,Natural sciences list,,ENVS 201L,Environmental Science Laboratory,1,co-requisite ENVS 201,,2
+digital_marketing,standard,Social and behavioral sciences list,,,,,,,2
+digital_marketing,standard,Social and behavioral sciences list,,PSYC 101,Introduction to Psychology,3,,,2
+digital_marketing,standard,Social and behavioral sciences list,,SOCS 101,Introduction to Sociology,3,,,2
+digital_marketing,standard,Social and behavioral sciences list,,SUST 101,Principles of Sustainability,3,,,2
+digital_marketing,standard,Social and behavioral sciences list,,POLS 321,Comparative Political Ideologies,3,,,2
+digital_marketing,standard,Social and behavioral sciences list,,PSYC 202,Mind Matters: A Practical Exploration,3,,,2
+digital_marketing,standard,Social and behavioral sciences list,,MDIA 101,New Media and Society,2,,,2
+digital_marketing,standard,Program core requirements,39,,,,,,3
+digital_marketing,standard,Program core requirements,,ACCT 201,Introduction to Financial Accounting,3,,,3
+digital_marketing,standard,Program core requirements,,ACCT 202,Introduction to Managerial Accounting,3,ACCT 201,,3
+digital_marketing,standard,Program core requirements,,BUSN 101,Introduction to Business,3,,,3
+digital_marketing,standard,Program core requirements,,BUSN 301,Business Law,3,Minimum of 60 credits,,3
+digital_marketing,standard,Program core requirements,,ECON 201,Principles of Microeconomics,3,,,3
+digital_marketing,standard,Program core requirements,,ECON 202,Principles of Macroeconomics,3,ECON 201,,3
+digital_marketing,standard,Program core requirements,,FINC 201,Essentials of Financial Analysis,3,ACCT 201,,3
+digital_marketing,standard,Program core requirements,,MGMT 101,Principles of Management,3,,,3
+digital_marketing,standard,Program core requirements,,MGMT 205,Organizational Behavior,3,MGMT 101,,3
+digital_marketing,standard,Program core requirements,,MGMT 350,Business Ethics,3,"If CBM Student: MGMT 205, co-requisite ENGL 205; If CEC Student: ENGR 100, ENGR 205",,3
+digital_marketing,standard,Program core requirements,,MGMT 410,Business Policy and Strategic Management,3,"If CBM Student: MGMT 101, minimum 75 credits; If CEC Student: ENGR 401, Passing 75 Credits",,3
+digital_marketing,standard,Program core requirements,,MRKG 101,Principles of Marketing,3,,,3
+digital_marketing,standard,Program core requirements,,MSYS 201,Principles of Management Information Systems,3,,,3
+digital_marketing,standard,Major requirements,33,,,,,,3
+digital_marketing,standard,Major requirements,,DSGN 141,Computer Culture I,3,,,3
+digital_marketing,standard,Major requirements,,MRKG 201,Consumer Behavior,3,MRKG 101,,3
+digital_marketing,standard,Major requirements,,MRKG 202,Online Marketing Channels,3,,,3
+digital_marketing,standard,Major requirements,,MRKG 302,Marketing Strategy and Planning in a Digital World,3,"MRKG 101, MRKG 202, Minimum 60 credits",,3
+digital_marketing,standard,Major requirements,,MRKG 401,Principles of Marketing Research,3,"MATH 115, Minimum 70 credits",,3
+digital_marketing,standard,Major requirements,,MRKG 421,Data Analytics and Visualization,3,"Minimum 60 credits, MRKG 101, MRKG 202",,3
+digital_marketing,standard,Major requirements,,MRKG 431,Contemporary Issues in Social Media Campaigns,3,"Minimum 60 credits, MRKG 101, MRKG 202",,3
+digital_marketing,standard,Major requirements,,MGMT 430,Project Management,3,"FINC 201, ACCT 202, ENGL 205, Minimum of 70 Credits",,3
+digital_marketing,standard,Major requirements,,MRKG 499,Capstone Project,6,"MRKG 401, CGPA of 2.00, Minimum of 90 credits",,3
+digital_marketing,standard,Major requirements,,MRKG 480,Marketing Internship,3,"Minimum 90 credits, CGPA of 2.00, MRKG 101, MGMT 101, FINC 201",,3
+digital_marketing,standard,Major electives,9,,,,,,3
+digital_marketing,standard,Major electives,,,,,,Students pursuing BBA in Digital Marketing and Social Media must complete a minimum of nine major elective credits.,3
+digital_marketing,standard,Major electives,,DSGN 301,Web Design,3,If CBM Student: Minimum 60 credits,,3
+digital_marketing,standard,Major electives,,MGMT 305,International Business,3,"If CBM Student: MGMT 205, ECON 202; If CEC Student: ENGR 100, ENGR 342",,3
+digital_marketing,standard,Major electives,,MGMT 313,Managing Change and Innovation,3,MGMT 205,,3
+digital_marketing,standard,Major electives,,MGMT 403,Entrepreneurship,3,"MGMT 101, Minimum of 60 Credits",,3
+digital_marketing,standard,Major electives,,MRKG 310,Integrated Marketing Communications in a Digital World,3,"MRKG 101, Minimum 60 credits",,3
+digital_marketing,standard,Major electives,,MRKG 410,Services Marketing,3,"MRKG 201, Minimum 60 credits",,3
+digital_marketing,standard,Major electives,,BUSN 410,Artificial Intelligence for Business,3,"MATH 115 or MATH 153, ENGL 102, COSC 101 or MSYS 201, Minimum of 60 Credits",,3
+digital_marketing,standard,Professional electives,6,,,,,,3
+digital_marketing,standard,Professional electives,,,,,,Students pursuing a BBA in Digital Marketing and Social Media must complete a minimum of 6 Professional Elective credits. Professional Elective credits may be earned via any course offered at or above the 200 level.,3
+digital_marketing,standard,Program total,125,,,,,,3
+civil_engineering,standard,General education requirements,39,,,,,,2
+civil_engineering,standard,National requirements,7,,,,,,2
+civil_engineering,standard,National requirements,,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non-Arabic Speakers,3,,,2
+civil_engineering,standard,National requirements,,ARHG 106,Modern History of Bahrain,2,,,2
+civil_engineering,standard,National requirements,,ARHG 107,Human Rights,2,,,2
+civil_engineering,standard,English requirements,6,,,,,,2
+civil_engineering,standard,English requirements,,ENGL 101,Composition I,3,,,2
+civil_engineering,standard,English requirements,,ENGL 102,Composition II,3,ENGL 101,,2
+civil_engineering,standard,Mathematics requirements,8,,,,,,2
+civil_engineering,standard,Mathematics requirements,,MATH 153,Calculus I,4,,,2
+civil_engineering,standard,Mathematics requirements,,MATH 154,Calculus II,4,MATH 153,,2
+civil_engineering,standard,ICT requirements,3,,,,,,2
+civil_engineering,standard,ICT requirements,,COSC 101,Introduction to Computing,3,,,2
+civil_engineering,standard,Lifelong learning requirements,1,,,,,,2
+civil_engineering,standard,Lifelong learning requirements,,UNSS 101,University Success,1,,,2
+civil_engineering,standard,Natural science requirements,8,,,,,,2
+civil_engineering,standard,Natural science requirements,,,,,,"Students should complete a minimum of 8 credits, including at least 2 credit lab from the Natural Science list of the general Education tabulated below.",2
+civil_engineering,standard,Arts and humanities requirements,3,,,,,,2
+civil_engineering,standard,Arts and humanities requirements,,,,,,Students should complete a minimum of 3 credits from the Arts and Humanities list of the general Education tabulated below,2
+civil_engineering,standard,Social and behavioral science requirements,3,,,,,,2
+civil_engineering,standard,Social and behavioral science requirements,,,,,,"Students should complete a minimum of 3 credits, from the Social and Behavioral Science list of the general Education tabulated below.",2
+civil_engineering,standard,Arts and humanities list,,,,,,,2
+civil_engineering,standard,Arts and humanities list,,ANTH 152,Introduction to Cultural Anthropology,3,,,2
+civil_engineering,standard,Arts and humanities list,,HUMS 101,Forms and Ideas in the Humanities,3,,,2
+civil_engineering,standard,Arts and humanities list,,HIST 201,World History,3,,,2
+civil_engineering,standard,Arts and humanities list,,TURK 101,Turkish for Beginners,3,,,2
+civil_engineering,standard,Arts and humanities list,,CCHN 101,Spoken Mandarin,3,,,2
+civil_engineering,standard,Arts and humanities list,,COMS 356,Intercultural Communication,3,ENGL 101,,2
+civil_engineering,standard,Arts and humanities list,,PHIL 101,Introduction to Philosophy,3,,,2
+civil_engineering,standard,Arts and humanities list,,ENGL 103,Public Speaking,3,,,2
+civil_engineering,standard,Arts and humanities list,,PHIL 201,Oriental and Islamic Philosophy,3,,,2
+civil_engineering,standard,Natural sciences list,,,,,,,2
+civil_engineering,standard,Natural sciences list,,CHEM 101,Introductory Chemistry,3,co-requisite CHEM 101L,,2
+civil_engineering,standard,Natural sciences list,,CHEM 101L,Introductory Chemistry Laboratory,1,co-requisite CHEM 101,,2
+civil_engineering,standard,Natural sciences list,,PHYS 101,Principles of Physics I,3,co-requisite PHYS 101L,,2
+civil_engineering,standard,Natural sciences list,,PHYS 101L,Principles of Physics I Laboratory,1,co-requisite PHYS 101,,2
+civil_engineering,standard,Social and behavioral sciences list,,,,,,,2
+civil_engineering,standard,Social and behavioral sciences list,,PSYC 101,Introduction to Psychology,3,,,2
+civil_engineering,standard,Social and behavioral sciences list,,SOCS 101,Introduction to Sociology,3,,,2
+civil_engineering,standard,Social and behavioral sciences list,,ENGL 205,Business Communication,3,,,2
+civil_engineering,standard,Social and behavioral sciences list,,SUST 101,Principles of Sustainability,3,,,2
+civil_engineering,standard,Social and behavioral sciences list,,POLS 321,Comparative Political Ideologies,3,,,2
+civil_engineering,standard,Social and behavioral sciences list,,PSYC 202,Mind Matters: A Practical Exploration,3,,,2
+civil_engineering,standard,Program core requirements,26,,,,,,3
+civil_engineering,standard,Program core requirements,,ENGR 100,Introduction to Engineering,1,,,3
+civil_engineering,standard,Program core requirements,,ENGR 105,Programming for Engineers,2,COSC 101,,3
+civil_engineering,standard,Program core requirements,,CIVL 200,Engineering Mechanics - Statics,3,PHYS 101,,3
+civil_engineering,standard,Program core requirements,,ENGR 202,Engineering Mathematics,3,MATH 154,,3
+civil_engineering,standard,Program core requirements,,MECH 241,Engineering Materials,2,"CIVL 200, CHEM 101",,3
+civil_engineering,standard,Program core requirements,,MATH 252,Calculus III,4,MATH 154,,3
+civil_engineering,standard,Program core requirements,,PHYS 102,Principles of Physics II,3,"PHYS 101, PHYS 101L, MATH 153, co-requisite PHYS 102L",,3
+civil_engineering,standard,Program core requirements,,PHYS 102L,Principles of Physics II Laboratory,1,"PHYS 101, PHYS 101L, MATH 153, co-requisite PHYS 102",,3
+civil_engineering,standard,Program core requirements,,ENGR 342,Engineering Economic Analysis,3,MATH 154,,3
+civil_engineering,standard,Program core requirements,,ENGR 401,Entrepreneurship for Engineers,2,ENGR 205,,3
+civil_engineering,standard,Program core requirements,,ENGR 205,Multidisciplinary Research Methods,2,ENGL 102,,3
+civil_engineering,standard,Major requirements,50,,,,,,3
+civil_engineering,standard,Major requirements,,CIVL 121,Computer Graphics for the Built Environment,3,COSC 101,,3
+civil_engineering,standard,Major requirements,,CIVL 210,Statistical Methods for the Built Environment,3,MATH 154,,3
+civil_engineering,standard,Major requirements,,CIVL 218,Surveying for Civil Engineering and Construction,3,CIVL 210,,3
+civil_engineering,standard,Major requirements,,MECH 241L,Engineering Materials Laboratory,1,co-requisite MECH 241,,3
+civil_engineering,standard,Major requirements,,CIVL 302,Mechanics of Materials,3,CIVL 200,,3
+civil_engineering,standard,Major requirements,,CIVL 302L,Mechanics of Materials Laboratory,1,co-requisite CIVL 302,,3
+civil_engineering,standard,Major requirements,,CIVL 303,Engineering Geology,3,PHYS 101,,3
+civil_engineering,standard,Major requirements,,CIVL 321,Structural Analysis I,3,CIVL 302,,3
+civil_engineering,standard,Major requirements,,CIVL 330,Construction Engineering and Management,3,ENGR 100,,3
+civil_engineering,standard,Major requirements,,CIVL 355,Environmental Engineering,3,CHEM 101,,3
+civil_engineering,standard,Major requirements,,MECH 451,Fluid Mechanics,3,MATH 252,,3
+civil_engineering,standard,Major requirements,,MECH 451L,Fluid Mechanics Laboratory,1,co-requisite MECH 451,,3
+civil_engineering,standard,Major requirements,,CIVL 421,Reinforced Concrete Design,3,CIVL 321,,3
+civil_engineering,standard,Major requirements,,CIVL 462,Geotechnical Engineering,3,CIVL 302,,3
+civil_engineering,standard,Major requirements,,CIVL 462L,Geotechnical Engineering Laboratory,1,co-requisite CIVL 462,,3
+civil_engineering,standard,Major requirements,,CIVL 465,Foundation Engineering and Earth Retaining Structures,3,CIVL 462,,3
+civil_engineering,standard,Major requirements,,CIVL 481,Transportation Engineering,3,CIVL 218,,3
+civil_engineering,standard,Major requirements,,CIVL 499A,Engineering Design: Capstone Project I,2,"Senior level (90 credits), CGPA 2.0",,3
+civil_engineering,standard,Major requirements,,CIVL 499B,Engineering Design: Capstone Project II,2,CIVL 499A,,3
+civil_engineering,standard,Major requirements,,CIVL 406,Civil Engineering Internship,3,"86 credits, CGPA 2.0",,3
+civil_engineering,standard,Major electives,9,,,,,,3
+civil_engineering,standard,Major electives,,,,,,Students pursuing the Bachelor of Science in Civil Engineering must complete a minimum of 9 elective credits from the following list or any other course approved by the College of Engineering and Computing,3
+civil_engineering,standard,Major electives,,CIVL 430,Advanced Project Management,3,CIVL 330,,3
+civil_engineering,standard,Major electives,,CIVL 441,Structural Analysis II,3,CIVL 321,,3
+civil_engineering,standard,Major electives,,CIVL 444,Applied Hydraulics,3,MECH 451,,3
+civil_engineering,standard,Major electives,,CIVL 445,Applied Hydrology,3,MECH 451,,3
+civil_engineering,standard,Major electives,,CIVL 483,Traffic Engineering Design,3,CIVL 481,,3
+civil_engineering,standard,Major electives,,CIVL 491,Construction Methods,3,CIVL 321,,3
+civil_engineering,standard,Professional electives,6,,,,,,3
+civil_engineering,standard,Professional electives,,,,,,Students pursuing the Bachelor of Science in Civil Engineering must complete a minimum of 6 elective credits from general education course or any other programs at 200 level or above,3
+civil_engineering,standard,Internship,3,,,,,,3
+civil_engineering,standard,Internship,,,,,,"To qualify for the Bachelor of Science in Civil Engineering, a student must fulfill the internship requirements prior to graduation. The purpose of the internship is to expose students to the profession and give them an opportunity to apply their academic knowledge in a practical setting. The internship consists of a minimum of 280 work hours (8 weeks) with an approved employer. Internships are evaluated by the internship coordinator with a pass/fail grade.",3
+civil_engineering,standard,Program total,130,,,,,,3
+civil_engineering,diploma,Program total,,,,,,For students entering with diploma / equivalent degree,4
+civil_engineering,diploma,Remedial courses,6,,,,,,4
+civil_engineering,diploma,Remedial courses,,ENGL 102,Composition II,3,ENGL 101,,4
+civil_engineering,diploma,Remedial courses,,ENGR 352,Calculus and Geometry for Engineers,3,,,4
+civil_engineering,diploma,General education requirements,7,,,,,,4
+civil_engineering,diploma,National requirements,7,,,,,,4
+civil_engineering,diploma,National requirements,,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non-Arabic Speakers,3,,,4
+civil_engineering,diploma,National requirements,,ARHG 106,Modern History of Bahrain,2,,,4
+civil_engineering,diploma,National requirements,,ARHG 107,Human Rights,2,,,4
+civil_engineering,diploma,Program core requirements,9,,,,,,4
+civil_engineering,diploma,Program core requirements,,MECH 241,Engineering Materials,2,"CIVL 200, CHEM 101",,4
+civil_engineering,diploma,Program core requirements,,ENGR 342,Engineering Economic Analysis,3,MATH 154,,4
+civil_engineering,diploma,Program core requirements,,ENGR 205,Multidisciplinary Research Methods,2,ENGL 102,,4
+civil_engineering,diploma,Program core requirements,,ENGR 401,Entrepreneurship for Engineers,2,ENGR 205,,4
+civil_engineering,diploma,Major requirements,44,,,,,,4
+civil_engineering,diploma,Major requirements,,CIVL 218,Surveying for Civil Engineering and Construction,3,CIVL 210,,4
+civil_engineering,diploma,Major requirements,,MECH 241L,Engineering Materials Laboratory,1,co-requisite MECH 241,,4
+civil_engineering,diploma,Major requirements,,CIVL 302,Mechanics of Materials,3,CIVL 200,,4
+civil_engineering,diploma,Major requirements,,CIVL 302L,Mechanics of Materials Laboratory,1,co-requisite CIVL 302,,4
+civil_engineering,diploma,Major requirements,,CIVL 303,Engineering Geology,3,PHYS 101,,4
+civil_engineering,diploma,Major requirements,,CIVL 321,Structural Analysis I,3,CIVL 302,,4
+civil_engineering,diploma,Major requirements,,CIVL 330,Construction Engineering and Management,3,ENGR 100,,4
+civil_engineering,diploma,Major requirements,,CIVL 355,Environmental Engineering,3,CHEM 101,,4
+civil_engineering,diploma,Major requirements,,MECH 451,Fluid Mechanics,3,MATH 252,,4
+civil_engineering,diploma,Major requirements,,MECH 451L,Fluid Mechanics Laboratory,1,co-requisite MECH 451,,4
+civil_engineering,diploma,Major requirements,,CIVL 421,Reinforced Concrete Design,3,CIVL 321,,4
+civil_engineering,diploma,Major requirements,,CIVL 462,Geotechnical Engineering,3,CIVL 302,,4
+civil_engineering,diploma,Major requirements,,CIVL 462L,Geotechnical Engineering Laboratory,1,co-requisite CIVL 462,,4
+civil_engineering,diploma,Major requirements,,CIVL 465,Foundation Engineering and Earth Retaining Structures,3,CIVL 462,,4
+civil_engineering,diploma,Major requirements,,CIVL 481,Transportation Engineering,3,CIVL 218,,4
+civil_engineering,diploma,Major requirements,,CIVL 499A,Engineering Design: Capstone Project I,2,"Senior level (30 credits), CGPA 2.0",,4
+civil_engineering,diploma,Major requirements,,CIVL 499B,Engineering Design: Capstone Project II,2,CIVL 499A,,4
+civil_engineering,diploma,Major requirements,,CIVL 406,Civil Engineering Internship,3,"86 credits, CGPA 2.0",,4
+civil_engineering,diploma,Major electives,9,,,,,,4
+civil_engineering,diploma,Major electives,,,,,,Students pursuing the Bachelor of Science in Civil Engineering must complete a minimum of 9 elective credits from the following list or any other course approved by the College of Engineering and Computing,4
+civil_engineering,diploma,Major electives,,CIVL 430,Advanced Project Management,3,CIVL 330,,4
+civil_engineering,diploma,Major electives,,CIVL 441,Structural Analysis II,3,CIVL 321,,4
+civil_engineering,diploma,Major electives,,CIVL 444,Applied Hydraulics,3,MECH 451,,4
+civil_engineering,diploma,Major electives,,CIVL 445,Applied Hydrology,3,MECH 451,,4
+civil_engineering,diploma,Major electives,,CIVL 483,Traffic Engineering Design,3,CIVL 481,,4
+civil_engineering,diploma,Major electives,,CIVL 491,Construction Methods,3,CIVL 321,,4
+civil_engineering,diploma,Professional electives,6,,,,,,4
+civil_engineering,diploma,Professional electives,,,,,,Students pursuing the Bachelor of Science in Civil Engineering must complete a minimum of 6 elective credits from general education course or any other programs at 200 level or above,4
+civil_engineering,diploma,Internship,3,,,,,,4
+civil_engineering,diploma,Internship,,,,,,"To qualify for the Bachelor of Science in Civil Engineering, a student must fulfill the internship requirements prior to graduation. The purpose of the internship is to expose students to the profession and give them an opportunity to apply their academic knowledge in a practical setting. The internship consists of a minimum of 280 work hours (8 weeks) with an approved employer. Internships are evaluated by the internship coordinator with a pass/fail grade.",4
+civil_engineering,diploma,Program total,75,,,,,,4
+mechanical_engineering,standard,General education requirements,39,,,,,,2
+mechanical_engineering,standard,National requirements,7,,,,,,2
+mechanical_engineering,standard,National requirements,,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non-Arabic Speakers,3,,,2
+mechanical_engineering,standard,National requirements,,ARHG 106,Modern History of Bahrain,2,,,2
+mechanical_engineering,standard,National requirements,,ARHG 107,Human Rights,2,,,2
+mechanical_engineering,standard,English requirements,6,,,,,,2
+mechanical_engineering,standard,English requirements,,ENGL 101,Composition I,3,,,2
+mechanical_engineering,standard,English requirements,,ENGL 102,Composition II,3,ENGL 101,,2
+mechanical_engineering,standard,Mathematics requirements,8,,,,,,2
+mechanical_engineering,standard,Mathematics requirements,,MATH 153,Calculus I,4,,,2
+mechanical_engineering,standard,Mathematics requirements,,MATH 154,Calculus II,4,MATH 153,,2
+mechanical_engineering,standard,ICT requirements,3,,,,,,2
+mechanical_engineering,standard,ICT requirements,,COSC 101,Introduction to Computing,3,,,2
+mechanical_engineering,standard,Lifelong learning requirements,1,,,,,,2
+mechanical_engineering,standard,Lifelong learning requirements,,UNSS 101,University Success,1,,,2
+mechanical_engineering,standard,Natural science requirements,8,,,,,,2
+mechanical_engineering,standard,Natural science requirements,,,,,,"Students should complete a minimum of 8 credits, including at least 2 credit lab from the Natural Science list of the general Education tabulated below.",2
+mechanical_engineering,standard,Arts and humanities requirements,3,,,,,,2
+mechanical_engineering,standard,Arts and humanities requirements,,,,,,Students should complete a minimum of 3 credits from the Arts and Humanities list of the general Education tabulated below,2
+mechanical_engineering,standard,Social and behavioral science requirements,3,,,,,,2
+mechanical_engineering,standard,Social and behavioral science requirements,,,,,,"Students should complete a minimum of 3 credits, from the Social and Behavioral Science list of the general Education tabulated below.",2
+mechanical_engineering,standard,Arts and humanities list,,,,,,,2
+mechanical_engineering,standard,Arts and humanities list,,ANTH 152,Introduction to Cultural Anthropology,3,,,2
+mechanical_engineering,standard,Arts and humanities list,,HUMS 101,Forms and Ideas in the Humanities,3,,,2
+mechanical_engineering,standard,Arts and humanities list,,HIST 201,World History,3,,,2
+mechanical_engineering,standard,Arts and humanities list,,TURK 101,Turkish for Beginners,3,,,2
+mechanical_engineering,standard,Arts and humanities list,,CCHN 101,Spoken Mandarin,3,,,2
+mechanical_engineering,standard,Arts and humanities list,,COMS 356,Intercultural Communication,3,ENGL 101,,2
+mechanical_engineering,standard,Arts and humanities list,,PHIL 101,Introduction to Philosophy,3,,,2
+mechanical_engineering,standard,Arts and humanities list,,ENGL 103,Public Speaking,3,,,2
+mechanical_engineering,standard,Arts and humanities list,,PHIL 201,Oriental and Islamic Philosophy,3,,,2
+mechanical_engineering,standard,Natural sciences list,,,,,,,2
+mechanical_engineering,standard,Natural sciences list,,CHEM 101,Introductory Chemistry,3,co-requisite CHEM 101L,,2
+mechanical_engineering,standard,Natural sciences list,,CHEM 101L,Introductory Chemistry Laboratory,1,co-requisite CHEM 101,,2
+mechanical_engineering,standard,Natural sciences list,,PHYS 101,Principles of Physics I,3,co-requisite PHYS 101L,,2
+mechanical_engineering,standard,Natural sciences list,,PHYS 101L,Principles of Physics I Laboratory,1,co-requisite PHYS 101,,2
+mechanical_engineering,standard,Social and behavioral sciences list,,,,,,,2
+mechanical_engineering,standard,Social and behavioral sciences list,,PSYC 101,Introduction to Psychology,3,,,2
+mechanical_engineering,standard,Social and behavioral sciences list,,SOCS 101,Introduction to Sociology,3,,,2
+mechanical_engineering,standard,Social and behavioral sciences list,,ENGL 205,Business Communication,3,,,2
+mechanical_engineering,standard,Social and behavioral sciences list,,SUST 101,Principles of Sustainability,3,,,2
+mechanical_engineering,standard,Social and behavioral sciences list,,POLS 321,Comparative Political Ideologies,3,,,2
+mechanical_engineering,standard,Social and behavioral sciences list,,PSYC 202,Mind Matters: A Practical Exploration,3,,,2
+mechanical_engineering,standard,Program core requirements,26,,,,,,3
+mechanical_engineering,standard,Program core requirements,,ENGR 100,Introduction to Engineering,1,,,3
+mechanical_engineering,standard,Program core requirements,,ENGR 105,Programming for Engineers,2,COSC 101,,3
+mechanical_engineering,standard,Program core requirements,,CIVL 200,Engineering Mechanics - Statics,3,PHYS 101,,3
+mechanical_engineering,standard,Program core requirements,,ENGR 202,Engineering Mathematics,3,MATH 154,,3
+mechanical_engineering,standard,Program core requirements,,MECH 241,Engineering Materials,2,"CIVL 200, CHEM 101",,3
+mechanical_engineering,standard,Program core requirements,,MATH 252,Calculus III,4,MATH 154,,3
+mechanical_engineering,standard,Program core requirements,,PHYS 102,Principles of Physics II,3,"PHYS 101, PHYS 101L, MATH 153, co-requisite PHYS 102L",,3
+mechanical_engineering,standard,Program core requirements,,PHYS 102L,Principles of Physics II Laboratory,1,"PHYS 101, PHYS 101L, MATH 153, co-requisite PHYS 102",,3
+mechanical_engineering,standard,Program core requirements,,ENGR 342,Engineering Economic Analysis,3,MATH 154,,3
+mechanical_engineering,standard,Program core requirements,,ENGR 401,Entrepreneurship for Engineers,2,ENGR 205,,3
+mechanical_engineering,standard,Program core requirements,,ENGR 205,Multidisciplinary Research Methods,2,ENGL 102,,3
+mechanical_engineering,standard,Major requirements,52,,,,,,3
+mechanical_engineering,standard,Major requirements,,ELEC 204,Principles of Electrical Engineering,3,PHYS 102,,3
+mechanical_engineering,standard,Major requirements,,MECH 101,Solid Modeling I,3,MATH 153,,3
+mechanical_engineering,standard,Major requirements,,MECH 220,Engineering Mechanics - Dynamics,3,CIVL 200,,3
+mechanical_engineering,standard,Major requirements,,MECH 241L,Engineering Materials Laboratory,1,co-requisite MECH 241,,3
+mechanical_engineering,standard,Major requirements,,CIVL 302,Mechanics of Materials,3,CIVL 200,,3
+mechanical_engineering,standard,Major requirements,,MECH 310,Introduction to Engineering Design,3,CIVL 302,,3
+mechanical_engineering,standard,Major requirements,,MECH 313,Numerical Analysis of Engineering Systems,3,"MECH 220, ENGR 105",,3
+mechanical_engineering,standard,Major requirements,,MECH 314,Engineering Design: Mechanical Components,3,CIVL 302,,3
+mechanical_engineering,standard,Major requirements,,MECH 458,Automatic Control Systems,2,"MECH 313, and MATH 252",,3
+mechanical_engineering,standard,Major requirements,,MECH 458L,Automatic Control Systems Laboratory,1,co-requisite MECH 458,,3
+mechanical_engineering,standard,Major requirements,,MECH 341,Manufacturing Processes,3,MECH 241,,3
+mechanical_engineering,standard,Major requirements,,MECH 350,Thermodynamics,3,MATH 252,,3
+mechanical_engineering,standard,Major requirements,,MECH 451,Fluid Mechanics,3,MATH 252,,3
+mechanical_engineering,standard,Major requirements,,MECH 451L,Fluid Mechanics Laboratory,1,co-requisite MECH 451,,3
+mechanical_engineering,standard,Major requirements,,MECH 406,Mechanical Engineering Internship,3,"(88 credits), CGPA 2.0",,3
+mechanical_engineering,standard,Major requirements,,MECH 453,Heat Transfer,3,MECH 451,,3
+mechanical_engineering,standard,Major requirements,,MECH 490L,Mechanical And Thermal Systems Laboratory,1,"MECH 350, and MECH 453",,3
+mechanical_engineering,standard,Major requirements,,MECH 499A,Mechanical Engineering Design: Capstone Project I,2,"Senior Level (90 credits), CGPA 2.0",,3
+mechanical_engineering,standard,Major requirements,,MECH 499B,Mechanical Engineering Design: Capstone Project II,2,MECH 499A,,3
+mechanical_engineering,standard,Major requirements,,MECH 496,Advanced Machine Design,3,MECH 314 and MECH 341,,3
+mechanical_engineering,standard,Major requirements,,MECH 498,Thermal Systems Analysis and Design,3,MECH 350 and MECH 453,,3
+mechanical_engineering,standard,Major electives,9,,,,,,3
+mechanical_engineering,standard,Major electives,,,,,,Students pursuing the Bachelor of Science in Mechanical Engineering must complete a minimum of 9 elective credits from the following list or any other course approved by the College of Engineering and Computing:,3
+mechanical_engineering,standard,Major electives,,MECH 457,Mechanical Vibrations,3,"MECH 220, CIVL 302",,3
+mechanical_engineering,standard,Major electives,,MECH 440,Computer-Aided Manufacturing,3,"MECH 310, MECH 341",,3
+mechanical_engineering,standard,Major electives,,MECH 410,"Heating, Ventilating and Air-Conditioning",3,"MECH 350, MECH 453",,3
+mechanical_engineering,standard,Major electives,,MECH 430,Industrial Management,3,MATH 252,,3
+mechanical_engineering,standard,Major electives,,MECH 460,Computational Fluid Dynamics,3,MECH 451,,3
+mechanical_engineering,standard,Major electives,,MECH 454,Renewable Energy and Sustainable Technology,3,MECH 453,,3
+mechanical_engineering,standard,Major electives,,MECH 470,Machinery Fault Diagnosis and Signal Processing,3,MATH 252,,3
+mechanical_engineering,standard,Professional electives,6,,,,,,3
+mechanical_engineering,standard,Professional electives,,,,,,Students pursuing a Bachelor of Mechanical Engineering must complete a minimum of 6 elective credits from general educations courses or any other programs at 200 level or above.,3
+mechanical_engineering,standard,Internship,3,,,,,,3
+mechanical_engineering,standard,Internship,,,,,,To qualify for the Bachelor of Science in Mechanical Engineering a student must fulfill the internship requirements prior to graduation. The purpose of the internship is to expose students to the profession and give them an opportunity to apply their academic knowledge in a practical setting. The internship consists of a minimum of 280 work hours (8 weeks) with an approved employer. Internships are evaluated by the internship coordinator with a pass/fail grade.,3
+mechanical_engineering,standard,Program total,132,,,,,,3
+mechanical_engineering,diploma,Program total,,,,,,For students entering with diploma / equivalent degree,4
+mechanical_engineering,diploma,Remedial courses,6,,,,,,4
+mechanical_engineering,diploma,Remedial courses,,ENGL 102,Composition II,3,ENGL 101,,4
+mechanical_engineering,diploma,Remedial courses,,ENGR 352,Calculus and Geometry for Engineers,3,,,4
+mechanical_engineering,diploma,General education requirements,7,,,,,,4
+mechanical_engineering,diploma,National requirements,7,,,,,,4
+mechanical_engineering,diploma,National requirements,,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non-Arabic Speakers,3,,,4
+mechanical_engineering,diploma,National requirements,,ARHG 106,Modern History of Bahrain,2,,,4
+mechanical_engineering,diploma,National requirements,,ARHG 107,Human Rights,2,,,4
+mechanical_engineering,diploma,Program core requirements,9,,,,,,4
+mechanical_engineering,diploma,Program core requirements,,ENGR 342,Engineering Economic Analysis,3,MATH 154,,4
+mechanical_engineering,diploma,Program core requirements,,ENGR 205,Multidisciplinary Research Methods,2,ENGL 102,,4
+mechanical_engineering,diploma,Program core requirements,,MECH 241,Engineering Materials,2,"CIVL 200, CHEM 101",,4
+mechanical_engineering,diploma,Program core requirements,,ENGR 401,Entrepreneurship for Engineers,2,ENGR 205,,4
+mechanical_engineering,diploma,Major requirements,43,,,,,,4
+mechanical_engineering,diploma,Major requirements,,MECH 241L,Engineering Materials Laboratory,1,co-requisite MECH 241,,4
+mechanical_engineering,diploma,Major requirements,,CIVL 302,Mechanics of Materials,3,CIVL 200,,4
+mechanical_engineering,diploma,Major requirements,,MECH 310,Introduction to Engineering Design,3,CIVL 302,,4
+mechanical_engineering,diploma,Major requirements,,MECH 313,Numerical Analysis of Engineering Systems,3,"MECH 220, ENGR 105",,4
+mechanical_engineering,diploma,Major requirements,,MECH 314,Engineering Design: Mechanical Components,3,CIVL 302,,4
+mechanical_engineering,diploma,Major requirements,,MECH 458,Automatic Control Systems,2,"MECH 313, and MATH 252",,4
+mechanical_engineering,diploma,Major requirements,,MECH 458L,Automatic Control Systems Laboratory,1,co-requisite MECH 458,,4
+mechanical_engineering,diploma,Major requirements,,MECH 341,Manufacturing Processes,3,MECH 241,,4
+mechanical_engineering,diploma,Major requirements,,MECH 350,Thermodynamics,3,MATH 252,,4
+mechanical_engineering,diploma,Major requirements,,MECH 451,Fluid Mechanics,3,MATH 252,,4
+mechanical_engineering,diploma,Major requirements,,MECH 451L,Fluid Mechanics Laboratory,1,co-requisite MECH 451,,4
+mechanical_engineering,diploma,Major requirements,,MECH 453,Heat Transfer,3,MECH 451,,4
+mechanical_engineering,diploma,Major requirements,,MECH 490L,Mechanical And Thermal Systems Laboratory,1,"MECH 350, and MECH 453",,4
+mechanical_engineering,diploma,Major requirements,,MECH 499A,Mechanical Engineering Design: Capstone Project I,2,"Senior Level (30 credits), CGPA 2.0",,4
+mechanical_engineering,diploma,Major requirements,,MECH 499B,Mechanical Engineering Design: Capstone Project II,2,MECH 499A,,4
+mechanical_engineering,diploma,Major requirements,,MECH 496,Advanced Machine Design,3,MECH 314 and MECH 341,,4
+mechanical_engineering,diploma,Major requirements,,MECH 498,Thermal Systems Analysis and Design,3,MECH 350 and MECH 453,,4
+mechanical_engineering,diploma,Major requirements,,MECH 406,Mechanical Engineering Internship,3,"(30 credits), CGPA 2.0",,4
+mechanical_engineering,diploma,Major electives,9,,,,,,4
+mechanical_engineering,diploma,Major electives,,,,,,Students pursuing the Bachelor of Science in Mechanical Engineering must complete a minimum of 9 elective credits from the following list or any other course approved by the College of Engineering and Computing:,4
+mechanical_engineering,diploma,Major electives,,MECH 457,Mechanical Vibrations,3,"MECH 220, CIVL 302",,4
+mechanical_engineering,diploma,Major electives,,MECH 440,Computer-Aided Manufacturing,3,"MECH 310, MECH 341",,4
+mechanical_engineering,diploma,Major electives,,MECH 410,"Heating, Ventilating and Air-Conditioning",3,"MECH 350, MECH 453",,4
+mechanical_engineering,diploma,Major electives,,MECH 430,Industrial Management,3,MATH 252,,4
+mechanical_engineering,diploma,Major electives,,MECH 460,Computational Fluid Dynamics,3,MECH 451,,4
+mechanical_engineering,diploma,Major electives,,MECH 454,Renewable Energy and Sustainable Technology,3,MECH 453,,4
+mechanical_engineering,diploma,Major electives,,MECH 470,Machinery Fault Diagnosis and Signal Processing,3,MATH 252,,4
+mechanical_engineering,diploma,Professional electives,3,,,,,,4
+mechanical_engineering,diploma,Professional electives,,,,,,Students pursuing a Bachelor of Mechanical Engineering must complete a minimum of 3 elective credits from general educations courses or any other programs at 200 level or above.,4
+mechanical_engineering,diploma,Internship,3,,,,,,4
+mechanical_engineering,diploma,Internship,,,,,,To qualify for the Bachelor of Science in Mechanical Engineering a student must fulfill the internship requirements prior to graduation. The purpose of the internship is to expose students to the profession and give them an opportunity to apply their academic knowledge in a practical setting. The internship consists of a minimum of 280 work hours (8 weeks) with an approved employer. Internships are evaluated by the internship coordinator with a pass/fail grade.,4
+mechanical_engineering,diploma,Program total,71,,,,,,4
+industrial_engineering,standard,General education requirements,39,,,,,,2
+industrial_engineering,standard,National requirements,7,,,,,,2
+industrial_engineering,standard,National requirements,,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non-Arabic Speakers,3,,,2
+industrial_engineering,standard,National requirements,,ARHG 106,Modern History of Bahrain,2,,,2
+industrial_engineering,standard,National requirements,,ARHG 107,Human Rights,2,,,2
+industrial_engineering,standard,English requirements,6,,,,,,2
+industrial_engineering,standard,English requirements,,ENGL 101,Composition I,3,,,2
+industrial_engineering,standard,English requirements,,ENGL 102,Composition II,3,ENGL 101,,2
+industrial_engineering,standard,Mathematics requirements,8,,,,,,2
+industrial_engineering,standard,Mathematics requirements,,MATH 153,Calculus I,4,,,2
+industrial_engineering,standard,Mathematics requirements,,MATH 154,Calculus II,4,MATH 153,,2
+industrial_engineering,standard,ICT requirements,3,,,,,,2
+industrial_engineering,standard,ICT requirements,,COSC 101,Introduction to Computing,3,,,2
+industrial_engineering,standard,Lifelong learning requirements,1,,,,,,2
+industrial_engineering,standard,Lifelong learning requirements,,UNSS 101,University Success,1,,,2
+industrial_engineering,standard,Natural science requirements,8,,,,,,2
+industrial_engineering,standard,Natural science requirements,,,,,,"Students should complete a minimum of 8 credits, including at least 2 credit lab from the Natural Science list of the general Education tabulated below.",2
+industrial_engineering,standard,Arts and humanities requirements,3,,,,,,2
+industrial_engineering,standard,Arts and humanities requirements,,,,,,Students should complete a minimum of 3 credits from the Arts and Humanities list of the general Education tabulated below,2
+industrial_engineering,standard,Social and behavioral science requirements,3,,,,,,2
+industrial_engineering,standard,Social and behavioral science requirements,,,,,,"Students should complete a minimum of 3 credits, from the Social and Behavioral Science list of the general Education tabulated below.",2
+industrial_engineering,standard,Arts and humanities list,,,,,,,2
+industrial_engineering,standard,Arts and humanities list,,ANTH 152,Introduction to Cultural Anthropology,3,,,2
+industrial_engineering,standard,Arts and humanities list,,HUMS 101,Forms and Ideas in the Humanities,3,,,2
+industrial_engineering,standard,Arts and humanities list,,HIST 201,World History,3,,,2
+industrial_engineering,standard,Arts and humanities list,,TURK 101,Turkish for Beginners,3,,,2
+industrial_engineering,standard,Arts and humanities list,,CCHN 101,Spoken Mandarin,3,,,2
+industrial_engineering,standard,Arts and humanities list,,COMS 356,Intercultural Communication,3,ENGL 101,,2
+industrial_engineering,standard,Arts and humanities list,,PHIL 101,Introduction to Philosophy,3,,,2
+industrial_engineering,standard,Arts and humanities list,,ENGL 103,Public Speaking,3,,,2
+industrial_engineering,standard,Arts and humanities list,,PHIL 201,Oriental and Islamic Philosophy,3,,,2
+industrial_engineering,standard,Natural sciences list,,,,,,,2
+industrial_engineering,standard,Natural sciences list,,CHEM 101,Introductory Chemistry,3,co-requisite CHEM 101L,,2
+industrial_engineering,standard,Natural sciences list,,CHEM 101L,Introductory Chemistry Laboratory,1,co-requisite CHEM 101,,2
+industrial_engineering,standard,Natural sciences list,,PHYS 101,Principles of Physics I,3,co-requisite PHYS 101L,,2
+industrial_engineering,standard,Natural sciences list,,PHYS 101L,Principles of Physics I Laboratory,1,co-requisite PHYS 101,,2
+industrial_engineering,standard,Social and behavioral sciences list,,,,,,,2
+industrial_engineering,standard,Social and behavioral sciences list,,PSYC 101,Introduction to Psychology,3,,,2
+industrial_engineering,standard,Social and behavioral sciences list,,SOCS 101,Introduction to Sociology,3,,,2
+industrial_engineering,standard,Social and behavioral sciences list,,ENGL 205,Business Communication,3,,,2
+industrial_engineering,standard,Social and behavioral sciences list,,SUST 101,Principles of Sustainability,3,,,2
+industrial_engineering,standard,Social and behavioral sciences list,,POLS 321,Comparative Political Ideologies,3,,,2
+industrial_engineering,standard,Social and behavioral sciences list,,PSYC 202,Mind Matters: A Practical Exploration,3,,,2
+industrial_engineering,standard,Program core requirements,26,,,,,,3
+industrial_engineering,standard,Program core requirements,,ENGR 100,Introduction to Engineering,1,,,3
+industrial_engineering,standard,Program core requirements,,ENGR 105,Programming for Engineers,2,COSC 101,,3
+industrial_engineering,standard,Program core requirements,,CIVL 200,Engineering Mechanics - Statics,3,PHYS 101,,3
+industrial_engineering,standard,Program core requirements,,ENGR 202,Engineering Mathematics,3,MATH 154,,3
+industrial_engineering,standard,Program core requirements,,MECH 241,Engineering Materials,2,"CIVL 200, CHEM 101",,3
+industrial_engineering,standard,Program core requirements,,MATH 252,Calculus III,4,MATH 154,,3
+industrial_engineering,standard,Program core requirements,,PHYS 102,Principles of Physics II,3,"PHYS 101, PHYS 101L, MATH 153, co-requisite PHYS 102L",,3
+industrial_engineering,standard,Program core requirements,,PHYS 102L,Principles of Physics II Laboratory,1,"PHYS 101, PHYS 101L, MATH 153, co-requisite PHYS 102",,3
+industrial_engineering,standard,Program core requirements,,ENGR 342,Engineering Economic Analysis,3,MATH 154,,3
+industrial_engineering,standard,Program core requirements,,ENGR 401,Entrepreneurship for Engineers,2,ENGR 205,,3
+industrial_engineering,standard,Program core requirements,,ENGR 205,Multidisciplinary Research Methods,2,ENGL 102,,3
+industrial_engineering,standard,Major requirements,45,,,,,,3
+industrial_engineering,standard,Major requirements,,MECH 101,Solid Modeling I,3,MATH 153,,3
+industrial_engineering,standard,Major requirements,,MECH 204,Thermofluids,2,PHYS 101,,3
+industrial_engineering,standard,Major requirements,,MECH 204L,Thermofluids Laboratory,1,Concurrent MECH 204,,3
+industrial_engineering,standard,Major requirements,,MATH 260,Probability and Statistics,4,MATH 154,,3
+industrial_engineering,standard,Major requirements,,NDSE 301,Operations Research: Modeling,3,MATH 154,,3
+industrial_engineering,standard,Major requirements,,NDSE 302,Stochastic and Probability Modeling,4,"NDSE 301, MATH 260",,3
+industrial_engineering,standard,Major requirements,,NDSE 306,Systems Simulation,3,MATH 260,,3
+industrial_engineering,standard,Major requirements,,COSC 390,Introduction to Machine Learning and Data Analytics,3,"ENGR 105, MATH 260",,3
+industrial_engineering,standard,Major requirements,,NDSE 404,Design and Analysis of Experiments,3,"NDSE 301, ENGR 342, COSC 390",,3
+industrial_engineering,standard,Major requirements,,NDSE 406,Industrial Engineering Internship,3,"Senior Level (81 Credits), CGPA 2.0)",,3
+industrial_engineering,standard,Major requirements,,NDSE 412,Facilities Design and Planning,3,ENGR 100,,3
+industrial_engineering,standard,Major requirements,,NDSE 415,Supply Chain Management,3,NDSE 412,,3
+industrial_engineering,standard,Major requirements,,NDSE 423,Quality Engineering,3,MATH 260,,3
+industrial_engineering,standard,Major requirements,,NDSE 481,Safety Engineering,3,ENGR 100,,3
+industrial_engineering,standard,Major requirements,,NDSE 499A,Engineering Design: Capstone Project I,2,"Senior level (90 credits), CGPA 2.0",,3
+industrial_engineering,standard,Major requirements,,NDSE 499B,Engineering Design: Capstone Project II,2,NDSE 499A,,3
+industrial_engineering,standard,Major electives,9,,,,,,3
+industrial_engineering,standard,Major electives,,,,,,Students pursuing the Bachelor of Science in Industrial Engineering must complete a minimum of 9 elective credits from the following list or any other course approved by the College of Engineering and Computing: At least 2 courses from the following:,3
+industrial_engineering,standard,Major electives,,MGMT 410,Business Policy and Strategic Management,3,"If CBM Student: MGMT 101, minimum 75 credits; If CEC Student: ENGR 401, Passing 75 Credits",,3
+industrial_engineering,standard,Major electives,,DSAI 465,Artificial Intelligence,3,If Industrial Engineering Student: DSAI 310 or COSC 390; If Data Science and AI Student: DSAI 310,,3
+industrial_engineering,standard,Major electives,,NDSE 480,Project Management for Engineers,3,"ENGR 205, ENGR 342",,3
+industrial_engineering,standard,Major electives,,,,,,At most 1 course from the following:,3
+industrial_engineering,standard,Major electives,,MECH 341,Manufacturing Processes,3,MECH 241,,3
+industrial_engineering,standard,Major electives,,MGMT 305,International Business,3,"If CBM Student: MGMT 205, ECON 202; If CEC Student: ENGR 100, ENGR 342",,3
+industrial_engineering,standard,Major electives,,MGMT 350,Business Ethics,3,"If CBM Student: MGMT 205, co-requisite ENGL 205; If CEC Student: ENGR 100, ENGR 205",,3
+industrial_engineering,standard,Major electives,,CIVL 355,Environmental Engineering,3,CHEM 101,,3
+industrial_engineering,standard,Professional electives,6,,,,,,3
+industrial_engineering,standard,Professional electives,,,,,,Students pursuing the Bachelor of Science in Industrial Engineering must complete a minimum of 6 elective credits from general education or any other program at 200 level or above.,3
+industrial_engineering,standard,Internship,3,,,,,,3
+industrial_engineering,standard,Internship,,,,,,"To qualify for the Bachelor of Science in Industrial Engineering, a student must fulfill the internship requirements prior to graduation. The purpose of the internship is to expose students to the profession and give them an opportunity to apply their academic knowledge in a practical setting. The internship consists of a minimum of 280 work hours (8 weeks) with an approved employer. Internships are evaluated by the internship coordinator with a pass/fail grade.",3
+industrial_engineering,standard,Program total,125,,,,,,3
+software_engineering,standard,General education requirements,39,,,,,,2
+software_engineering,standard,National requirements,7,,,,,,2
+software_engineering,standard,National requirements,,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non-Arabic Speakers,3,,,2
+software_engineering,standard,National requirements,,ARHG 106,Modern History of Bahrain,2,,,2
+software_engineering,standard,National requirements,,ARHG 107,Human Rights,2,,,2
+software_engineering,standard,English requirements,6,,,,,,2
+software_engineering,standard,English requirements,,ENGL 101,Composition I,3,,,2
+software_engineering,standard,English requirements,,ENGL 102,Composition II,3,ENGL 101,,2
+software_engineering,standard,Mathematics requirements,8,,,,,,2
+software_engineering,standard,Mathematics requirements,,MATH 153,Calculus I,4,,,2
+software_engineering,standard,Mathematics requirements,,MATH 154,Calculus II,4,MATH 153,,2
+software_engineering,standard,ICT requirements,3,,,,,,2
+software_engineering,standard,ICT requirements,,COSC 101,Introduction to Computing,3,,,2
+software_engineering,standard,Lifelong learning requirements,1,,,,,,2
+software_engineering,standard,Lifelong learning requirements,,UNSS 101,University Success,1,,,2
+software_engineering,standard,Natural science requirements,8,,,,,,2
+software_engineering,standard,Natural science requirements,,,,,,"Students should complete a minimum of 4 credits, including at least 1 credit lab from the Natural Science list of the general Education tabulated below.",2
+software_engineering,standard,Arts and humanities requirements,3,,,,,,2
+software_engineering,standard,Arts and humanities requirements,,,,,,Students should complete a minimum of 3 credits from the Arts and Humanities list of the general Education tabulated below,2
+software_engineering,standard,Social and behavioral science requirements,3,,,,,,2
+software_engineering,standard,Social and behavioral science requirements,,,,,,"Students should complete a minimum of 3 credits, from the Social and Behavioral Science list of the general Education tabulated below.",2
+software_engineering,standard,Arts and humanities list,,,,,,,2
+software_engineering,standard,Arts and humanities list,,TURK 101,Turkish for Beginners,3,,,2
+software_engineering,standard,Arts and humanities list,,CCHN 101,Spoken Mandarin,3,,,2
+software_engineering,standard,Arts and humanities list,,PHIL 101,Introduction to Philosophy,3,,,2
+software_engineering,standard,Arts and humanities list,,ANTH 152,Introduction to Cultural Anthropology,3,,,2
+software_engineering,standard,Arts and humanities list,,HUMS 101,Forms and Ideas in the Humanities,3,,,2
+software_engineering,standard,Arts and humanities list,,HIST 201,World History,3,,,2
+software_engineering,standard,Arts and humanities list,,ENGL 103,Public Speaking,3,,,2
+software_engineering,standard,Arts and humanities list,,COMS 356,Intercultural Communication,3,ENGL 101,,2
+software_engineering,standard,Arts and humanities list,,PHIL 201,Oriental and Islamic Philosophy,3,,,2
+software_engineering,standard,Natural sciences list,,,,,,,2
+software_engineering,standard,Natural sciences list,,CHEM 101,Introductory Chemistry,3,co-requisite CHEM 101L,,2
+software_engineering,standard,Natural sciences list,,CHEM 101L,Introductory Chemistry Laboratory,1,co-requisite CHEM 101,,2
+software_engineering,standard,Natural sciences list,,PHYS 101,Principles of Physics I,3,co-requisite PHYS 101L,,2
+software_engineering,standard,Natural sciences list,,PHYS 101L,Principles of Physics I Laboratory,1,co-requisite PHYS 101,,2
+software_engineering,standard,Social and behavioral sciences list,,,,,,,2
+software_engineering,standard,Social and behavioral sciences list,,PSYC 101,Introduction to Psychology,3,,,2
+software_engineering,standard,Social and behavioral sciences list,,SOCS 101,Introduction to Sociology,3,,,2
+software_engineering,standard,Social and behavioral sciences list,,ENGL 205,Business Communication,3,,,2
+software_engineering,standard,Social and behavioral sciences list,,SUST 101,Principles of Sustainability,3,,,2
+software_engineering,standard,Social and behavioral sciences list,,POLS 321,Comparative Political Ideologies,3,,,2
+software_engineering,standard,Social and behavioral sciences list,,PSYC 202,Mind Matters: A Practical Exploration,3,,,2
+software_engineering,standard,Program core requirements,40,,,,,,3
+software_engineering,standard,Program core requirements,,COSC 102,Object-Oriented Programming,3,COSC 101,,3
+software_engineering,standard,Program core requirements,,COSC 125,Data Structure and Programming Techniques,3,COSC 102,,3
+software_engineering,standard,Program core requirements,,MATH 203,Discrete Mathematics,3,MATH 153,,3
+software_engineering,standard,Program core requirements,,CMPE 215,Communication Networks,3,COSC 125,,3
+software_engineering,standard,Program core requirements,,ENGR 205,Multidisciplinary Research Methods,2,ENGL 102,,3
+software_engineering,standard,Program core requirements,,MATH 255,Introduction to Linear Algebra,3,MATH 153,,3
+software_engineering,standard,Program core requirements,,MATH 260,Probability and Statistics,4,MATH 154,,3
+software_engineering,standard,Program core requirements,,CMPE 270,Digital Systems,3,MATH 153,,3
+software_engineering,standard,Program core requirements,,CMPE 270L,Digital Systems Laboratory,1,co-requisite CMPE 270,,3
+software_engineering,standard,Program core requirements,,CMPE 271,Computer Organization,3,"COSC 102, CMPE 270",,3
+software_engineering,standard,Program core requirements,,COSC 312,Design and Usage of Databases,3,"MATH 203, COSC 125",,3
+software_engineering,standard,Program core requirements,,COSC 372,Operating Systems,3,CMPE 271,,3
+software_engineering,standard,Program core requirements,,COSC 372L,Operating Systems Laboratory,1,co-requisite COSC 372,,3
+software_engineering,standard,Program core requirements,,SWEN 360,Software Design and Engineering,3,COSC 125,,3
+software_engineering,standard,Program core requirements,,ENGR 401,Entrepreneurship for Engineers,2,ENGR 205,,3
+software_engineering,standard,Major requirements,36,,,,,,3
+software_engineering,standard,Major requirements,,PHYS 102,Principles of Physics II,3,"PHYS 101, PHYS 101L, MATH 153, co-requisite PHYS 102L",,3
+software_engineering,standard,Major requirements,,PHYS 102L,Principles of Physics II Laboratory,1,"PHYS 101, PHYS 101L, MATH 153, co-requisite PHYS 102",,3
+software_engineering,standard,Major requirements,,DSAI 310,Introduction to Data Science,3,"MATH 260, COSC 102",,3
+software_engineering,standard,Major requirements,,CYBR 310,Introduction to Cybersecurity,3,CMPE 215,,3
+software_engineering,standard,Major requirements,,SWEN 360L,Software Design and Engineering Laboratory,1,co-requisite SWEN 360,,3
+software_engineering,standard,Major requirements,,CYBR 460,Secure Software Design and Engineering,3,SWEN 360,,3
+software_engineering,standard,Major requirements,,SWEN 320,Human Computer Interaction,2,COSC 125,,3
+software_engineering,standard,Major requirements,,SWEN 370,Software Requirements Engineering,3,SWEN 360,,3
+software_engineering,standard,Major requirements,,SWEN 470,Software Design and Architecture,3,SWEN 370,,3
+software_engineering,standard,Major requirements,,SWEN 460,Software Testing and Quality Assurance,3,SWEN 370,,3
+software_engineering,standard,Major requirements,,COSC 485,Web Engineering,3,COSC 312,,3
+software_engineering,standard,Major requirements,,SWEN 410L,Software Engineering Professional Certificate,1,Senior Level (90 Credits),,3
+software_engineering,standard,Major requirements,,SWEN 499A,Software Engineering Design Project A,1,"Senior level (90 Credits), CGPA 2.0, SWEN 360/L",,3
+software_engineering,standard,Major requirements,,SWEN 499B,Software Engineering Design Project B,3,SWEN 499A,,3
+software_engineering,standard,Major requirements,,SWEN 406,Software Engineering Internship,3,"86 credits, CGPA 2.0.",,3
+software_engineering,standard,Major electives,9,,,,,,3
+software_engineering,standard,Major electives,,,,,,​​Students pursuing the Bachelor of Science in Software Engineering must complete a minimum of 9 elective credits from the following list or any other course approved by the College of Engineering and Computing:​,3
+software_engineering,standard,Major electives,,SWEN 475,Object Oriented Design,3,SWEN 360/L,,3
+software_engineering,standard,Major electives,,COSC 486,Mobile Programming,3,COSC 312,,3
+software_engineering,standard,Major electives,,COSC 415,Cloud Computing,3,COSC 372,,3
+software_engineering,standard,Major electives,,COSC 412,Implementation of Database Systems,3,COSC 312,,3
+software_engineering,standard,Major electives,,CYBR 415,Cloud Security and Privacy,3,CMPE 215,,3
+software_engineering,standard,Major electives,,CYBR 465,Web application Security,3,"COSC 312, CYBR 310",,3
+software_engineering,standard,Professional electives,6,,,,,,3
+software_engineering,standard,Professional electives,,,,,,Students pursuing the Bachelor of Science in Software Engineering must complete a minimum of 6 elective credits from general education course or any other programs at 200 level or above.,3
+software_engineering,standard,Internship,3,,,,,,3
+software_engineering,standard,Internship,,,,,,To qualify for the Bachelor of Science in Software Engineering a student must fulfill the internship requirements prior to graduation. The purpose of the internship is to expose students to the profession and give them an opportunity to apply their academic knowledge in a practical setting. The internship consists of a minimum of 280 work hours (8 weeks) with an approved employer. Internships are evaluated by the internship coordinator with a pass/fail grade.,3
+software_engineering,standard,Program total,130,,,,,,3
+computer_engineering,standard,General education requirements,39,,,,,,2
+computer_engineering,standard,National requirements,7,,,,,,2
+computer_engineering,standard,National requirements,,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non-Arabic Speakers,3,,,2
+computer_engineering,standard,National requirements,,ARHG 106,Modern History of Bahrain,2,,,2
+computer_engineering,standard,National requirements,,ARHG 107,Human Rights,2,,,2
+computer_engineering,standard,English requirements,6,,,,,,2
+computer_engineering,standard,English requirements,,ENGL 101,Composition I,3,,,2
+computer_engineering,standard,English requirements,,ENGL 102,Composition II,3,ENGL 101,,2
+computer_engineering,standard,Mathematics requirements,8,,,,,,2
+computer_engineering,standard,Mathematics requirements,,MATH 153,Calculus I,4,,,2
+computer_engineering,standard,Mathematics requirements,,MATH 154,Calculus II,4,MATH 153,,2
+computer_engineering,standard,ICT requirements,3,,,,,,2
+computer_engineering,standard,ICT requirements,,COSC 101,Introduction to Computing,3,,,2
+computer_engineering,standard,Lifelong learning requirements,1,,,,,,2
+computer_engineering,standard,Lifelong learning requirements,,UNSS 101,University Success,1,,,2
+computer_engineering,standard,Natural science requirements,8,,,,,,2
+computer_engineering,standard,Natural science requirements,,,,,,"Students should complete a minimum of 8 credits, including at least 2 credit lab from the Natural Science list of the general Education tabulated below.",2
+computer_engineering,standard,Arts and humanities requirements,3,,,,,,2
+computer_engineering,standard,Arts and humanities requirements,,,,,,Students should complete a minimum of 3 credits from the Arts and Humanities list of the general Education tabulated below,2
+computer_engineering,standard,Social and behavioral science requirements,3,,,,,,2
+computer_engineering,standard,Social and behavioral science requirements,,,,,,"Students should complete a minimum of 3 credits, from the Social and Behavioral Science list of the general Education tabulated below.",2
+computer_engineering,standard,Arts and humanities list,,,,,,,2
+computer_engineering,standard,Arts and humanities list,,ANTH 152,Introduction to Cultural Anthropology,3,,,2
+computer_engineering,standard,Arts and humanities list,,HUMS 101,Forms and Ideas in the Humanities,3,,,2
+computer_engineering,standard,Arts and humanities list,,HIST 201,World History,3,,,2
+computer_engineering,standard,Arts and humanities list,,TURK 101,Turkish for Beginners,3,,,2
+computer_engineering,standard,Arts and humanities list,,CCHN 101,Spoken Mandarin,3,,,2
+computer_engineering,standard,Arts and humanities list,,COMS 356,Intercultural Communication,3,ENGL 101,,2
+computer_engineering,standard,Arts and humanities list,,PHIL 101,Introduction to Philosophy,3,,,2
+computer_engineering,standard,Arts and humanities list,,ENGL 103,Public Speaking,3,,,2
+computer_engineering,standard,Arts and humanities list,,PHIL 201,Oriental and Islamic Philosophy,3,,,2
+computer_engineering,standard,Natural sciences list,,,,,,,2
+computer_engineering,standard,Natural sciences list,,CHEM 101,Introductory Chemistry,3,co-requisite CHEM 101L,,2
+computer_engineering,standard,Natural sciences list,,CHEM 101L,Introductory Chemistry Laboratory,1,co-requisite CHEM 101,,2
+computer_engineering,standard,Natural sciences list,,PHYS 101,Principles of Physics I,3,co-requisite PHYS 101L,,2
+computer_engineering,standard,Natural sciences list,,PHYS 101L,Principles of Physics I Laboratory,1,co-requisite PHYS 101,,2
+computer_engineering,standard,Social and behavioral sciences list,,,,,,,2
+computer_engineering,standard,Social and behavioral sciences list,,PSYC 101,Introduction to Psychology,3,,,2
+computer_engineering,standard,Social and behavioral sciences list,,SOCS 101,Introduction to Sociology,3,,,2
+computer_engineering,standard,Social and behavioral sciences list,,ENGL 205,Business Communication,3,,,2
+computer_engineering,standard,Social and behavioral sciences list,,SUST 101,Principles of Sustainability,3,,,2
+computer_engineering,standard,Social and behavioral sciences list,,POLS 321,Comparative Political Ideologies,3,,,2
+computer_engineering,standard,Social and behavioral sciences list,,PSYC 202,Mind Matters: A Practical Exploration,3,,,2
+computer_engineering,standard,Program core requirements,40,,,,,,3
+computer_engineering,standard,Program core requirements,,COSC 102,Object-Oriented Programming,3,COSC 101,,3
+computer_engineering,standard,Program core requirements,,COSC 125,Data Structure and Programming Techniques,3,COSC 102,,3
+computer_engineering,standard,Program core requirements,,MATH 203,Discrete Mathematics,3,MATH 153,,3
+computer_engineering,standard,Program core requirements,,CMPE 215,Communication Networks,3,COSC 125,,3
+computer_engineering,standard,Program core requirements,,ENGR 205,Multidisciplinary Research Methods,2,ENGL 102,,3
+computer_engineering,standard,Program core requirements,,MATH 255,Introduction to Linear Algebra,3,MATH 153,,3
+computer_engineering,standard,Program core requirements,,MATH 260,Probability and Statistics,4,MATH 154,,3
+computer_engineering,standard,Program core requirements,,CMPE 270,Digital Systems,3,MATH 153,,3
+computer_engineering,standard,Program core requirements,,CMPE 270L,Digital Systems Laboratory,1,co-requisite CMPE 270,,3
+computer_engineering,standard,Program core requirements,,CMPE 271,Computer Organization,3,"COSC 102, CMPE 270",,3
+computer_engineering,standard,Program core requirements,,COSC 312,Design and Usage of Databases,3,"MATH 203, COSC 125",,3
+computer_engineering,standard,Program core requirements,,COSC 372,Operating Systems,3,CMPE 271,,3
+computer_engineering,standard,Program core requirements,,COSC 372L,Operating Systems Laboratory,1,co-requisite COSC 372,,3
+computer_engineering,standard,Program core requirements,,SWEN 360,Software Design and Engineering,3,COSC 125,,3
+computer_engineering,standard,Program core requirements,,ENGR 401,Entrepreneurship for Engineers,2,ENGR 205,,3
+computer_engineering,standard,Major requirements,30,,,,,,3
+computer_engineering,standard,Major requirements,,PHYS 102,Principles of Physics II,3,"PHYS 101, PHYS 101L, MATH 153, co-requisite PHYS 102L",,3
+computer_engineering,standard,Major requirements,,PHYS 102L,Principles of Physics II Laboratory,1,"PHYS 101, PHYS 101L, MATH 153, co-requisite PHYS 102",,3
+computer_engineering,standard,Major requirements,,ENGR 202,Engineering Mathematics,3,MATH 154,,3
+computer_engineering,standard,Major requirements,,ELEC 320,Circuit Analysis,3,"PHYS 102, Math 154",,3
+computer_engineering,standard,Major requirements,,CMPE 410L,Computer Engineering Professional Certificate,1,Senior Level (90 Credits),,3
+computer_engineering,standard,Major requirements,,CMPE 470,Digital Circuits,3,CMPE 270,,3
+computer_engineering,standard,Major requirements,,CMPE 412,Microprocessors,3,CMPE 271,,3
+computer_engineering,standard,Major requirements,,CMPE 478,Embedded Systems Programming,3,CMPE 412,,3
+computer_engineering,standard,Major requirements,,CMPE 499A,Engineering Design: Capstone Project I,1,"Senior level (90 Credits), CGPA 2.0, SWEN 360, CMPE 470",,3
+computer_engineering,standard,Major requirements,,CMPE 499B,Engineering Design: Capstone Project II,3,CMPE 499A,,3
+computer_engineering,standard,Major requirements,,ELEC 330,Fundamentals of Engineering Electronics,3,ELEC 320,,3
+computer_engineering,standard,Major requirements,,CMPE 406,Computer Engineering Internship,3,"80 credits, CGPA 2.0.",,3
+computer_engineering,standard,Major electives,9,,,,,,3
+computer_engineering,standard,Major electives,,,,,,Students pursuing the Bachelor of Science in Computer Engineering must complete a minimum of 9 elective credits from the following list or any other course approved by the College of Engineering and Computing:,3
+computer_engineering,standard,Major electives,,CYBR 470,Cryptography,3,MATH 203,,3
+computer_engineering,standard,Major electives,,CMPE 482,Robotics,3,COSC 372L,,3
+computer_engineering,standard,Major electives,,DSAI 474,Computer Vision,3,"Math 260, COSC 125",,3
+computer_engineering,standard,Major electives,,CMPE 425,Advanced IoT,3,CMPE 412,,3
+computer_engineering,standard,Major electives,,CMPE 467,Network Management,3,CMPE 215,,3
+computer_engineering,standard,Professional electives,6,,,,,,3
+computer_engineering,standard,Professional electives,,,,,,Students pursuing the Bachelor of Science in Computer Engineering must complete a minimum of 6 elective credits from general education course or any other programs at 200 level or above.,3
+computer_engineering,standard,Internship,3,,,,,,3
+computer_engineering,standard,Internship,,,,,,To qualify for the Bachelor of Science in Computer Engineering a student must fulfill the internship requirements prior to graduation. The purpose of the internship is to expose students to the profession and give them an opportunity to apply their academic knowledge in a practical setting. The internship consists of a minimum of 280 work hours (8 weeks) with an approved employer. Internships are evaluated by the internship coordinator with a pass/fail grade.,3
+computer_engineering,standard,Program total,124,,,,,,3
+computer_science,standard,General education requirements,39,,,,,,2
+computer_science,standard,National requirements,7,,,,,,2
+computer_science,standard,National requirements,,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non-Arabic Speakers,3,,,2
+computer_science,standard,National requirements,,ARHG 106,Modern History of Bahrain,2,,,2
+computer_science,standard,National requirements,,ARHG 107,Human Rights,2,,,2
+computer_science,standard,English requirements,6,,,,,,2
+computer_science,standard,English requirements,,ENGL 101,Composition I,3,,,2
+computer_science,standard,English requirements,,ENGL 102,Composition II,3,ENGL 101,,2
+computer_science,standard,Mathematics requirements,8,,,,,,2
+computer_science,standard,Mathematics requirements,,MATH 153,Calculus I,4,,,2
+computer_science,standard,Mathematics requirements,,MATH 154,Calculus II,4,MATH 153,,2
+computer_science,standard,ICT requirements,3,,,,,,2
+computer_science,standard,ICT requirements,,COSC 101,Introduction to Computing,3,,,2
+computer_science,standard,Lifelong learning requirements,1,,,,,,2
+computer_science,standard,Lifelong learning requirements,,UNSS 101,University Success,1,,,2
+computer_science,standard,Natural science requirements,8,,,,,,2
+computer_science,standard,Natural science requirements,,,,,,"Students should complete a minimum of 4 credits, including at least 1 credit lab from the Natural Science list of the general Education tabulated below.",2
+computer_science,standard,Arts and humanities requirements,3,,,,,,2
+computer_science,standard,Arts and humanities requirements,,,,,,Students should complete a minimum of 3 credits from the Arts and Humanities list of the general Education tabulated below,2
+computer_science,standard,Social and behavioral science requirements,3,,,,,,2
+computer_science,standard,Social and behavioral science requirements,,,,,,"Students should complete a minimum of 3 credits, from the Social and Behavioral Science list of the general Education tabulated below.",2
+computer_science,standard,Arts and humanities list,,,,,,,2
+computer_science,standard,Arts and humanities list,,TURK 101,Turkish for Beginners,3,,,2
+computer_science,standard,Arts and humanities list,,CCHN 101,Spoken Mandarin,3,,,2
+computer_science,standard,Arts and humanities list,,PHIL 101,Introduction to Philosophy,3,,,2
+computer_science,standard,Arts and humanities list,,ANTH 152,Introduction to Cultural Anthropology,3,,,2
+computer_science,standard,Arts and humanities list,,HUMS 101,Forms and Ideas in the Humanities,3,,,2
+computer_science,standard,Arts and humanities list,,HIST 201,World History,3,,,2
+computer_science,standard,Arts and humanities list,,ENGL 103,Public Speaking,3,,,2
+computer_science,standard,Arts and humanities list,,COMS 356,Intercultural Communication,3,ENGL 101,,2
+computer_science,standard,Arts and humanities list,,PHIL 201,Oriental and Islamic Philosophy,3,,,2
+computer_science,standard,Natural sciences list,,,,,,,2
+computer_science,standard,Natural sciences list,,CHEM 101,Introductory Chemistry,3,co-requisite CHEM 101L,,2
+computer_science,standard,Natural sciences list,,CHEM 101L,Introductory Chemistry Laboratory,1,co-requisite CHEM 101,,2
+computer_science,standard,Natural sciences list,,PHYS 101,Principles of Physics I,3,co-requisite PHYS 101L,,2
+computer_science,standard,Natural sciences list,,PHYS 101L,Principles of Physics I Laboratory,1,co-requisite PHYS 101,,2
+computer_science,standard,Natural sciences list,,PHYS 102,Principles of Physics II,3,"PHYS 101, PHYS 101L, MATH 153, co-requisite PHYS 102L",,2
+computer_science,standard,Natural sciences list,,PHYS 102L,Principles of Physics II Laboratory,1,"PHYS 101, PHYS 101L, MATH 153, co-requisite PHYS 102",,2
+computer_science,standard,Natural sciences list,,BIOL 101,Principles of Biology I,3,co-requisite BIOL 101L,,2
+computer_science,standard,Natural sciences list,,BIOL 101L,Principles of Biology I Laboratory,1,co-requisite BIOL 101,,2
+computer_science,standard,Natural sciences list,,ASTR 352,Current Developments in Astronomy,3,co-requisite ASTR 352L,,2
+computer_science,standard,Natural sciences list,,ASTR 352L,Current Developments in Astronomy Laboratory,1,co-requisite ASTR 352,,2
+computer_science,standard,Natural sciences list,,ENVS 201,Environmental Science,3,co-requisite ENVS 201L,,2
+computer_science,standard,Natural sciences list,,ENVS 201L,Environmental Science Laboratory,1,co-requisite ENVS 201,,2
+computer_science,standard,Social and behavioral sciences list,,,,,,,2
+computer_science,standard,Social and behavioral sciences list,,PSYC 101,Introduction to Psychology,3,,,2
+computer_science,standard,Social and behavioral sciences list,,SOCS 101,Introduction to Sociology,3,,,2
+computer_science,standard,Social and behavioral sciences list,,ENGL 205,Business Communication,3,,,2
+computer_science,standard,Social and behavioral sciences list,,SUST 101,Principles of Sustainability,3,,,2
+computer_science,standard,Social and behavioral sciences list,,POLS 321,Comparative Political Ideologies,3,,,2
+computer_science,standard,Social and behavioral sciences list,,PSYC 202,Mind Matters: A Practical Exploration,3,,,2
+computer_science,standard,Program core requirements,40,,,,,,3
+computer_science,standard,Program core requirements,,COSC 102,Object-Oriented Programming,3,COSC 101,,3
+computer_science,standard,Program core requirements,,COSC 125,Data Structure and Programming Techniques,3,COSC 102,,3
+computer_science,standard,Program core requirements,,MATH 203,Discrete Mathematics,3,MATH 153,,3
+computer_science,standard,Program core requirements,,CMPE 215,Communication Networks,3,COSC 125,,3
+computer_science,standard,Program core requirements,,ENGR 205,Multidisciplinary Research Methods,2,ENGL 102,,3
+computer_science,standard,Program core requirements,,MATH 255,Introduction to Linear Algebra,3,MATH 153,,3
+computer_science,standard,Program core requirements,,MATH 260,Probability and Statistics,4,MATH 154,,3
+computer_science,standard,Program core requirements,,CMPE 270,Digital Systems,3,MATH 153,,3
+computer_science,standard,Program core requirements,,CMPE 270L,Digital Systems Laboratory,1,co-requisite CMPE 270,,3
+computer_science,standard,Program core requirements,,CMPE 271,Computer Organization,3,"COSC 102, CMPE 270",,3
+computer_science,standard,Program core requirements,,COSC 312,Design and Usage of Databases,3,"MATH 203, COSC 125",,3
+computer_science,standard,Program core requirements,,COSC 372,Operating Systems,3,CMPE 271,,3
+computer_science,standard,Program core requirements,,COSC 372L,Operating Systems Laboratory,1,co-requisite COSC 372,,3
+computer_science,standard,Program core requirements,,SWEN 360,Software Design and Engineering,3,COSC 125,,3
+computer_science,standard,Program core requirements,,ENGR 401,Entrepreneurship for Engineers,2,ENGR 205,,3
+computer_science,standard,Major requirements,33,,,,,,3
+computer_science,standard,Major requirements,,COSC 210,Management Information Systems,3,COSC 101,,3
+computer_science,standard,Major requirements,,COSC 248,Algorithms and Complexity,3,"MATH 203, COSC 125",,3
+computer_science,standard,Major requirements,,DSAI 310,Introduction to Data Science,3,"MATH 260, COSC 102",,3
+computer_science,standard,Major requirements,,COSC 406,Computer Science Internship,3,"83 credits, CGPA 2.0.",,3
+computer_science,standard,Major requirements,,SWEN 360L,Software Design and Engineering Laboratory,1,co-requisite SWEN 360,,3
+computer_science,standard,Major requirements,,CYBR 310,Introduction to Cybersecurity,3,CMPE 215,,3
+computer_science,standard,Major requirements,,DSAI 465,Artificial Intelligence,3,If Industrial Engineering Student: DSAI 310 or COSC 390; If Data Science and AI Student: DSAI 310,,3
+computer_science,standard,Major requirements,,COSC 415,Cloud Computing,3,COSC 372,,3
+computer_science,standard,Major requirements,,CMPE 467,Network Management,3,CMPE 215,,3
+computer_science,standard,Major requirements,,COSC 485,Web Engineering,3,COSC 312,,3
+computer_science,standard,Major requirements,,COSC 410L,Computer Science Professional Certificate,1,Senior Level (90 credits),,3
+computer_science,standard,Major requirements,,COSC 499A,Computer Science Design Project A,1,"Senior level (90 Credits), CGPA 2.0, SWEN 360/L",,3
+computer_science,standard,Major requirements,,COSC 499B,Computer Science Design Project B,3,COSC 499A,,3
+computer_science,standard,Major electives,9,,,,,,3
+computer_science,standard,Major electives,,,,,,Students pursuing the Bachelor of Science in Computer Science must complete a minimum of 9 elective credits from the following list or any other course approved by the College of Engineering and Computing:,3
+computer_science,standard,Major electives,,DSAI 422,Data Mining,3,DSAI 310,,3
+computer_science,standard,Major electives,,CYBR 470,Cryptography,3,MATH 203,,3
+computer_science,standard,Major electives,,COSC 412,Implementation of Database Systems,3,COSC 312,,3
+computer_science,standard,Major electives,,COSC 486,Mobile Programming,3,COSC 312,,3
+computer_science,standard,Major electives,,DSAI 482,Big Data Technologies,3,DSAI 310,,3
+computer_science,standard,Major electives,,DSAI 474,Computer Vision,3,"Math 260, COSC 125",,3
+computer_science,standard,Professional electives,6,,,,,,3
+computer_science,standard,Professional electives,,,,,,Students pursuing the Bachelor of Science in Computer Science must complete a minimum of 6 elective credits from general education course or any other programs at 200 level or above.,3
+computer_science,standard,Internship,3,,,,,,3
+computer_science,standard,Internship,,,,,,To qualify for the Bachelor of Science in Computer Science a student must fulfill the internship requirements prior to graduation. The purpose of the internship is to expose students to the profession and give them an opportunity to apply their academic knowledge in a practical setting. The internship consists of a minimum of 280 work hours (8 weeks) with an approved employer. Internships are evaluated by the internship coordinator with a pass/fail grade.,3
+computer_science,standard,Program total,127,,,,,,3
+computer_science,diploma,Program total,,,,,,For students entering with diploma / equivalent degree,4
+computer_science,diploma,Remedial courses,0,,,,,,4
+computer_science,diploma,Remedial courses,,COSC 125,Data Structure and Programming Techniques,3,COSC 102,,4
+computer_science,diploma,Remedial courses,,ENGL 102,Composition II,3,ENGL 101,,4
+computer_science,diploma,General education requirements,7,,,,,,4
+computer_science,diploma,National requirements,7,,,,,,4
+computer_science,diploma,National requirements,,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non-Arabic Speakers,3,,,4
+computer_science,diploma,National requirements,,ARHG 106,Modern History of Bahrain,2,,,4
+computer_science,diploma,National requirements,,ARHG 107,Human Rights,2,,,4
+computer_science,diploma,Computing requirements,17,,,,,,4
+computer_science,diploma,Computing requirements,,COSC 312,Design and Usage of Databases,3,"MATH 203, COSC 125",,4
+computer_science,diploma,Computing requirements,,COSC 372,Operating Systems,3,CMPE 271,,4
+computer_science,diploma,Computing requirements,,COSC 372L,Operating Systems Laboratory,1,co-requisite COSC 372,,4
+computer_science,diploma,Computing requirements,,SWEN 360,Software Design and Engineering,3,COSC 125,,4
+computer_science,diploma,Computing requirements,,ENGR 401,Entrepreneurship for Engineers,2,ENGR 205,,4
+computer_science,diploma,Computing requirements,,CMPE 215,Communication Networks,3,COSC 125,,4
+computer_science,diploma,Computing requirements,,ENGR 205,Multidisciplinary Research Methods,2,ENGL 102,,4
+computer_science,diploma,Major requirements,30,,,,,,4
+computer_science,diploma,Major requirements,,COSC 210,Management Information Systems,3,COSC 101,,4
+computer_science,diploma,Major requirements,,DSAI 310,Introduction to Data Science,3,"MATH 260, COSC 102",,4
+computer_science,diploma,Major requirements,,COSC 406,Computer Science Internship,3,"Senior Level (30 credits), CGPA 2.0, SWEN 360L",,4
+computer_science,diploma,Major requirements,,SWEN 360L,Software Design and Engineering Laboratory,1,co-requisite SWEN 360,,4
+computer_science,diploma,Major requirements,,CYBR 310,Introduction to Cybersecurity,3,CMPE 215,,4
+computer_science,diploma,Major requirements,,DSAI 465,Artificial Intelligence,3,DSAI 310,,4
+computer_science,diploma,Major requirements,,COSC 415,Cloud Computing,3,COSC 372,,4
+computer_science,diploma,Major requirements,,CMPE 467,Network Management,3,CMPE 215,,4
+computer_science,diploma,Major requirements,,COSC 485,Web Engineering,3,COSC 312,,4
+computer_science,diploma,Major requirements,,COSC 410L,Computer Science Professional Certificate,1,Senior Level (30 credits),,4
+computer_science,diploma,Major requirements,,COSC 499A,Computer Science Design Project A,1,"Senior level (30 Credits), CGPA 2.0, SWEN 360/L",,4
+computer_science,diploma,Major requirements,,COSC 499B,Computer Science Design Project B,3,COSC 499A,,4
+computer_science,diploma,Major electives,9,,,,,,4
+computer_science,diploma,Major electives,,,,,,Students pursuing the Bachelor of Science in Computer Science must complete a minimum of 9 elective credits from the following list or any other course approved by the College of Engineering and Computing:,4
+computer_science,diploma,Major electives,,DSAI 422,Data Mining,3,DSAI 310,,4
+computer_science,diploma,Major electives,,CYBR 470,Cryptography,3,MATH 203,,4
+computer_science,diploma,Major electives,,COSC 412,Implementation of Database Systems,3,COSC 312,,4
+computer_science,diploma,Major electives,,COSC 486,Mobile Programming,3,COSC 312,,4
+computer_science,diploma,Major electives,,DSAI 482,Big Data Technologies,3,DSAI 310,,4
+computer_science,diploma,Major electives,,DSAI 474,Computer Vision,3,"Math 260, COSC 125",,4
+computer_science,diploma,Professional electives,6,,,,,,4
+computer_science,diploma,Professional electives,,,,,,Students pursuing the Bachelor of Science in Computer Science must complete a minimum of 6 elective credits from general education course or any other programs at 200 level or above.,4
+computer_science,diploma,Internship,3,,,,,,4
+computer_science,diploma,Internship,,,,,,To qualify for the Bachelor of Science in Computer Science a student must fulfill the internship requirements prior to graduation. The purpose of the internship is to expose students to the profession and give them an opportunity to apply their academic knowledge in a practical setting. The internship consists of a minimum of 280 work hours (8 weeks) with an approved employer. Internships are evaluated by the internship coordinator with a pass/fail grade.,4
+computer_science,diploma,Program total,69,,,,,,4
+cybersecurity,standard,General education requirements,39,,,,,,2
+cybersecurity,standard,National requirements,7,,,,,,2
+cybersecurity,standard,National requirements,,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non-Arabic Speakers,3,,,2
+cybersecurity,standard,National requirements,,ARHG 106,Modern History of Bahrain,2,,,2
+cybersecurity,standard,National requirements,,ARHG 107,Human Rights,2,,,2
+cybersecurity,standard,English requirements,6,,,,,,2
+cybersecurity,standard,English requirements,,ENGL 101,Composition I,3,,,2
+cybersecurity,standard,English requirements,,ENGL 102,Composition II,3,ENGL 101,,2
+cybersecurity,standard,Mathematics requirements,8,,,,,,2
+cybersecurity,standard,Mathematics requirements,,MATH 153,Calculus I,4,,,2
+cybersecurity,standard,Mathematics requirements,,MATH 154,Calculus II,4,MATH 153,,2
+cybersecurity,standard,ICT requirements,3,,,,,,2
+cybersecurity,standard,ICT requirements,,COSC 101,Introduction to Computing,3,,,2
+cybersecurity,standard,Lifelong learning requirements,1,,,,,,2
+cybersecurity,standard,Lifelong learning requirements,,UNSS 101,University Success,1,,,2
+cybersecurity,standard,Natural science requirements,8,,,,,,2
+cybersecurity,standard,Natural science requirements,,,,,,"Students should complete a minimum of 4 credits, including at least 1 credit lab from the Natural Science list of the general Education tabulated below.",2
+cybersecurity,standard,Arts and humanities requirements,3,,,,,,2
+cybersecurity,standard,Arts and humanities requirements,,,,,,Students should complete a minimum of 3 credits from the Arts and Humanities list of the general Education tabulated below,2
+cybersecurity,standard,Social and behavioral science requirements,3,,,,,,2
+cybersecurity,standard,Social and behavioral science requirements,,,,,,"Students should complete a minimum of 3 credits, from the Social and Behavioral Science list of the general Education tabulated below.",2
+cybersecurity,standard,Arts and humanities list,,,,,,,2
+cybersecurity,standard,Arts and humanities list,,TURK 101,Turkish for Beginners,3,,,2
+cybersecurity,standard,Arts and humanities list,,CCHN 101,Spoken Mandarin,3,,,2
+cybersecurity,standard,Arts and humanities list,,PHIL 101,Introduction to Philosophy,3,,,2
+cybersecurity,standard,Arts and humanities list,,ANTH 152,Introduction to Cultural Anthropology,3,,,2
+cybersecurity,standard,Arts and humanities list,,HUMS 101,Forms and Ideas in the Humanities,3,,,2
+cybersecurity,standard,Arts and humanities list,,HIST 201,World History,3,,,2
+cybersecurity,standard,Arts and humanities list,,ENGL 103,Public Speaking,3,,,2
+cybersecurity,standard,Arts and humanities list,,COMS 356,Intercultural Communication,3,ENGL 101,,2
+cybersecurity,standard,Arts and humanities list,,PHIL 201,Oriental and Islamic Philosophy,3,,,2
+cybersecurity,standard,Natural sciences list,,,,,,,2
+cybersecurity,standard,Natural sciences list,,CHEM 101,Introductory Chemistry,3,co-requisite CHEM 101L,,2
+cybersecurity,standard,Natural sciences list,,CHEM 101L,Introductory Chemistry Laboratory,1,co-requisite CHEM 101,,2
+cybersecurity,standard,Natural sciences list,,PHYS 101,Principles of Physics I,3,co-requisite PHYS 101L,,2
+cybersecurity,standard,Natural sciences list,,PHYS 101L,Principles of Physics I Laboratory,1,co-requisite PHYS 101,,2
+cybersecurity,standard,Natural sciences list,,PHYS 102,Principles of Physics II,3,"PHYS 101, PHYS 101L, MATH 153, co-requisite PHYS 102L",,2
+cybersecurity,standard,Natural sciences list,,PHYS 102L,Principles of Physics II Laboratory,1,"PHYS 101, PHYS 101L, MATH 153, co-requisite PHYS 102",,2
+cybersecurity,standard,Natural sciences list,,BIOL 101,Principles of Biology I,3,co-requisite BIOL 101L,,2
+cybersecurity,standard,Natural sciences list,,BIOL 101L,Principles of Biology I Laboratory,1,co-requisite BIOL 101,,2
+cybersecurity,standard,Natural sciences list,,ASTR 352,Current Developments in Astronomy,3,co-requisite ASTR 352L,,2
+cybersecurity,standard,Natural sciences list,,ASTR 352L,Current Developments in Astronomy Laboratory,1,co-requisite ASTR 352,,2
+cybersecurity,standard,Natural sciences list,,ENVS 201,Environmental Science,3,co-requisite ENVS 201L,,2
+cybersecurity,standard,Natural sciences list,,ENVS 201L,Environmental Science Laboratory,1,co-requisite ENVS 201,,2
+cybersecurity,standard,Social and behavioral sciences list,,,,,,,2
+cybersecurity,standard,Social and behavioral sciences list,,PSYC 101,Introduction to Psychology,3,,,2
+cybersecurity,standard,Social and behavioral sciences list,,SOCS 101,Introduction to Sociology,3,,,2
+cybersecurity,standard,Social and behavioral sciences list,,ENGL 205,Business Communication,3,,,2
+cybersecurity,standard,Social and behavioral sciences list,,SUST 101,Principles of Sustainability,3,,,2
+cybersecurity,standard,Social and behavioral sciences list,,POLS 321,Comparative Political Ideologies,3,,,2
+cybersecurity,standard,Social and behavioral sciences list,,PSYC 202,Mind Matters: A Practical Exploration,3,,,2
+cybersecurity,standard,Program core requirements,40,,,,,,3
+cybersecurity,standard,Program core requirements,,COSC 102,Object-Oriented Programming,3,COSC 101,,3
+cybersecurity,standard,Program core requirements,,COSC 125,Data Structure and Programming Techniques,3,COSC 102,,3
+cybersecurity,standard,Program core requirements,,MATH 203,Discrete Mathematics,3,MATH 153,,3
+cybersecurity,standard,Program core requirements,,CMPE 215,Communication Networks,3,COSC 125,,3
+cybersecurity,standard,Program core requirements,,ENGR 205,Multidisciplinary Research Methods,2,ENGL 102,,3
+cybersecurity,standard,Program core requirements,,MATH 255,Introduction to Linear Algebra,3,MATH 153,,3
+cybersecurity,standard,Program core requirements,,MATH 260,Probability and Statistics,4,MATH 154,,3
+cybersecurity,standard,Program core requirements,,CMPE 270,Digital Systems,3,MATH 153,,3
+cybersecurity,standard,Program core requirements,,CMPE 270L,Digital Systems Laboratory,1,co-requisite CMPE 270,,3
+cybersecurity,standard,Program core requirements,,CMPE 271,Computer Organization,3,"COSC 102, CMPE 270",,3
+cybersecurity,standard,Program core requirements,,COSC 312,Design and Usage of Databases,3,"MATH 203, COSC 125",,3
+cybersecurity,standard,Program core requirements,,COSC 372,Operating Systems,3,CMPE 271,,3
+cybersecurity,standard,Program core requirements,,COSC 372L,Operating Systems Laboratory,1,co-requisite COSC 372,,3
+cybersecurity,standard,Program core requirements,,SWEN 360,Software Design and Engineering,3,COSC 125,,3
+cybersecurity,standard,Program core requirements,,ENGR 401,Entrepreneurship for Engineers,2,ENGR 205,,3
+cybersecurity,standard,Major requirements,36,,,,,,3
+cybersecurity,standard,Major requirements,,COSC 248,Algorithms and Complexity,3,"MATH 203, COSC 125",,3
+cybersecurity,standard,Major requirements,,SWEN 360L,Software Design and Engineering Laboratory,1,co-requisite SWEN 360,,3
+cybersecurity,standard,Major requirements,,CYBR 310,Introduction to Cybersecurity,3,CMPE 215,,3
+cybersecurity,standard,Major requirements,,CYBR 362,Security Vulnerabilities and Threats,3,CYBR 310,,3
+cybersecurity,standard,Major requirements,,CYBR 460,Secure Software Design and Engineering,3,SWEN 360,,3
+cybersecurity,standard,Major requirements,,CYBR 315,Network Security and Forensics Analysis,3,CMPE 215,,3
+cybersecurity,standard,Major requirements,,CYBR 375,Cybercrime,3,CYBR 310,,3
+cybersecurity,standard,Major requirements,,CYBR 462,Information System Risk Management,3,CYBR 362,,3
+cybersecurity,standard,Major requirements,,CYBR 470,Cryptography,3,MATH 203,,3
+cybersecurity,standard,Major requirements,,CYBR 480,Security Standards and Audits,3,CYBR 362,,3
+cybersecurity,standard,Major requirements,,CYBR 410L,Cybersecurity Professional Certificate,1,Senior Level (90 Credits),,3
+cybersecurity,standard,Major requirements,,CYBR 405,Cybersecurity Internship,3,"86 credits, CGPA 2.0.",,3
+cybersecurity,standard,Major requirements,,CYBR 495A,Cybersecurity Design Project A,1,"Senior Level (90 Credits), CGPA 2.0, SWEN 360/L",,3
+cybersecurity,standard,Major requirements,,CYBR 495B,Cybersecurity Design Project B,3,CYBR 495A,,3
+cybersecurity,standard,Major electives,9,,,,,,3
+cybersecurity,standard,Major electives,,,,,,Students pursuing the Bachelor of Science in Cybersecurity must complete a minimum of 9 elective credits from the following list or any other course approved by the College of Engineering and Computing:,3
+cybersecurity,standard,Major electives,,CYBR 415,Cloud Security and Privacy,3,CMPE 215,,3
+cybersecurity,standard,Major electives,,CYBR 465,Web application Security,3,"COSC 312, CYBR 310",,3
+cybersecurity,standard,Major electives,,CYBR 467,Ethical Hacking,3,CYBR 362,,3
+cybersecurity,standard,Major electives,,CYBR 482,Information Technology Audit and Control,3,CYBR 310,,3
+cybersecurity,standard,Major electives,,CYBR 487,Cybersecurity Framework and Management,3,CYBR 310,,3
+cybersecurity,standard,Major electives,,CYBR 475,Cyber Incident Handling and Response,3,CYBR 310,,3
+cybersecurity,standard,Professional electives,6,,,,,,3
+cybersecurity,standard,Professional electives,,,,,,Students pursuing the Bachelor of Science in Cybersecurity must complete a minimum of 6 elective credits from general education course or any other programs at 200 level or above.,3
+cybersecurity,standard,Internship,3,,,,,,3
+cybersecurity,standard,Internship,,,,,,To qualify for the Bachelor of Science in Cybersecurity a student must fulfill the internship requirements prior to graduation. The purpose of the internship is to expose students to the profession and give them an opportunity to apply their academic knowledge in a practical setting. The internship consists of a minimum of 280 work hours (8 weeks) with an approved employer. Internships are evaluated by the internship coordinator with a pass/fail grade.,3
+cybersecurity,standard,Program total,130,,,,,,3
+data_science_ai,standard,General education requirements,39,,,,,,2
+data_science_ai,standard,National requirements,7,,,,,,2
+data_science_ai,standard,National requirements,,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non-Arabic Speakers,3,,,2
+data_science_ai,standard,National requirements,,ARHG 106,Modern History of Bahrain,2,,,2
+data_science_ai,standard,National requirements,,ARHG 107,Human Rights,2,,,2
+data_science_ai,standard,English requirements,6,,,,,,2
+data_science_ai,standard,English requirements,,ENGL 101,Composition I,3,,,2
+data_science_ai,standard,English requirements,,ENGL 102,Composition II,3,ENGL 101,,2
+data_science_ai,standard,Mathematics requirements,8,,,,,,2
+data_science_ai,standard,Mathematics requirements,,MATH 153,Calculus I,4,,,2
+data_science_ai,standard,Mathematics requirements,,MATH 154,Calculus II,4,MATH 153,,2
+data_science_ai,standard,ICT requirements,3,,,,,,2
+data_science_ai,standard,ICT requirements,,COSC 101,Introduction to Computing,3,,,2
+data_science_ai,standard,Lifelong learning requirements,1,,,,,,2
+data_science_ai,standard,Lifelong learning requirements,,UNSS 101,University Success,1,,,2
+data_science_ai,standard,Natural science requirements,8,,,,,,2
+data_science_ai,standard,Natural science requirements,,,,,,"Students should complete a minimum of 4 credits, including at least 1 credit lab from the Natural Science list of the general Education tabulated below.",2
+data_science_ai,standard,Arts and humanities requirements,3,,,,,,2
+data_science_ai,standard,Arts and humanities requirements,,,,,,Students should complete a minimum of 3 credits from the Arts and Humanities list of the general Education tabulated below,2
+data_science_ai,standard,Social and behavioral science requirements,3,,,,,,2
+data_science_ai,standard,Social and behavioral science requirements,,,,,,"Students should complete a minimum of 3 credits, from the Social and Behavioral Science list of the general Education tabulated below.",2
+data_science_ai,standard,Arts and humanities list,,,,,,,2
+data_science_ai,standard,Arts and humanities list,,TURK 101,Turkish for Beginners,3,,,2
+data_science_ai,standard,Arts and humanities list,,CCHN 101,Spoken Mandarin,3,,,2
+data_science_ai,standard,Arts and humanities list,,PHIL 101,Introduction to Philosophy,3,,,2
+data_science_ai,standard,Arts and humanities list,,ANTH 152,Introduction to Cultural Anthropology,3,,,2
+data_science_ai,standard,Arts and humanities list,,HUMS 101,Forms and Ideas in the Humanities,3,,,2
+data_science_ai,standard,Arts and humanities list,,HIST 201,World History,3,,,2
+data_science_ai,standard,Arts and humanities list,,ENGL 103,Public Speaking,3,,,2
+data_science_ai,standard,Arts and humanities list,,COMS 356,Intercultural Communication,3,ENGL 101,,2
+data_science_ai,standard,Arts and humanities list,,PHIL 201,Oriental and Islamic Philosophy,3,,,2
+data_science_ai,standard,Natural sciences list,,,,,,,2
+data_science_ai,standard,Natural sciences list,,CHEM 101,Introductory Chemistry,3,co-requisite CHEM 101L,,2
+data_science_ai,standard,Natural sciences list,,CHEM 101L,Introductory Chemistry Laboratory,1,co-requisite CHEM 101,,2
+data_science_ai,standard,Natural sciences list,,PHYS 101,Principles of Physics I,3,co-requisite PHYS 101L,,2
+data_science_ai,standard,Natural sciences list,,PHYS 101L,Principles of Physics I Laboratory,1,co-requisite PHYS 101,,2
+data_science_ai,standard,Natural sciences list,,PHYS 102,Principles of Physics II,3,"PHYS 101, PHYS 101L, MATH 153, co-requisite PHYS 102L",,2
+data_science_ai,standard,Natural sciences list,,PHYS 102L,Principles of Physics II Laboratory,1,"PHYS 101, PHYS 101L, MATH 153, co-requisite PHYS 102",,2
+data_science_ai,standard,Natural sciences list,,BIOL 101,Principles of Biology I,3,co-requisite BIOL 101L,,2
+data_science_ai,standard,Natural sciences list,,BIOL 101L,Principles of Biology I Laboratory,1,co-requisite BIOL 101,,2
+data_science_ai,standard,Natural sciences list,,ASTR 352,Current Developments in Astronomy,3,co-requisite ASTR 352L,,2
+data_science_ai,standard,Natural sciences list,,ASTR 352L,Current Developments in Astronomy Laboratory,1,co-requisite ASTR 352,,2
+data_science_ai,standard,Natural sciences list,,ENVS 201,Environmental Science,3,co-requisite ENVS 201L,,2
+data_science_ai,standard,Natural sciences list,,ENVS 201L,Environmental Science Laboratory,1,co-requisite ENVS 201,,2
+data_science_ai,standard,Social and behavioral sciences list,,,,,,,2
+data_science_ai,standard,Social and behavioral sciences list,,PSYC 101,Introduction to Psychology,3,,,2
+data_science_ai,standard,Social and behavioral sciences list,,SOCS 101,Introduction to Sociology,3,,,2
+data_science_ai,standard,Social and behavioral sciences list,,ENGL 205,Business Communication,3,,,2
+data_science_ai,standard,Social and behavioral sciences list,,SUST 101,Principles of Sustainability,3,,,2
+data_science_ai,standard,Social and behavioral sciences list,,POLS 321,Comparative Political Ideologies,3,,,2
+data_science_ai,standard,Social and behavioral sciences list,,PSYC 202,Mind Matters: A Practical Exploration,3,,,2
+data_science_ai,standard,Program core requirements,40,,,,,,3
+data_science_ai,standard,Program core requirements,,COSC 102,Object-Oriented Programming,3,COSC 101,,3
+data_science_ai,standard,Program core requirements,,COSC 125,Data Structure and Programming Techniques,3,COSC 102,,3
+data_science_ai,standard,Program core requirements,,MATH 203,Discrete Mathematics,3,MATH 153,,3
+data_science_ai,standard,Program core requirements,,CMPE 215,Communication Networks,3,COSC 125,,3
+data_science_ai,standard,Program core requirements,,ENGR 205,Multidisciplinary Research Methods,2,ENGL 102,,3
+data_science_ai,standard,Program core requirements,,MATH 255,Introduction to Linear Algebra,3,MATH 153,,3
+data_science_ai,standard,Program core requirements,,MATH 260,Probability and Statistics,4,MATH 154,,3
+data_science_ai,standard,Program core requirements,,CMPE 270,Digital Systems,3,MATH 153,,3
+data_science_ai,standard,Program core requirements,,CMPE 270L,Digital Systems Laboratory,1,co-requisite CMPE 270,,3
+data_science_ai,standard,Program core requirements,,CMPE 271,Computer Organization,3,"COSC 102, CMPE 270",,3
+data_science_ai,standard,Program core requirements,,COSC 312,Design and Usage of Databases,3,"MATH 203, COSC 125",,3
+data_science_ai,standard,Program core requirements,,COSC 372,Operating Systems,3,CMPE 271,,3
+data_science_ai,standard,Program core requirements,,COSC 372L,Operating Systems Laboratory,1,co-requisite COSC 372,,3
+data_science_ai,standard,Program core requirements,,SWEN 360,Software Design and Engineering,3,COSC 125,,3
+data_science_ai,standard,Program core requirements,,ENGR 401,Entrepreneurship for Engineers,2,ENGR 205,,3
+data_science_ai,standard,Major requirements,36,,,,,,3
+data_science_ai,standard,Major requirements,,COSC 248,Algorithms and Complexity,3,"MATH 203, COSC 125",,3
+data_science_ai,standard,Major requirements,,DSAI 310,Introduction to Data Science,3,"MATH 260, COSC 102",,3
+data_science_ai,standard,Major requirements,,DSAI 370,Data Analytics Ethics,3,DSAI 310,,3
+data_science_ai,standard,Major requirements,,SWEN 360L,Software Design and Engineering Laboratory,1,co-requisite SWEN 360,,3
+data_science_ai,standard,Major requirements,,CYBR 310,Introduction to Cybersecurity,3,CMPE 215,,3
+data_science_ai,standard,Major requirements,,DSAI 380,Data Visualization,3,DSAI 310,,3
+data_science_ai,standard,Major requirements,,DSAI 474,Computer Vision,3,"Math 260, COSC 125",,3
+data_science_ai,standard,Major requirements,,DSAI 462,Advanced Computational Statistics,3,DSAI 310,,3
+data_science_ai,standard,Major requirements,,DSAI 482,Big Data Technologies,3,DSAI 310,,3
+data_science_ai,standard,Major requirements,,DSAI 465,Artificial Intelligence,3,If Industrial Engineering Student: DSAI 310 or COSC 390; If Data Science and AI Student: DSAI 310,,3
+data_science_ai,standard,Major requirements,,DSAI 410L,Data Science Professional Certificate,1,Senior Level (90 Credits),,3
+data_science_ai,standard,Major requirements,,DSAI 406,Data Science Internship,3,"86 credits, CGPA 2.0.",,3
+data_science_ai,standard,Major requirements,,DSAI 499A,Data Science Design Project A,1,"Senior Level (90 credits), CGPA 2.0, SWEN 360/L",,3
+data_science_ai,standard,Major requirements,,DSAI 499B,Data Science Design Project B,3,DSAI 499A,,3
+data_science_ai,standard,Major electives,9,,,,,,3
+data_science_ai,standard,Major electives,,,,,,Students pursuing the Bachelor of Science in Data Science and Artificial Intelligence must complete a minimum of 9 elective credits from the following list or any other course approved by the College of Engineering:,3
+data_science_ai,standard,Major electives,,DSAI 450,Business Intelligence,3,DSAI 465,,3
+data_science_ai,standard,Major electives,,DSAI 472,Social and Behavioral Analytics,3,DSAI 310,,3
+data_science_ai,standard,Major electives,,DSAI 420,Marketing Analytics,3,DSAI 310,,3
+data_science_ai,standard,Major electives,,DSAI 448,Sports Analytics,3,DSAI 310,,3
+data_science_ai,standard,Major electives,,DSAI 460,Internet of Things Analytics,3,DSAI 310,,3
+data_science_ai,standard,Major electives,,DSAI 422,Data Mining,3,DSAI 310,,3
+data_science_ai,standard,Professional electives,6,,,,,,3
+data_science_ai,standard,Professional electives,,,,,,Students pursuing the Bachelor of Science in Data Science and Artificial Intelligence must complete a minimum of 6 elective credits from general education course or any other programs at 200 level or above.,3
+data_science_ai,standard,Internship,3,,,,,,3
+data_science_ai,standard,Internship,,,,,,To qualify for the Bachelor of Science in Data Science and Artificial Intelligence a student must fulfill the internship requirements prior to graduation. The purpose of the internship is to expose students to the profession and give them an opportunity to apply their academic knowledge in a practical setting. The internship consists of a minimum of 280 work hours (8 weeks) with an approved employer. Internships are evaluated by the internship coordinator with a pass/fail grade.,3
+data_science_ai,standard,Program total,130,,,,,,3
+multimedia_design,standard,General education requirements,38,,,,,,2
+multimedia_design,standard,National requirements,7,,,,,,2
+multimedia_design,standard,National requirements,,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non-Arabic Speakers,3,,,2
+multimedia_design,standard,National requirements,,ARHG 106,Modern History of Bahrain,2,ENGR 100,,2
+multimedia_design,standard,National requirements,,ARHG 107,Human Rights,2,"Senior level (90 credits), CGPA 2.0",,2
+multimedia_design,standard,English requirements,6,,,,,,2
+multimedia_design,standard,English requirements,,ENGL 101,Composition I,3,MGMT 101,,2
+multimedia_design,standard,English requirements,,ENGL 102,Composition II,3,ENGL 101,,2
+multimedia_design,standard,Mathematics requirements,3,,,,,,2
+multimedia_design,standard,Mathematics requirements,,MATH 115,Introduction to Probability and Statistics,3,MGMT 301,,2
+multimedia_design,standard,ICT requirements,3,,,,,,2
+multimedia_design,standard,ICT requirements,,COSC 101,Introduction to Computing,3,MGMT 205,,2
+multimedia_design,standard,Lifelong learning requirements,1,,,,,,2
+multimedia_design,standard,Lifelong learning requirements,,UNSS 101,University Success,1,MATH 260,,2
+multimedia_design,standard,Natural science requirements,4,,,,,,2
+multimedia_design,standard,Natural science requirements,,,,,,"Students should complete a minimum of 4 credits, including at least 1 credit lab from the Natural Science list of the general Education tabulated below.",2
+multimedia_design,standard,Arts and humanities requirements,3,,,,,,2
+multimedia_design,standard,Arts and humanities requirements,,,,,,Students should complete a minimum of 3 credits from the Arts and Humanities list of the general Education tabulated below.,2
+multimedia_design,standard,Social and behavioral science requirements,3,,,,,,2
+multimedia_design,standard,Social and behavioral science requirements,,,,,,"Students should complete a minimum of 3 credits, from the Social and Behavioral Science list of the general Education tabulated below.",2
+multimedia_design,standard,Free general education electives,8,,,,,,2
+multimedia_design,standard,Free general education electives,,,,,,A minimum of 8 credits can be taken from any of the General Education courses (Free General Education Electives tabulated below.,2
+multimedia_design,standard,Mathematics list,,,,,,,2
+multimedia_design,standard,Mathematics list,,MATH 130,College Algebra,3,"If CBM Student: MGMT 205, co-requisite ENGL 205; If CEC Student: ENGR 100, ENGR 205",,2
+multimedia_design,standard,Mathematics list,,MATH 131,Finite Math with Calculus,3,"If CBM Student: MGMT 205, co-requisite ENGL 205; If CEC Student: ENGR 100, ENGR 205",,2
+multimedia_design,standard,Mathematics list,,MATH 153,Calculus I,4,MATH 099 or placement exam,,2
+multimedia_design,standard,Mathematics list,,MATH 154,Calculus II,4,MATH 153,,2
+multimedia_design,standard,Mathematics list,,MATH 154,Calculus II,4,MATH 153,,2
+multimedia_design,standard,Mathematics list,,MATH 252,Calculus III,4,MATH 154,,2
+multimedia_design,standard,Mathematics list,,MATH 203,Discrete Mathematics,3,MATH 153,,2
+multimedia_design,standard,Mathematics list,,MATH 255,Introduction to Linear Algebra,3,MATH 153,,2
+multimedia_design,standard,Mathematics list,,MATH 260,Probability and Statistics,4,MATH 154,,2
+multimedia_design,standard,Arts and humanities list,,,,,,,2
+multimedia_design,standard,Arts and humanities list,,ANTH 152,Introduction to Cultural Anthropology,3,"If CBM Student: MGMT 101, minimum 75 credits; If CEC Student: ENGR 401, Passing 75 Credits",,2
+multimedia_design,standard,Arts and humanities list,,HUMS 101,Forms and Ideas in the Humanities,3,MGMT 101 + Minimum 75 credits,,2
+multimedia_design,standard,Arts and humanities list,,HIST 201,World History,3,"MGMT 101, MATH 115,Minimum of 60 credits",,2
+multimedia_design,standard,Arts and humanities list,,TURK 101,Turkish for Beginners,3,"MGMT 101, Minimum of 60 Credits",,2
+multimedia_design,standard,Arts and humanities list,,CCHN 101,Spoken Mandarin,3,MGMT 101,,2
+multimedia_design,standard,Arts and humanities list,,COMS 356,Intercultural Communication,3,ENGL 101,,2
+multimedia_design,standard,Arts and humanities list,,PHIL 101,Introduction to Philosophy,3,"ACCT 201, Minimum of 60 Credits",,2
+multimedia_design,standard,Arts and humanities list,,ENGL 103,Public Speaking,3,"ACCT 201, Minimum of 60 Credits",,2
+multimedia_design,standard,Arts and humanities list,,PHIL 201,Oriental and Islamic Philosophy,3,"Minimum of 90 Credits, CGPA of 2.0 Business senior standing, MGMT 101, MRKG 101, and FINC 201",,2
+multimedia_design,standard,Natural sciences list,,,,,,,2
+multimedia_design,standard,Natural sciences list,,BIOL 101,Principles of Biology I,3,co-requisite BIOL 101L,,2
+multimedia_design,standard,Natural sciences list,,BIOL 101L,Principles of Biology I Laboratory,1,co-requisite BIOL 101,,2
+multimedia_design,standard,Natural sciences list,,CHEM 101,Introductory Chemistry,3,co-requisite CHEM 101L,,2
+multimedia_design,standard,Natural sciences list,,CHEM 101L,Introductory Chemistry Laboratory,1,co-requisite CHEM 101,,2
+multimedia_design,standard,Natural sciences list,,CHEM 103,General Chemistry,3,co-requisite CHEM 103L,,2
+multimedia_design,standard,Natural sciences list,,CHEM 103L,General Chemistry Laboratory,1,co-requisite CHEM 103,,2
+multimedia_design,standard,Natural sciences list,,PHYS 101,Principles of Physics I,3,co-requisite PHYS 101L,,2
+multimedia_design,standard,Natural sciences list,,PHYS 101L,Principles of Physics I Laboratory,1,co-requisite PHYS 101,,2
+multimedia_design,standard,Natural sciences list,,PHYS 102,Principles of Physics II,3,"PHYS 101, PHYS 101L, MATH 153, co-requisite PHYS 102L",,2
+multimedia_design,standard,Natural sciences list,,PHYS 102L,Principles of Physics II Laboratory,1,"PHYS 101, PHYS 101L, MATH 153, co-requisite PHYS 102",,2
+multimedia_design,standard,Natural sciences list,,PHYS 105,Principles of Physics III,3,PHYS 101 and MATH 154 and co-requisite PHYS 105L,,2
+multimedia_design,standard,Natural sciences list,,PHYS 105L,Principles of Physics III Laboratory,1,co-requisite PHYS 105,,2
+multimedia_design,standard,Natural sciences list,,ASTR 352,Current Developments in Astronomy,3,co-requisite ASTR 352L,,2
+multimedia_design,standard,Natural sciences list,,ASTR 352L,Current Developments in Astronomy Laboratory,1,co-requisite ASTR 352,,2
+multimedia_design,standard,Natural sciences list,,ENVS 201,Environmental Science,3,co-requisite ENVS 201L,,2
+multimedia_design,standard,Natural sciences list,,ENVS 201L,Environmental Science Laboratory,1,co-requisite ENVS 201,,2
+multimedia_design,standard,Social and behavioral sciences list,,,,,,,2
+multimedia_design,standard,Social and behavioral sciences list,,PSYC 101,Introduction to Psychology,3,MATH 154,,2
+multimedia_design,standard,Social and behavioral sciences list,,SOCS 101,Introduction to Sociology,3,"NDSE 301, MATH 260",,2
+multimedia_design,standard,Social and behavioral sciences list,,ENGL 205,Business Communication,3,MATH 260,,2
+multimedia_design,standard,Social and behavioral sciences list,,SUST 101,Principles of Sustainability,3,"NDSE 301, ENGR 342, COSC 390",,2
+multimedia_design,standard,Social and behavioral sciences list,,POLS 321,Comparative Political Ideologies,3,"Senior Level (81 Credits), CGPA 2.0)",,2
+multimedia_design,standard,Social and behavioral sciences list,,PSYC 202,Mind Matters: A Practical Exploration,3,ENGR 100,,2
+multimedia_design,standard,Social and behavioral sciences list,,MDIA 101,New Media and Society,2,NDSE 412,,2
+multimedia_design,standard,Program core requirements,33,,,,,,3
+multimedia_design,standard,Program core requirements,,CMAD 110,Drawing I,3,,,3
+multimedia_design,standard,Program core requirements,,CMAD 111,Basic Design I,3,,,3
+multimedia_design,standard,Program core requirements,,CMAD 205,Digital Media,3,,,3
+multimedia_design,standard,Program core requirements,,CMAD 125,"History of Media, Art, and Design",3,,,3
+multimedia_design,standard,Program core requirements,,CMAD 210,Drawing II,3,CMAD 110,,3
+multimedia_design,standard,Program core requirements,,CMAD 211,Photography Techniques,3,Completed 45 cr.,,3
+multimedia_design,standard,Program core requirements,,CMAD 212,Basic Design II,3,"CMAD 111, CMAD 210",,3
+multimedia_design,standard,Program core requirements,,CMAD 311,UI/UX Design,3,Completed 45 cr.,,3
+multimedia_design,standard,Program core requirements,,CMAD 331,Video Production,3,Completed 60 cr.,,3
+multimedia_design,standard,Program core requirements,,CMAD 401,Multimedia Research Methods,3,,,3
+multimedia_design,standard,Program core requirements,,CMAD 431,Entrepreneurship for Media and Design,3,,,3
+multimedia_design,standard,Major requirements,36,,,,,,3
+multimedia_design,standard,Major requirements,,DSGN 201,Typography,3,CMAD 205,,3
+multimedia_design,standard,Major requirements,,DSGN 221,Introduction to Multimedia,3,,,3
+multimedia_design,standard,Major requirements,,DSGN 344,Multimedia Design Studio I,3,"CMAD 210, CMAD 212",,3
+multimedia_design,standard,Major requirements,,DSGN 323,2D Animation and Motion Graphics,3,CMAD 205,,3
+multimedia_design,standard,Major requirements,,DSGN 352,Multimedia Design Studio II,6,CMAD 331,,3
+multimedia_design,standard,Major requirements,,DSGN 341,3-D Computer Graphics,3,DSGN 323,,3
+multimedia_design,standard,Major requirements,,DSGN 442,Multimedia Design Studio III,6,DSGN 341,,3
+multimedia_design,standard,Major requirements,,DSGN 405,Multimedia Design Internship,3,86 credits and a minimum of CGPA of 2.00,,3
+multimedia_design,standard,Major requirements,,DSGN 490,Capstone Project,6,"90 Credits, CGPA ≥ 2.00, CMAD 401",,3
+multimedia_design,standard,Major electives,9,,,,,,3
+multimedia_design,standard,Major electives,,,,,,Students pursuing a Bachelor of Arts in Multimedia Design must complete a minimum of 9 elective credits in design (CMAD and/or DSGN) courses that are not part of the major requirements. Additional courses may be approved by the College.,3
+multimedia_design,standard,Major electives,,CMAD 302,Visual Culture,3,,,3
+multimedia_design,standard,Major electives,,DSGN 310,Digital Storytelling,3,,,3
+multimedia_design,standard,Major electives,,CMAD 312,Photography Workshop,3,CMAD 211,,3
+multimedia_design,standard,Major electives,,CMAD 334,Fundamentals of Advertising,3,,,3
+multimedia_design,standard,Major electives,,DSGN 342,Concept Development,3,,,3
+multimedia_design,standard,Major electives,,CMAD 412,Media Law and Professional Ethics,3,,,3
+multimedia_design,standard,Major electives,,DSGN 419,Composition and Digital Effects,3,DSGN 323,,3
+multimedia_design,standard,Major electives,,DSGN 431,Interactive Web Projects,3,CMAD 311,,3
+multimedia_design,standard,Major electives,,DSGN 470,Mass Communication and Professional Practices,3,,,3
+multimedia_design,standard,Professional electives,9,,,,,,3
+multimedia_design,standard,Professional electives,,,,,,Students pursuing a Bachelor of Arts in Multimedia Design must complete a minimum of 9 elective credits. Elective credits can be earned via any courses offered at or above the 200-level.,3
+multimedia_design,standard,Program total,125,,,,,,3
+accounting_technology,standard,General education requirements,38,,,,,,1
+accounting_technology,standard,National requirements,7,,,,,,1
+accounting_technology,standard,National requirements,,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non-Arabic Speakers,3,,,1
+accounting_technology,standard,National requirements,,ARHG 106,Modern History of Bahrain,2,,,1
+accounting_technology,standard,National requirements,,ARHG 107,Human Rights,2,,,1
+accounting_technology,standard,English requirements,6,,,,,,1
+accounting_technology,standard,English requirements,,ENGL 101,Composition I,3,,,1
+accounting_technology,standard,English requirements,,ENGL 102,Composition II,3,ENGL 101,,1
+accounting_technology,standard,Mathematics requirements,6,,,,,,1
+accounting_technology,standard,Mathematics requirements,,,,,,*Students can be exempted from these courses if they successfully completed any 100 level (NQF level 5) math course. Students choose MATH 130 or MATH 131.,1
+accounting_technology,standard,Mathematics requirements,,MATH 115,Introduction to Probability and Statistics,3,,,1
+accounting_technology,standard,Mathematics requirements,,MATH 130,College Algebra,3,,,1
+accounting_technology,standard,Mathematics requirements,,MATH 131,Finite Math with Calculus,3,,,1
+accounting_technology,standard,Social and behavioral science requirements,3,,,,,,1
+accounting_technology,standard,Social and behavioral science requirements,,ENGL 205,Business Communication,3,,,1
+accounting_technology,standard,ICT requirements,3,,,,,,1
+accounting_technology,standard,ICT requirements,,COSC 101,Introduction to Computing,3,,,1
+accounting_technology,standard,Lifelong learning requirements,1,,,,,,2
+accounting_technology,standard,Lifelong learning requirements,,UNSS 101,University Success,1,,,2
+accounting_technology,standard,Natural science requirements,4,,,,,,2
+accounting_technology,standard,Natural science requirements,,,,,,"Students should complete a minimum of 4 credits, including at least 1 credit lab from the Natural Science list.",2
+accounting_technology,standard,Arts and humanities requirements,3,,,,,,2
+accounting_technology,standard,Arts and humanities requirements,,,,,,Students should complete a minimum of 3 credits from the Arts and Humanities list.,2
+accounting_technology,standard,Free general education electives,5,,,,,,2
+accounting_technology,standard,Free general education electives,,,,,,A minimum of 5 credits can be taken from any of the General Education courses.,2
+accounting_technology,standard,Mathematics list,,,,,,,2
+accounting_technology,standard,Mathematics list,,MATH 153,Calculus I,4,,,2
+accounting_technology,standard,Mathematics list,,MATH 154,Calculus II,4,MATH 153,,2
+accounting_technology,standard,Mathematics list,,MATH 252,Calculus III,4,MATH 152 or MATH 154,,2
+accounting_technology,standard,Mathematics list,,MATH 203,Discrete Mathematics,3,MATH 151 or MATH 153,,2
+accounting_technology,standard,Mathematics list,,MATH 255,Introduction to Linear Algebra,3,MATH 151 or MATH 153,,2
+accounting_technology,standard,Mathematics list,,MATH 260,Probability and Statistics,4,MATH 152 or MATH 154,,2
+accounting_technology,standard,Natural sciences list,,,,,,,2
+accounting_technology,standard,Natural sciences list,,PHYS 101,Principles of Physics I,3,"MATH 099 or placement exam, co-requisite PHYS 101L",,2
+accounting_technology,standard,Natural sciences list,,PHYS 101L,Principles of Physics I Lab,1,"MATH 099 or placement exam, co-requisite PHYS 101",,2
+accounting_technology,standard,Natural sciences list,,PHYS 102,Principles of Physics II,3,"PHYS 101, PHYS 101L, MATH 151/153, co-requisite PHYS 102L",,2
+accounting_technology,standard,Natural sciences list,,PHYS 102L,Principles of Physics II Lab,1,"PHYS 101, PHYS 101L, MATH 151/153, co-requisite PHYS 102",,2
+accounting_technology,standard,Natural sciences list,,CHEM 101,Introductory Chemistry,3,co-requisite CHEM 101L,,2
+accounting_technology,standard,Natural sciences list,,CHEM 101L,Introductory Chemistry Lab,1,co-requisite CHEM 101,,2
+accounting_technology,standard,Natural sciences list,,CHEM 103,General Chemistry,3,co-requisite CHEM 103L,,2
+accounting_technology,standard,Natural sciences list,,CHEM 103L,General Chemistry Lab,1,co-requisite CHEM 103,,2
+accounting_technology,standard,Natural sciences list,,BIOL 101,Principles of Biology I,3,co-requisite BIOL 101L,,2
+accounting_technology,standard,Natural sciences list,,BIOL 101L,Principles of Biology I Lab,1,co-requisite BIOL 101,,2
+accounting_technology,standard,Natural sciences list,,ASTR 352,Current Developments in Astronomy,3,co-requisite ASTR 352L (unless taken as a Free General Education Elective without ASTR 352L),,2
+accounting_technology,standard,Natural sciences list,,ASTR 352L,Current Developments in Astronomy Lab,1,co-requisite ASTR 352,,2
+accounting_technology,standard,Natural sciences list,,ENVS 201,Environmental Science,3,co-requisite ENVS 201L (unless taken as a Free General Education Elective without ENVS 201L),,2
+accounting_technology,standard,Natural sciences list,,ENVS 201L,Environmental Science Lab,1,co-requisite ENVS 201,,2
+accounting_technology,standard,Arts and humanities list,,,,,,,3
+accounting_technology,standard,Arts and humanities list,,TURK 101,Turkish for Beginners,3,,,3
+accounting_technology,standard,Arts and humanities list,,CCHN 101,Spoken Mandarin,3,,,3
+accounting_technology,standard,Arts and humanities list,,PHIL 101,Introduction to Philosophy,3,,,3
+accounting_technology,standard,Arts and humanities list,,PHIL 201,Oriental and Islamic Philosophy,3,,,3
+accounting_technology,standard,Arts and humanities list,,ANTH 152,Introduction to Cultural Anthropology,3,,,3
+accounting_technology,standard,Arts and humanities list,,HUMS 101,Forms and Ideas in the Humanities,3,,,3
+accounting_technology,standard,Arts and humanities list,,HIST 201,World History,3,,,3
+accounting_technology,standard,Arts and humanities list,,ENGL 103,Public Speaking,3,,,3
+accounting_technology,standard,Arts and humanities list,,COMS 356,Intercultural Communication,3,ENGL 101,,3
+accounting_technology,standard,Arts and humanities list,,CULT 101,Cultural Criticism,2,ENGL 101,,3
+accounting_technology,standard,Arts and humanities list,,MUSC 101,Music Appreciation,2,,,3
+accounting_technology,standard,Social and behavioral sciences list,,,,,,,4
+accounting_technology,standard,Social and behavioral sciences list,,PSYC 101,Introduction to Psychology,3,,,4
+accounting_technology,standard,Social and behavioral sciences list,,SOCS 101,Introduction to Sociology,3,,,4
+accounting_technology,standard,Social and behavioral sciences list,,SUST 101,Principles of Sustainability,3,,,4
+accounting_technology,standard,Social and behavioral sciences list,,POLS 321,Comparative Political Ideologies,3,,,4
+accounting_technology,standard,Social and behavioral sciences list,,PSYC 202,Mind Matters: A Practical Exploration,3,,,4
+accounting_technology,standard,Social and behavioral sciences list,,MDIA 101,New Media and Society,2,,,4
+accounting_technology,standard,Program core requirements,33,,,,,,4
+accounting_technology,standard,Program core requirements,,ACCT 201,Introduction to Financial Accounting,3,,,4
+accounting_technology,standard,Program core requirements,,ACCT 202,Introduction to Managerial Accounting,3,ACCT 201,,4
+accounting_technology,standard,Program core requirements,,BUSN 101,Introduction to Business,3,,,4
+accounting_technology,standard,Program core requirements,,BUSN 301,Business Law,3,Minimum 60 credits,,4
+accounting_technology,standard,Program core requirements,,ECON 201,Principles of Microeconomics,3,,,4
+accounting_technology,standard,Program core requirements,,ECON 202,Principles of Macroeconomics,3,ECON 201,,4
+accounting_technology,standard,Program core requirements,,FINC 201,Essentials of Financial Analysis,3,ACCT 201,,4
+accounting_technology,standard,Program core requirements,,MGMT 101,Principles of Management,3,,,4
+accounting_technology,standard,Program core requirements,,MGMT 350,Business Ethics,3,"MGMT 205, co-requisite ENGL 205",,4
+accounting_technology,standard,Program core requirements,,MRKG 101,Principles of Marketing,3,,,4
+accounting_technology,standard,Program core requirements,,MSYS 201,Principles of Management Information Systems,3,,,4
+accounting_technology,standard,Major requirements,45,,,,,,5
+accounting_technology,standard,Major requirements,,ACCT 301,Performance Management I,3,ACCT 202,,5
+accounting_technology,standard,Major requirements,,ACCT 315,Financial Reporting I,3,ACCT 201,,5
+accounting_technology,standard,Major requirements,,ACCT 316,Accounting Information System and Internal Control,3,"ACCT 201, MSYS 201",,5
+accounting_technology,standard,Major requirements,,ACCT 318,ERP Financial Accounting and Controlling,3,ACCT 315,,5
+accounting_technology,standard,Major requirements,,ACCT 320,Performance Management II,3,ACCT 301,,5
+accounting_technology,standard,Major requirements,,ACCT 330,Audit Principles and Procedures I,3,ACCT 315,,5
+accounting_technology,standard,Major requirements,,ACCT 410,Taxation,3,ACCT 315,,5
+accounting_technology,standard,Major requirements,,ACCT 430,Method and Practice of Computerized Audit,3,ACCT 330,,5
+accounting_technology,standard,Major requirements,,ACCT 431,Financial Reporting II,3,ACCT 315,,5
+accounting_technology,standard,Major requirements,,ACCT 440,Accounting and the Blockchain,3,ACCT 316,,5
+accounting_technology,standard,Major requirements,,ACCT 445,Big Data Analytics in Accounting and Finance,3,"MATH 115, FINC 201, Minimum 75 credits",,5
+accounting_technology,standard,Major requirements,,BUSN 401,Business Research Methods,3,"MATH 115, Minimum 70 credits",,5
+accounting_technology,standard,Major requirements,,ACCT 499,Capstone Project,6,"BUSN 401, CGPA of 2.00, Minimum of 90 credits",,5
+accounting_technology,standard,Major requirements,,ACCT 480,Accounting Internship,3,"Minimum 90 credits, CGPA of 2.00, MRKG 101, MGMT 101, FINC 201",,5
+accounting_technology,standard,Major electives,6,,,,,,6
+accounting_technology,standard,Major electives,,,,,,Choose any 2 courses.,6
+accounting_technology,standard,Major electives,,ACCT 465,Public Sector Accounting,3,ACCT 330,,6
+accounting_technology,standard,Major electives,,ACCT 455,Financial Statement Analytics Using Python,3,"ACCT 315, Min 60 credits",,6
+accounting_technology,standard,Major electives,,ACCT 450,Audit Principles and Procedures II,3,ACCT 330,,6
+accounting_technology,standard,Major electives,,FINC 429,Financial Management,3,"FINC 201, Min 60 credits",,6
+accounting_technology,standard,Major electives,,BUSN 410,Artificial Intelligence for Business,3,"MATH 115 or MATH 153, ENGL 102, COSC 101 or MSYS 201, min 60 credits",,6
+accounting_technology,standard,Professional electives,6,,,,,,6
+accounting_technology,standard,Professional electives,,,,,,Students pursuing a BSc in Accounting Technology must complete a minimum of 6 Professional Elective credits. Professional Elective credits may be earned via any course offered at or above the 200 level.,6
+accounting_technology,standard,Program total,128,,,,,,6

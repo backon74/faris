@@ -1,5 +1,27 @@
 # Test questions
 
+| File | Questions | Use |
+|---|---|---|
+| `practice.csv` | 20 | The Semester 1 proof of concept |
+| `documents.csv` | 110 | Written from AUBH's documents: requirements, electives, prerequisites, follow-ups, fees, rules. Used to improve Faris, so a good score here is expected |
+| `fresh.csv` | 40 | Written after the work on `documents.csv` and run once. The honest number |
+
+## Search results without Claude, 20 December 2026
+
+Questions whose answer is in the passages that the Answer Generator gets:
+
+| Set | 8 documents, old search | 67 documents, old search | 67 documents, new search |
+|---|---|---|---|
+| `documents.csv` (100 that need a search) | 31 | 40 | 99 |
+| `fresh.csv` (40) | 10 | not run | 37 |
+| `practice.csv` (20) | 15 | not run | 20 |
+
+After that run, two of the three questions that `fresh.csv` missed were fixed, so it now gives 39 and is no longer new. The English form and the major of each question were written by a person, so these numbers do not measure Question Understanding, the answers or the Arabic. Those need Claude: `python -m scripts.poc --questions fresh`.
+
+In `documents.csv`, `split` is `tune` for the questions that settings were chosen on and `check` for the rest. The failures of both were read while the search was improved.
+
+## The practice set
+
 `practice.csv` holds the 20 questions of the Semester 1 proof of concept. They are used to check the pipeline and to tune thresholds. The 150 locked questions of the final evaluation (Semester 2) will be a separate file, never used for tuning.
 
 | Type | Questions |
@@ -13,11 +35,12 @@ Three questions (15%) must be referred: 9, 10 and 18. None of the questions is c
 
 | Column | Meaning |
 |---|---|
-| `question_en`, `topic`, `term_code` | What Question Understanding should give. Used only by `--no-llm` |
-| `expected_path` | `fact`, `rag` or `referral` |
+| `question_en`, `topic`, `programs`, `needs_major`, `term_code` | What Question Understanding should give. Used only by `--no-llm` |
+| `history` | Earlier turns of the conversation, separated by `\|\|` |
+| `expected_path` | `fact`, `rag`, `followup` or `referral`. `open`: the documents answer only a part, so `rag` and `referral` are both fine. `chat`: light talk |
 | `expected_fact` | The `fact_key` that answers the question |
-| `expected_sources` | Ids in `data/sources/sources.csv`, separated by `|` |
-| `evidence` | Text that a retrieved passage must contain to support the answer; alternatives are separated by `|` |
+| `expected_sources` | Ids in `data/sources/sources.csv`, separated by `\|` |
+| `evidence` | Text that a retrieved passage must contain to support the answer; alternatives are separated by `\|`. ` & ` joins pieces that must stand in one passage, and `all:` pieces that may be in several |
 | `expected_answer` | What a correct answer says. Read on aubh.edu.bh on 20 December 2026 |
 
-Run it with `python -m scripts.poc` (see `backend/README.md`).
+Run a set with `python -m scripts.poc --questions practice|fresh|documents` (see `backend/README.md`).

@@ -21,8 +21,8 @@ FOLLOWUPS: dict[ProfileField, dict[AnswerLanguage, str]] = {
         "ar": "هل تقيم في البحرين؟ تختلف الإجابة حسب ذلك.",
     },
     "major": {
-        "en": "What is your major?",
-        "ar": "ما تخصصك؟",
+        "en": "Which major are you in? The answer is different for each one.",
+        "ar": "ما تخصصك؟ تختلف الإجابة حسب التخصص.",
     },
     "year": {
         "en": "Which year of your studies are you in?",
@@ -95,15 +95,28 @@ def referral_sentence(reason: str, office: dict, language: AnswerLanguage) -> st
     return f"{why}\n\n{who}"
 
 
+# Who can help when Faris does not search. Any other topic gets the AUBH main contact.
+TOPIC_OFFICES = {"personal": "Counseling Center"}
+
+
+async def topic_office(connection: AsyncConnection, topic: str) -> UUID | None:
+    row = await (
+        await connection.execute(
+            "select id from public.offices where name_en = %s limit 1", (TOPIC_OFFICES.get(topic),)
+        )
+    ).fetchone()
+    return row["id"] if row else None
+
+
 async def office(connection: AsyncConnection, office_id: UUID | None) -> dict:
     """The office's current row, or the AUBH main contact when there is no
-    office or it has no email, phone or helpdesk form yet."""
+    office or it has no contact details and no location yet."""
     row = None
     if office_id is not None:
         row = await (
             await connection.execute(
                 """select * from public.offices
-                   where id = %s and coalesce(email, phone, helpdesk_url) is not null""",
+                   where id = %s and coalesce(email, phone, helpdesk_url, location_en) is not null""",
                 (office_id,),
             )
         ).fetchone()

@@ -10,8 +10,8 @@ from psycopg.types.json import Jsonb
 
 from app.models.api import ChatRequest
 from app.pipeline import referral
-from app.pipeline.answer import Pipeline
-from app.pipeline.generator import NO_ANSWER
+from app.pipeline.answer import Pipeline, today
+from app.pipeline.generator import NO_ANSWER, Stopped
 from app.pipeline.replies import REPLIES
 from app.pipeline.understand import SessionDetails, Understanding
 from app.services.auth import User
@@ -27,13 +27,24 @@ PASSAGE_QUESTION = "How do I pay tuition?"
 embedder = FakeEmbedder()
 
 
-def understood(question, topic="university", language="en", declined=None, **details):
+def understood(
+    question,
+    topic="university",
+    language="en",
+    declined=None,
+    programs=(),
+    needs_major=False,
+    english=None,
+    **details,
+):
     fields = {f: details.get(f) for f in SessionDetails.model_fields}
     return Understanding(
         language=language,
         question=question,
-        question_en=question,
+        question_en=english or question,
         topic=topic,
+        programs=list(programs),
+        needs_major=needs_major,
         session_details=SessionDetails(**fields),
         term_code=None,
         declined_field=declined,
@@ -51,12 +62,17 @@ class Understand:
 class Generator:
     def __init__(self):
         self.lines: list[str] = []
+        self.small_talk: str | None = "I'm good, thanks."
         self.calls = 0
 
-    async def sentences(self, question, passages, language, general, model):
+    async def sentences(self, question, passages, language, general, model, history=None, today=None):
         self.calls += 1
+        self.passages, self.history, self.today = passages, history, today
         for line in self.lines:
             yield line
+
+    async def chat(self, message, history, language, model):
+        return self.small_talk
 
 
 class BrokenEmbedder:
@@ -222,18 +238,155 @@ async def test_arabic_answers_use_the_arabic_title(parts):
     assert final["sources"][0]["title"] == "طرق الدفع"
 
 
-async def test_a_failing_sentence_stops_the_answer_as_a_referral(parts, db):
+async def test_a_later_line_that_fails_is_left_out_and_the_answer_goes_on(parts, db):
     pipeline, _, generator = parts
-    generator.lines = ["You can pay online. [P1]", "It is free.", "Never sent. [P1]"]
+    generator.lines = [
+        "You can pay online. [P1]",
+        "It is free.",
+        "It costs BHD 5. [P1]",
+        "Or pay by bank transfer. [P1]",
+    ]
     events = await ask(pipeline, PASSAGE_QUESTION)
-    assert events[1][1] == {"path": "rag"}
     final = events[-1][1]
+    assert final["path"] == "rag" and final["referral"] is None
+    assert final["answer"] == "You can pay online. [P1]\n\nOr pay by bank transfer. [P1]"
+    [row] = await logs(db)
+    assert row["citation_failed"], "the review queue shows that a line was left out"
+
+
+async def test_an_answer_cut_short_by_the_model_ends_as_a_referral(parts, db):
+    pipeline, _, generator = parts
+
+    async def cut(*args, **kwargs):
+        yield "You can pay online. [P1]"
+        raise Stopped("max_tokens")
+
+    generator.sentences = cut
+    final = (await ask(pipeline, PASSAGE_QUESTION))[-1][1]
     assert final["path"] == "referral" and final["mascot_state"] == "unsure"
     assert final["answer"] == "You can pay online. [P1]"
     assert final["referral"]["office"] == "Registrar’s Office"
     assert len(final["sources"]) == 1
     [row] = await logs(db)
     assert row["path"] == "referral" and row["citation_failed"] and row["referred_office_id"] is not None
+
+
+async def test_a_partial_answer_says_what_is_missing_and_gives_the_office(parts, db):
+    pipeline, _, generator = parts
+    generator.lines = [
+        "You can pay online. [P1]",
+        "The documents I have don't say how long it takes. [office]",
+        "Tell me if you want the steps. [chat]",
+        "Good luck. [chat]",
+    ]
+    events = await ask(pipeline, PASSAGE_QUESTION)
+    final = events[-1][1]
+    assert final["path"] == "rag" and final["mascot_state"] == "answering"
+    assert final["referral"]["office"] == "Registrar’s Office"
+    assert final["answer"] == (
+        "You can pay online. [P1]\n\nThe documents I have don't say how long it takes.\n\n"
+        "Tell me if you want the steps."
+    ), "two lines without a source at most, and no marks"
+    assert final["answer"] == "".join(data["text"] for name, data in events if name == "token")
+    assert not (await logs(db))[0]["citation_failed"]
+
+
+async def test_only_a_gap_and_no_facts_is_a_referral(parts):
+    pipeline, _, generator = parts
+    generator.lines = ["Happy to help. [chat]", "AUBH's documents don't name the teacher. [gap]"]
+    final = (await ask(pipeline, PASSAGE_QUESTION))[-1][1]
+    assert final["path"] == "referral" and final["sources"] == []
+    assert final["answer"] == "AUBH's documents don't name the teacher."
+
+
+async def test_a_list_under_a_cited_heading_has_the_source_of_the_heading(parts):
+    pipeline, _, generator = parts
+    generator.lines = [
+        "There are two ways. [P1]",
+        "**Ways to pay**: [P1]",
+        "- **Portal** online",
+        "- **Bank transfer** with your ID",
+        "Both are fine. [P1]",
+        "- Not under a heading",
+    ]
+    final = (await ask(pipeline, PASSAGE_QUESTION))[-1][1]
+    assert final["answer"] == (
+        "There are two ways. [P1]\n\n**Ways to pay**: [P1]\n\n"
+        "- **Portal** online [P1]\n- **Bank transfer** with your ID [P1]\n\nBoth are fine. [P1]"
+    )
+
+
+async def test_the_generator_gets_the_conversation_and_the_date(parts):
+    pipeline, _, generator = parts
+    generator.lines = ["You can pay online. [P1]"]
+    history = [{"sender": "student", "content": "Hi"}, {"sender": "faris", "content": "Hello"}]
+    await ask(pipeline, PASSAGE_QUESTION, history=history)
+    assert [item.content for item in generator.history] == ["Hi", "Hello"]
+    assert generator.today == today()
+
+
+async def test_an_arabic_question_is_also_searched_in_english(parts):
+    pipeline, understand, generator = parts
+    understand.result = understood("كيف أدفع؟", language="ar", english=PASSAGE_QUESTION)
+    generator.lines = ["ادفع عبر الإنترنت. [P1]"]
+    assert (await ask(pipeline, "كيف أدفع؟"))[-1][1]["path"] == "rag"
+
+
+async def test_a_question_about_a_major_is_searched_in_its_catalog(parts, db):
+    pipeline, understand, generator = parts
+    generator.lines = ["Take it. [P1]"]
+    question = "What electives can I take?"
+    async with db.connection() as c:
+        await c.execute("reset role")
+        document = (
+            await (
+                await c.execute(
+                    "select id, office_id from public.documents where source_url = 'https://aubh.edu.bh/pay/'"
+                )
+            ).fetchone()
+        )["id"]
+        for position, major in enumerate(("finance", "management"), start=1):
+            await c.execute(
+                """insert into public.passages (document_id, position, heading, text_en, applies_to, embedding_en)
+                   values (%s, %s, %s, %s, %s, %s::extensions.vector)""",
+                (document, position, f"{major}: electives", f"The electives of {major}.", Jsonb({"major": [major]}),
+                 to_pgvector(embedder.embed([question])[0])),
+            )  # fmt: skip
+        await c.execute("set role service_role")
+
+    # Without a major Faris asks for it once, and does not search.
+    understand.result = understood(question, needs_major=True)
+    final = (await ask(pipeline, question))[-1][1]
+    assert final["path"] == "followup" and final["followup"]["field"] == "major" and generator.calls == 0
+
+    def headings():
+        return [passage.heading for passage in generator.passages if passage.heading]
+
+    understand.result = understood(question, programs=["finance"])
+    await ask(pipeline, question)
+    assert headings() == ["finance: electives"]
+    # The major in the question counts, not the student's own.
+    understand.result = understood(question, programs=["management"], major="finance")
+    await ask(pipeline, question)
+    assert headings() == ["management: electives"]
+    understand.result = understood(question, programs=["finance", "management"])
+    await ask(pipeline, question)
+    assert sorted(headings()) == ["finance: electives", "management: electives"]
+    # A general question may use the passages of any major, and never asks for one.
+    understand.result = understood(question)
+    assert (await ask(pipeline, question))[-1][1]["path"] == "rag"
+
+
+async def test_light_talk_gets_a_reply_without_searching(parts, db):
+    pipeline, understand, generator = parts
+    understand.result = understood("How are you?", topic="chat")
+    final = (await ask(pipeline, "How are you?"))[-1][1]
+    assert final["path"] == "fact" and final["sources"] == [] and final["answer"] == "I'm good, thanks."
+    generator.small_talk = None
+    final = (await ask(pipeline, "How are you?"))[-1][1]
+    assert final["answer"] == REPLIES["greeting"]["en"]
+    assert generator.calls == 0
+    assert all(row["fact_id"] is None and "haiku" in row["model"] for row in await logs(db))
 
 
 async def test_a_first_sentence_that_fails_is_an_ordinary_referral(parts):

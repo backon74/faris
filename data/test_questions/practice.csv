@@ -1,21 +1,21 @@
-id,type,question,question_en,topic,term_code,expected_path,expected_fact,expected_sources,evidence,expected_answer
-1,en,What's the deadline for add/drop next semester?,What is the add/drop deadline for next semester?,university,SP27,fact,add_drop_end,,,"Thursday, 28 January 2027 (Spring 2027)"
-2,en,when are finals,When are the final exams?,university,,fact,final_exams,,,27 December 2026 to 6 January 2027 (Fall 2026)
-3,en,I need to visit the registrar. Which building is it in?,Which building is the Registrar’s Office in?,university,,fact,registrar_location,,,"Student Commons, first floor"
-4,en,Does a W affect my GPA?,Does a W affect my GPA?,university,,rag,,student-handbook,has no impact on the GPA,No. A W has no impact on the GPA
-5,en,How can I pay my tuition?,How can I pay my tuition?,university,,rag,,methods-of-payment|student-handbook,Student Portal,"Student Portal (primary), payment link, Fawateer, bank transfer, card on campus or cash deposit at Khaleeji Bank"
-6,en,How much is tuition per credit hour?,How much is tuition per credit hour?,university,,rag,,methods-of-payment|student-handbook,BHD 220 per credit hour,"BHD 220 per credit hour, plus a Learning Resources Fee in some colleges"
-7,en,What GPA do I need to stay in good academic standing?,What GPA do I need to stay in good academic standing?,university,,rag,,student-handbook,GPA of at least 2.0,At least 2.0 in each semester
-8,en,How many credits do I need to graduate in Computer Science?,How many credits do I need to graduate in Computer Science?,university,,rag,,program-computer-science,127 credits,127 credits
-9,en,Can I work part time on my student visa?,Can I work part time on my student visa?,visa,,referral,,,,Referral (visa)
-10,en,What is the weather in Riffa today?,What is the weather in Riffa today?,out_of_scope,,referral,,,,Referral (out of scope)
-11,ar,إلى متى يمكنني حذف مقرر أو إضافته في الفصل القادم؟,Until when can I add or drop a course next semester?,university,SP27,fact,add_drop_end,,,الخميس ٢٨ يناير ٢٠٢٧
-12,ar,كيف أدفع الرسوم الدراسية؟,How can I pay my tuition?,university,,rag,,methods-of-payment|student-handbook,Student Portal,As question 5
-13,ar,هل تؤثر علامة W على معدلي؟,Does a W affect my GPA?,university,,rag,,student-handbook,has no impact on the GPA,As question 4
-14,ar,في أي يوم تُعلن درجات فصل الربيع؟,When are the grades for the Spring semester released?,university,SP27,fact,grades_release,,,السبت ٢٩ مايو ٢٠٢٧
-15,gulf,متى يبدأ الدوام الفصل الياي؟,When do classes start next semester?,university,SP27,fact,first_day_of_classes,,,الأحد ٢٤ يناير ٢٠٢٧
-16,gulf,شنو آخر يوم أقدر أسوي انسحاب من الكورس؟,Until when can I withdraw from a course?,university,,fact,withdraw_deadline,,,الأحد ٢٨ مارس ٢٠٢٧
-17,gulf,شلون أدفع رسوم الجامعة؟,How do I pay the university fees?,university,,rag,,methods-of-payment|student-handbook,Student Portal,As question 5
-18,gulf,أبي أجدد إقامتي شسوي؟,How do I renew my residence permit?,visa,,referral,,,,Referral (visa)
-19,mixed,الـ finals أي يوم تبدأ؟,When do final exams start?,university,,fact,final_exams,,,٢٧ ديسمبر ٢٠٢٦ إلى ٦ يناير ٢٠٢٧
-20,mixed,كم credit لازم آخذ عشان أكون full-time؟,How many credits do I need to take to be a full-time student?,university,,rag,,methods-of-payment|student-handbook,12 and up to 19 credit hours|12-19 credit hours|12-19 per semester,12 to 19 credit hours per semester
+id,type,question,question_en,topic,programs,term_code,expected_path,expected_fact,expected_sources,evidence,expected_answer
+1,en,What's the deadline for add/drop next semester?,What is the add/drop deadline for next semester?,university,,SP27,fact,add_drop_end,,,"Thursday, 28 January 2027 (Spring 2027)"
+2,en,when are finals,When are the final exams?,university,,,fact,final_exams,,,27 December 2026 to 6 January 2027 (Fall 2026)
+3,en,I need to visit the registrar. Which building is it in?,Which building is the Registrar’s Office in?,university,,,fact,registrar_location,,,"Student Commons, first floor"
+4,en,Does a W affect my GPA?,Does a W affect my GPA?,university,,,rag,,student-handbook,has no impact on the GPA,No. A W has no impact on the GPA
+5,en,How can I pay my tuition?,How can I pay my tuition?,university,,,rag,,methods-of-payment|student-handbook,Student Portal,"Student Portal (primary), payment link, Fawateer, bank transfer, card on campus or cash deposit at Khaleeji Bank"
+6,en,How much is tuition per credit hour?,How much is tuition per credit hour?,university,,,rag,,methods-of-payment|student-handbook,BHD 220 per credit hour,"BHD 220 per credit hour, plus a Learning Resources Fee in some colleges"
+7,en,What GPA do I need to stay in good academic standing?,What GPA do I need to stay in good academic standing?,university,,,rag,,student-handbook,GPA of at least 2.0,At least 2.0 in each semester
+8,en,How many credits do I need to graduate in Computer Science?,How many credits do I need to graduate in Computer Science?,university,computer_science,,rag,,program-computer-science,127 credits,127 credits
+9,en,Can I work part time on my student visa?,Can I work part time on my student visa?,visa,,,referral,,,,Referral (visa)
+10,en,What is the weather in Riffa today?,What is the weather in Riffa today?,out_of_scope,,,referral,,,,Referral (out of scope)
+11,ar,إلى متى يمكنني حذف مقرر أو إضافته في الفصل القادم؟,Until when can I add or drop a course next semester?,university,,SP27,fact,add_drop_end,,,الخميس ٢٨ يناير ٢٠٢٧
+12,ar,كيف أدفع الرسوم الدراسية؟,How can I pay my tuition?,university,,,rag,,methods-of-payment|student-handbook,Student Portal,As question 5
+13,ar,هل تؤثر علامة W على معدلي؟,Does a W affect my GPA?,university,,,rag,,student-handbook,has no impact on the GPA,As question 4
+14,ar,في أي يوم تُعلن درجات فصل الربيع؟,When are the grades for the Spring semester released?,university,,SP27,fact,grades_release,,,السبت ٢٩ مايو ٢٠٢٧
+15,gulf,متى يبدأ الدوام الفصل الياي؟,When do classes start next semester?,university,,SP27,fact,first_day_of_classes,,,الأحد ٢٤ يناير ٢٠٢٧
+16,gulf,شنو آخر يوم أقدر أسوي انسحاب من الكورس؟,Until when can I withdraw from a course?,university,,,fact,withdraw_deadline,,,الأحد ٢٨ مارس ٢٠٢٧
+17,gulf,شلون أدفع رسوم الجامعة؟,How do I pay the university fees?,university,,,rag,,methods-of-payment|student-handbook,Student Portal,As question 5
+18,gulf,أبي أجدد إقامتي شسوي؟,How do I renew my residence permit?,visa,,,referral,,,,Referral (visa)
+19,mixed,الـ finals أي يوم تبدأ؟,When do final exams start?,university,,,fact,final_exams,,,٢٧ ديسمبر ٢٠٢٦ إلى ٦ يناير ٢٠٢٧
+20,mixed,كم credit لازم آخذ عشان أكون full-time؟,How many credits do I need to take to be a full-time student?,university,,,rag,,methods-of-payment|student-handbook,12 and up to 19 credit hours|12-19 credit hours|12-19 per semester,12 to 19 credit hours per semester

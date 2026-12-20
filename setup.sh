@@ -83,7 +83,7 @@ else
 fi
 
 say "5 of 5  Knowledge base"
-[[ -f data/sources/pages/student-handbook.md ]] || (cd backend && .venv/bin/python -m scripts.collect)
+[[ -f data/sources/pages/course-descriptions.md ]] || (cd backend && .venv/bin/python -m scripts.collect)
 (cd backend && .venv/bin/python -m scripts.ingest)
 (cd backend && .venv/bin/python -m scripts.setup_check facts)
 

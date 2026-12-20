@@ -111,7 +111,7 @@ test.describe("answers", () => {
     await openChat(page);
     await ask(page, "who is faris");
     await expect(page.getByText("I’m Faris, the AI assistant for AUBH students.")).toBeVisible();
-    await expect(page.getByRole("listitem").filter({ hasText: "Money: tuition and ways to pay" })).toBeVisible();
+    await expect(page.getByRole("listitem").filter({ hasText: "Your major: required courses, electives" })).toBeVisible();
     await expect(page.getByRole("log")).not.toContainText("*");
     await expect(page.getByRole("link", { name: "Open a helpdesk request" })).toHaveCount(0);
     await expect(page.getByRole("heading", { name: /^Source/ })).toHaveCount(0);

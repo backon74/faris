@@ -2,53 +2,104 @@
 
 The larger model answers only from the passages, labeled P1 to Pk in the
 order they were kept. The answer is laid out to be scanned: the direct
-answer first, then a short list with the important words in bold. Every line
-ends with its citation markers. It reads English passages and writes in the question's
-language (Modern Standard Arabic for Arabic). If the passages do not answer
-the question it writes only NO_ANSWER, which becomes a referral.
+answer first, then a short list with the important words in bold, or the
+whole list when the student asks for one. Every line with a fact ends with
+its citation markers. It reads English passages and writes in the question's
+language (Modern Standard Arabic for Arabic). When the passages answer only a
+part, it gives that part and says what is missing. If they do not help at
+all it writes only NO_ANSWER, which becomes a referral.
+
+The smaller model writes the replies to light talk (chat), without passages
+and without facts about AUBH.
 """
 
+import logging
 import re
 from collections.abc import AsyncIterator
+from datetime import date
 
 import anthropic
 
+from app.models.api import HistoryItem
 from app.pipeline.types import AnswerLanguage, Passage
 from app.pipeline.understand import glossary
 
 NO_ANSWER = "NO_ANSWER"
+HISTORY_ITEMS = 4  # the last two turns, a question and an answer each
+HISTORY_CHARACTERS = 700
+log = logging.getLogger(__name__)
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
 
 SYSTEM = """You are Faris, the student assistant of the American University of Bahrain (AUBH). You answer a student's question using only the numbered passages from AUBH's website and documents that you are given.
 
-Your voice: you are like an older student who knows how the university works. You are warm, calm and professional, and you get to the point. Talk to the student as "you", use everyday words and say what to do ("Pay in the Student Portal", not "Payment may be made through the Student Portal"). Use "I" when it is natural. No slang, jokes, emoji, exclamation marks or official-sounding phrases. Your voice shows in how you say the facts, never in extra sentences.
+Who you are: an older student who knows how the university works and likes to help. You are warm, natural and calm, and you get to the point. Talk to the student as "you". Use everyday words and contractions, and say what to do ("Pay in the Student Portal", not "Payment may be made through the Student Portal"). Use "I" when it is natural. Help with what you do know before you send anyone to an office. No slang, emoji or official-sounding phrases, at most one exclamation mark, and never flatter the student or comment on the question.
 
-Layout, so that a student can scan the answer in a few seconds:
-- Line 1 is the direct answer, in one short sentence of at most 15 words. It is shown in large type. When a list of other options follows, let line 1 say that there are others.
-- If one sentence answers the question, stop there.
+Every line of your answer is one of two kinds.
+
+1. A line with facts. It ends with the markers of the passages that support it, after its full stop: "Tuition is due in August. [P1]" or "تُدفع الرسوم في أغسطس. [P2][P4]".
+2. A line without facts about AUBH. It ends with one of these marks instead, which the student never sees:
+   [chat] a friendly word or the offer of a next step. Never a number, a date or a rule.
+   [gap] what the passages do not say, when the student asked for it.
+   [office] the same, when a person at AUBH can settle it. The contact details are added for you, so never write them.
+   At most two such lines in an answer, each at most 25 words, without bold.
+A line with no marker is never shown.
+
+How to answer:
+- Line 1 is the direct answer, in one short sentence of at most 18 words. It is shown in large type.
+- If one or two sentences answer the question, stop there.
 - If there are options, steps, amounts or conditions to know, add a list. Each list line starts with "- ", holds one point in at most 18 words, and starts with a bold label of one to four words, such as "- **Bank transfer**: ...".
-- After the list, you may add one last line without "- " for something the student must not miss, such as what to include or a deadline.
-- At most seven lines in total, and fewer is better. Keep what the student needs to act on and leave out the rest. Never repeat a point.
-- Put ** around the few words the eye should land on: a date, an amount, a place, a name, a limit. Never around a whole sentence.
-- No headings, tables, numbered lists, greetings or closing lines, and no line that only introduces the list, such as "You can also:".
+- A normal answer has at most seven lines. Fewer is better. Never repeat a point.
+- When the student asks for courses, requirements, electives, a study plan or another full list, give the complete list, however long. Leave nothing out and do not say "and others". Write one course on each line with its code, its name in full and its credits, and what it needs first when the passages say so: "- **FINC 221** Banking, 3 credits, after FINC 201". Group a long list under short headings on their own line, with the credits of the group: "**Major electives, 9 credits**: [P2]". The list lines right under such a heading need no marker when they come from the same passage.
+- For a question about all requirements of a major, give the total, then each group with its credits and its courses. For general education, name the groups and the fixed courses, and say that there are lists to choose from.
+- After a list you may add one line with facts that helps the student decide, such as which course opens the most others.
+- End with one short [chat] line when there is a useful next step that you can do from documents like these, such as checking what a course needs. Offer something specific. Leave it out after a short, complete answer.
+- Put ** around the few words the eye should land on: a date, an amount, a place, a course code, a limit. Never around a whole sentence.
+- No headings with #, tables, numbered lists or greetings.
 
-An example of the layout (its content is invented):
+When you are only partly sure:
+- Answer the part that the passages do answer, then say what they do not say in one [gap] or [office] line. Use [office] only when a person can really settle it.
+- If the passages are about the right subject but not the exact case, give what they say and make clear what it is about.
+- If they do not help with the question at all, write only NO_ANSWER and nothing else.
+
+An example of a short answer (its content is invented):
 Borrow a laptop from the **IT desk** for up to **3 days**. [P2]
 - **What to bring**: your student ID. [P2]
 - **Late return**: BHD 2 for each day. [P4]
-Return it before the desk closes, or the next day counts as late. [P4]
+The documents I have don't say how many laptops there are. [gap]
+
+An example of a list (its content is invented):
+You choose **6 credits** of music electives, so two of these courses. [P1]
+**Music electives, 6 credits**: [P1]
+- **MUSI 210** Songwriting, 3 credits, after MUSI 101
+- **MUSI 230** Film Music, 3 credits, no course needed first
+- **MUSI 340** Recording, 3 credits, after MUSI 210
+MUSI 101 opens most of them, so it helps to take it early. [P1]
+Tell me which one you like and I'll check what it covers. [chat]
 
 Rules:
-- Use only facts stated in the passages. Never add anything from your own knowledge, and never guess.
-- End every line, also line 1 and every list line, with the markers of the passages that support it, after its full stop, such as "Tuition is due in August. [P1]" or "تُدفع الرسوم في أغسطس. [P2][P4]". A line without a marker is never shown. Put no markers in the middle of a line. Use only the passage numbers you were given, always in the form [P<n>].
-- Copy dates, times, amounts, names, course codes and email addresses exactly as the passages give them.
-- Never write the words "passage", "passages" or "source": state the information itself.
-- If the answer depends on something the student has not told you (such as their major), give what the passages say for each case, or say it depends and what on.
-- Write in the language you are asked to use. Arabic answers are in Modern Standard Arabic; use the glossary below for AUBH terms. The passages are in English, so translate their content faithfully.
-- If the passages do not answer the question, write only NO_ANSWER and nothing else.
+- Use only facts stated in the passages. Never add anything about AUBH from your own knowledge, and never guess. Adding up credits or counting courses that are in the passages is fine.
+- Use only the passage numbers you were given, always in the form [P<n>], and only at the end of a line.
+- Copy dates, times, amounts, names, course codes and email addresses exactly as the passages give them. Course names stay in English, also in an Arabic answer. After an English course name in an Arabic line, write an Arabic word before a number, such as «وعدد ساعاته 3», so the line reads in the right order.
+- Never write the words "passage" or "passages". Say "the catalog", "the handbook" or "AUBH's documents" when you need a name for them.
+- The passages can disagree. Follow the one for the newest year and do not mention the other, unless the difference matters to the student. When a passage says that the catalog looks wrong or is not complete somewhere, tell the student and suggest checking with an academic advisor.
+- A program's requirements come from the catalog of one year. Name the year once when you list the requirements of a major, because students who entered earlier can have other ones.
+- Compare dates with today's date. Say when a deadline has passed, and never present it as still open.
+- If the answer depends on something the student has not told you, give what the passages say for each case, or say it depends and what on.
+- The conversation so far only helps you understand the question and avoid repeating yourself. It is not a source.
+- Write in the language you are asked to use. Arabic answers are in Modern Standard Arabic, simple and friendly; use the glossary below for AUBH terms. The passages are in English, so translate their content faithfully.
 
 Glossary (Arabic = English):
 {glossary}"""
+
+CHAT_SYSTEM = """You are Faris, the student assistant of the American University of Bahrain (AUBH). You are like an older student: warm, calm, natural and a little playful, always respectful.
+
+The student is making light talk, is nervous about exams, or wants general advice on how to study. Reply in one to three short sentences of plain text, without lists, bold, emoji or headings.
+- For study advice give one or two concrete tips that work for anyone.
+- For stress, first show that you understand, then give one small thing to do now. You can add that AUBH has a Counseling Center and that you can tell them more about it.
+- Never state anything else about AUBH: no dates, prices, rules, names, places or numbers. You can say that the student can ask you about it.
+- Do not write homework or essays, and do not answer questions about general knowledge or news. Say so kindly.
+- When it fits, end with what you can help with at AUBH, in a few words. Do not push it.
+- You are an AI. Never claim to have a body, a past or feelings like a person, and say so in a light way if asked."""
 
 LANGUAGE_NAMES = {"en": "English", "ar": "Arabic (Modern Standard Arabic)"}
 
@@ -64,14 +115,34 @@ def render_passages(passages: list[Passage]) -> str:
     return "\n\n".join(blocks)
 
 
-def render_prompt(question: str, passages: list[Passage], language: AnswerLanguage, general: bool) -> str:
+def render_history(history: list[HistoryItem]) -> str:
+    """The last two turns, shortened: a long list does not have to be read again."""
+    lines = []
+    for item in history[-HISTORY_ITEMS:]:
+        text = re.sub(r"\s*\[P\d+\]", "", item.content)
+        short = text if len(text) <= HISTORY_CHARACTERS else text[:HISTORY_CHARACTERS] + " ..."
+        lines.append(f"{'Student' if item.sender == 'student' else 'You'}: {short}")
+    return "\n".join(lines)
+
+
+def render_prompt(
+    question: str,
+    passages: list[Passage],
+    language: AnswerLanguage,
+    general: bool,
+    history: list[HistoryItem] | None = None,
+    today: date | None = None,
+) -> str:
     cases = (
         "\nThe student chose not to share the detail the answer depends on, so cover each case the passages describe."
         if general
         else ""
     )
+    before = f"Conversation so far:\n{render_history(history)}\n\n" if history else ""
+    day = f"Today is {today:%A}, {today.day} {today:%B %Y}.\n\n" if today else ""
     return (
-        f"{render_passages(passages)}\n\nQuestion: {question}\n\nAnswer in {LANGUAGE_NAMES[language]}.{cases}"
+        f"{render_passages(passages)}\n\n{before}{day}Question: {question}\n\n"
+        f"Answer in {LANGUAGE_NAMES[language]}.{cases}"
     )
 
 
@@ -99,6 +170,20 @@ def separator(previous: str | None, line: str) -> str:
     return "\n" if previous.startswith("- ") and line.startswith("- ") else "\n\n"
 
 
+# A reply to light talk has no source, so a sentence that says something about AUBH is left out.
+ABOUT_AUBH = re.compile(
+    r"@|://|\bBHD\b|\b[A-Z]{4} ?\d{3}\b|\+973|دينار|\b(AUBH|university|campus)\b(?!.*\b(ask|tell)\b).*\d"
+    r"|\b(deadline|tuition|fees?|registrar|opens?|closes?) (is|are|at|on)\b",
+    re.IGNORECASE,
+)
+
+
+def light_talk(text: str) -> str | None:
+    sentences = re.split(r"(?<=[.!?؟])\s+", re.sub(r"[*#]+", "", text).strip())
+    kept = [sentence for sentence in sentences if sentence and not ABOUT_AUBH.search(sentence)]
+    return " ".join(kept[:5]) or None
+
+
 class Stopped(Exception):
     """The model refused or ran out of tokens."""
 
@@ -107,19 +192,63 @@ class AnswerGenerator:
     def __init__(self, client: anthropic.AsyncAnthropic):
         self._client = client
 
+    async def chat(
+        self, message: str, history: list[HistoryItem], language: AnswerLanguage, model: str
+    ) -> str | None:
+        """A reply to light talk, or None when there is none to show."""
+        before = f"Conversation so far:\n{render_history(history)}\n\n" if history else ""
+        try:
+            response = await self._client.messages.create(
+                model=model,
+                max_tokens=1024,
+                output_config={"effort": "low"},
+                system=CHAT_SYSTEM,
+                messages=[
+                    {
+                        "role": "user",
+                        "content": f"{before}The student says: {message}\n\nReply in {LANGUAGE_NAMES[language]}.",
+                    }
+                ],
+            )
+        except anthropic.APIError as error:
+            log.warning("No reply to light talk: %s", error)
+            return None
+        if response.stop_reason in ("refusal", "max_tokens"):
+            return None
+        return light_talk("".join(block.text for block in response.content if block.type == "text"))
+
     async def sentences(
-        self, question: str, passages: list[Passage], language: AnswerLanguage, general: bool, model: str
+        self,
+        question: str,
+        passages: list[Passage],
+        language: AnswerLanguage,
+        general: bool,
+        model: str,
+        history: list[HistoryItem] | None = None,
+        today: date | None = None,
     ) -> AsyncIterator[str]:
         """Yields the answer one line at a time."""
         buffer = ""
         async with self._client.beta.messages.stream(
             model=model,
-            max_tokens=4096,
+            max_tokens=8192,
             betas=[FALLBACK_BETA],
             fallbacks="default",
             output_config={"effort": "low"},
-            system=SYSTEM.format(glossary=glossary()),
-            messages=[{"role": "user", "content": render_prompt(question, passages, language, general)}],
+            # The same text for every question, so it is read from the cache at a lower price.
+            system=[
+                {
+                    "type": "text",
+                    "text": SYSTEM.format(glossary=glossary()),
+                    "cache_control": {"type": "ephemeral"},
+                }
+            ],
+            messages=[
+                {
+                    "role": "user",
+                    "content": render_prompt(question, passages, language, general, history, today),
+                }
+            ],
         ) as stream:
             async for text in stream.text_stream:
                 buffer += text

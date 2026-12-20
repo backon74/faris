@@ -30,7 +30,7 @@ ARABIC = re.compile(r"[؀-ۿ]")
 LATIN = re.compile(r"[A-Za-z]")
 
 Topic = Literal[
-    "university", "about_faris", "greeting", "thanks", "legal", "visa", "personal", "out_of_scope"
+    "university", "about_faris", "greeting", "thanks", "chat", "legal", "visa", "personal", "out_of_scope"
 ]  # fmt: skip
 
 
@@ -57,6 +57,12 @@ class Understanding(BaseModel):
     question: str = Field(description="The full, standalone question in the student's own language")
     question_en: str = Field(description="The full question in plain English, AUBH terms in standard form")
     topic: Topic
+    programs: list[Major] = Field(
+        description="The majors the full question is about, in the order it names them"
+    )
+    needs_major: bool = Field(
+        description="The answer differs by major, and the student did not say which major"
+    )
     session_details: SessionDetails
     term_code: str | None = Field(description="Code of the term the question names, from the list, else null")
     declined_field: ProfileField | None = Field(
@@ -78,9 +84,11 @@ SYSTEM = """You read questions that students send to Faris, the assistant of the
 
 For the student's latest message:
 - language: "en", "ar" or "mixed" (Arabic and English words together in one message).
-- question: the full question in the student's own language. If the message is a follow-up ("and for Spring?", "what about me?") or an answer to Faris's question, rewrite it as one standalone question using the conversation. Otherwise keep it as it is.
-- question_en: the same full question in plain English. Turn Gulf dialect and mixed Arabic-English into standard English, using the AUBH terms from the glossary below. If the question is already English, copy it.
-- topic: "university" for AUBH itself and anything about studying there (admissions, fees, registration, calendar, courses, advising, campus, services, student life). "about_faris" when the student asks who or what Faris is, what Faris can do or how Faris works ("who are you?", "who is Faris", "what can you help me with?", "منو أنت؟"). "greeting" for a message that is only a greeting or small talk ("hi", "how are you?", "السلام عليكم"), "thanks" for a message that only thanks Faris or says goodbye. A greeting followed by a question takes the topic of the question. "legal" for legal advice, "visa" for visas, residency permits and immigration, "personal" for health, emotional or private matters, "out_of_scope" for anything else that is not about AUBH.
+- question: the full question in the student's own language. If the message is a follow-up ("and for Spring?", "and for Computer Science?", "what do I need before the AI one?", "tell me more", "yes please") or an answer to Faris's question, rewrite it as one standalone question using the conversation: name the major, the course with its code, the term or the topic it refers to. When Faris's last message offered something and the student accepts, the question is that offer. Otherwise keep it as it is.
+- question_en: the same full question in plain English. Turn Gulf dialect and mixed Arabic-English into standard English, using the AUBH terms from the glossary below. Write course codes as "FINC 231". If the question is already English, copy it and only write out short forms ("prereq" is prerequisite, "CS" is Computer Science).
+- programs: every major the full question is about, also when it comes from the conversation ("and what about its electives?"). Empty when the question is not about a major's courses, credits, plan, careers or cost. "engineering" or "business" alone is not a major.
+- needs_major: true only when the student asks about their own studies, the right answer is different for each major, and neither the question nor the conversation says which one ("What electives can I take?", "How many credits do I need to graduate?"). False for a question about one course, about all majors ("Which majors have an AI course?") or about a rule that is the same for everyone.
+- topic: "university" for AUBH itself and anything about studying there (admissions, fees, registration, calendar, courses, advising, campus, services, student life). "about_faris" when the student asks who or what Faris is, what Faris can do or how Faris works ("who are you?", "who is Faris", "what can you help me with?", "منو أنت؟"). "greeting" for a message that is only a greeting ("hi", "السلام عليكم"), "thanks" for a message that only thanks Faris or says goodbye. "chat" for light talk that needs no facts about AUBH: "how are you?", a joke, being nervous, tired or stressed about exams, or general advice on how to study, plan time or prepare for an exam. A greeting or a feeling followed by a question about AUBH takes the topic of the question. "legal" for legal advice, "visa" for visas, residency permits and immigration. "personal" when the student seems to be struggling or unsafe, or asks about their health or another private matter; choose it over "chat" when in doubt. A question about AUBH's counseling, medical services or special circumstances is "university". "out_of_scope" for anything else: homework or essays to be written, general knowledge, news, other universities.
 - session_details: profile details the student states about themselves anywhere in the conversation (nationality, residency, major, year, commuting). Null for anything not stated. Never guess.
 - term_code: the code of the term the question names ("next semester", "Spring", "this summer", "الفصل الجاي"), chosen from the term list using today's date. Null when no term is named.
 - declined_field: when Faris's last message asked for a profile detail and the student refused or skipped it ("I'd rather not say", "just tell me"), that field. Otherwise null.
@@ -98,6 +106,8 @@ def heuristic(question: str) -> Understanding:
         question=question,
         question_en=question,
         topic="university",
+        programs=[],
+        needs_major=False,
         session_details=SessionDetails(
             nationality=None, residency=None, major=None, year=None, is_commuter=None
         ),

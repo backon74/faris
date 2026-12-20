@@ -3,6 +3,7 @@ Knowledge Base.
 
     python -m scripts.ingest                  # facts, offices, terms and documents
     python -m scripts.ingest --skip-documents  # only the CSV files in data/facts
+    python -m scripts.ingest --skip-facts      # only the documents; facts are not touched
 
 Reads DATABASE_URL and DEEPINFRA_API_KEY (or the two CLOUDFLARE_ values) from the environment or backend/.env.
 Safe to run again: rows are updated in place, and texts are embedded again
@@ -14,6 +15,8 @@ so audit_log rows have actor_id null (Section 4).
 - A fact is published only when its checked_by column names the team member
   who checked its Arabic; otherwise it is loaded as a draft. A fact that is no
   longer in facts.csv is archived.
+- What staff wrote in the dashboard is kept: a fact or office that was added
+  or changed there is neither archived nor overwritten (updated_by is set).
 - Question forms are listed once per fact_key and used for that fact in
   every term.
 - Passages are English only (Section 4).
@@ -30,6 +33,7 @@ from urllib.parse import urlparse
 
 import psycopg
 from dotenv import load_dotenv
+from psycopg.types.json import Jsonb
 
 from app.services.embeddings import (
     DeepInfraEmbedder,
@@ -38,10 +42,12 @@ from app.services.embeddings import (
     hosted_embedder,
     to_pgvector,
 )
-from scripts.chunking import chunk_markdown
+from scripts.chunking import Chunk, chunk_markdown
 
 REPO = Path(__file__).resolve().parents[2]
 DATA = REPO / "data"
+# The headings of these documents already name the program or the course.
+NAMED = {"catalog", "courses", "program"}
 
 
 @dataclass
@@ -124,8 +130,12 @@ class Ingest:
         for row in read_csv(self.data / "facts" / "offices.csv"):
             values = {column: null(row[column]) for column in self.OFFICE_COLUMNS}
             found = self.db.execute(
-                "select id from public.offices where name_en = %s", (row["name_en"],)
+                "select id, updated_by is not null from public.offices where name_en = %s", (row["name_en"],)
             ).fetchone()
+            if found and found[1]:
+                ids[row["name_en"]] = str(found[0])
+                self.report.add("offices kept as in the dashboard")
+                continue
             if found:
                 changes = ", ".join(f"{column} = %({column})s" for column in self.OFFICE_COLUMNS)
                 unchanged = " and ".join(
@@ -191,11 +201,15 @@ class Ingest:
                 "status": "published" if row["checked_by"] else "draft",
             }
             found = self.db.execute(
-                """select id from public.facts
+                """select id, updated_by is not null from public.facts
                    where fact_key = %(fact_key)s and term_code is not distinct from %(term_code)s
                    order by (status = 'published') desc, updated_at desc limit 1""",
                 values,
             ).fetchone()
+            if found and found[1]:
+                kept.append(str(found[0]))
+                self.report.add("facts kept as in the dashboard")
+                continue
             if found:
                 fact_id = str(found[0])
                 changes = ", ".join(f"{column} = %({column})s" for column in self.FACT_COLUMNS)
@@ -221,7 +235,8 @@ class Ingest:
             self.question_forms(fact_id, forms[row["fact_key"]])
 
         archived = self.db.execute(
-            "update public.facts set status = 'archived' where status <> 'archived' and not (id = any(%s::uuid[]))",
+            """update public.facts set status = 'archived'
+               where status <> 'archived' and updated_by is null and not (id = any(%s::uuid[]))""",
             (kept,),
         ).rowcount
         if archived:
@@ -302,17 +317,26 @@ class Ingest:
                     ).fetchone()[0]
                 )
             self.report.add("documents")
-            self.passages(document_id, body)
+            self.passages(document_id, body, json.loads(meta.get("applies_to") or "{}"))
 
-    def passages(self, document_id: str, body: str) -> None:
+    def passages(self, document_id: str, body: str, applies_to: dict | None = None) -> None:
+        applies_to = applies_to or {}
+        title, doc_type = self.db.execute(
+            "select title_en, doc_type from public.documents where id = %s", (document_id,)
+        ).fetchone()
         chunks = chunk_markdown(body)
+        if doc_type not in NAMED:
+            chunks = [Chunk(in_document(title, chunk.heading), chunk.text) for chunk in chunks]
         existing = self.db.execute(
-            """select position, heading, text_en, embedding_en is not null
+            """select position, heading, text_en, applies_to, embedding_en is not null
                from public.passages where document_id = %s order by position""",
             (document_id,),
         ).fetchall()
-        wanted = [(position, chunk.heading, chunk.text) for position, chunk in enumerate(chunks, start=1)]
-        if [(p, h, t) for p, h, t, _ in existing] == wanted and all(embedded for *_, embedded in existing):
+        wanted = [
+            (position, chunk.heading, chunk.text, applies_to)
+            for position, chunk in enumerate(chunks, start=1)
+        ]
+        if [tuple(row[:4]) for row in existing] == wanted and all(row[4] for row in existing):
             return
         self.db.execute("delete from public.passages where document_id = %s", (document_id,))
         vectors = self.embed(
@@ -320,22 +344,44 @@ class Ingest:
         )
         with self.db.cursor() as cursor:
             cursor.executemany(
-                """insert into public.passages (document_id, position, heading, text_en, embedding_en)
-                   values (%s, %s, %s, %s, %s::extensions.vector)""",
-                [(document_id, p, h, t, vector) for (p, h, t), vector in zip(wanted, vectors, strict=True)],
+                """insert into public.passages (document_id, position, heading, text_en, applies_to, embedding_en)
+                   values (%s, %s, %s, %s, %s, %s::extensions.vector)""",
+                [
+                    (document_id, p, h, t, Jsonb(a), vector)
+                    for (p, h, t, a), vector in zip(wanted, vectors, strict=True)
+                ],
             )
         self.report.add("passages written", len(chunks))
 
     # -------------------------------------------------------------- Run
 
-    def run(self, documents: bool = True) -> Report:
+    def run(self, documents: bool = True, facts: bool = True) -> Report:
         with self.db.transaction():
             self.terms()
             office_ids = self.offices()
-            self.facts(office_ids)
+            if facts:
+                self.facts(office_ids)
             if documents:
                 self.documents(office_ids)
         return self.report
+
+
+def in_document(title: str, heading: str | None) -> str:
+    """A heading such as "How to apply" says little without its document."""
+    if not heading or heading.lower() == title.lower():
+        return title
+    return heading if heading.lower().startswith(title.lower()) else f"{title}: {heading}"
+
+
+def tuned_settings(connection: psycopg.Connection) -> None:
+    for row in read_csv(DATA / "settings.csv"):
+        old = connection.execute("select value from public.settings where key = %s", (row["key"],)).fetchone()
+        value = json.loads(row["value"])
+        if old and old[0] != value:
+            connection.execute(
+                "update public.settings set value = %s where key = %s", (Jsonb(value), row["key"])
+            )
+            print(f"{row['key']}: {old[0]} is now {value}")
 
 
 def is_local(database_url: str) -> bool:
@@ -346,6 +392,14 @@ def is_local(database_url: str) -> bool:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--skip-documents", action="store_true", help="load only the CSV files in data/facts")
+    parser.add_argument(
+        "--skip-facts", action="store_true", help="load only the documents, terms and offices"
+    )
+    parser.add_argument(
+        "--tuned-settings",
+        action="store_true",
+        help="also write the tuned values of data/settings.csv in the settings table",
+    )
     parser.add_argument(
         "--fake-embeddings",
         action="store_true",
@@ -387,7 +441,11 @@ def main(argv: list[str] | None = None) -> int:
         if args.embed_again:
             connection.execute("update public.fact_question_forms set embedding = null")
             connection.execute("update public.passages set embedding_en = null")
-        report = Ingest(connection, embedder).run(documents=not args.skip_documents)
+        if args.tuned_settings:
+            tuned_settings(connection)
+        report = Ingest(connection, embedder).run(
+            documents=not args.skip_documents, facts=not args.skip_facts
+        )
     print(f"Done: {report}")
     return 0
 
