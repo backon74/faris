@@ -2,10 +2,10 @@ import { useState, type FormEvent } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { Button } from "@/components/ui/Button";
 import { IS_MOCK } from "@/lib/config";
-import { signIn, signUp } from "@/lib/session";
+import { authProblem, signIn, signUp, type AuthProblem } from "@/lib/session";
 import styles from "./Panel.module.css";
 
-type Problem = "email" | "password" | "failed" | "createFailed" | null;
+type Problem = "email" | "password" | AuthProblem | null;
 
 export function SignIn({ onSignedIn, onGuest }: { onSignedIn: () => void; onGuest: () => void }) {
   const { t } = useLanguage();
@@ -39,8 +39,8 @@ export function SignIn({ onSignedIn, onGuest }: { onSignedIn: () => void; onGues
         setCheckEmail(true);
         setBusy(false);
       }
-    } catch {
-      setProblem(create ? "createFailed" : "failed");
+    } catch (error) {
+      setProblem(authProblem(error));
       setBusy(false);
     }
   }
@@ -87,9 +87,7 @@ export function SignIn({ onSignedIn, onGuest }: { onSignedIn: () => void; onGues
                 ? t.signIn.emailError
                 : problem === "password"
                   ? t.signIn.passwordError
-                  : problem === "createFailed"
-                    ? t.signIn.createFailed
-                    : t.signIn.failed}
+                  : t.signIn.problems[problem]}
             </p>
           )}
           {checkEmail && (

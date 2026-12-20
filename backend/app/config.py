@@ -3,10 +3,19 @@ thresholds are not here: they live in the settings table (Section 6)."""
 
 from functools import lru_cache
 from pathlib import Path
+from urllib.parse import urlsplit
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND = Path(__file__).resolve().parents[1]
+
+
+def project_url(value: str) -> str:
+    """Only https://<project-ref>.supabase.co. The Supabase dashboard also shows
+    the address of the Data API, which ends in /rest/v1/ and has no sign-in."""
+    parts = urlsplit(value.strip())
+    return f"{parts.scheme}://{parts.netloc}" if parts.scheme and parts.netloc else value
 
 
 class Config(BaseSettings):
@@ -33,6 +42,11 @@ class Config(BaseSettings):
     cors_origins: list[str] = ["http://localhost:3000"]
     # Vercel preview and production addresses of the web app.
     cors_origin_regex: str | None = r"https://faris(-[a-z0-9-]+)?\.vercel\.app"
+
+    @field_validator("supabase_url")
+    @classmethod
+    def only_the_project(cls, value: str) -> str:
+        return project_url(value)
 
 
 @lru_cache

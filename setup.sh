@@ -57,7 +57,7 @@ ask() {
 }
 
 say "3 of 5  Keys (what you paste stays hidden, and is saved only on this computer)"
-ask backend/.env SUPABASE_URL "Supabase > Project Settings > Data API: the project URL, https://....supabase.co"
+ask backend/.env SUPABASE_URL "Supabase > Project Settings > Data API: the project URL, https://....supabase.co (without /rest/v1/)"
 ask web/.env.local NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY "Supabase > Project Settings > API Keys: the publishable key (sb_publishable_...)"
 ask backend/.env DATABASE_URL "Supabase > Connect > Session pooler: the address, with your database password in place of [YOUR-PASSWORD]"
 if ! grep -qE '^(DEEPINFRA_API_KEY|CLOUDFLARE_API_TOKEN)=.+' backend/.env; then
