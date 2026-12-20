@@ -73,4 +73,4 @@ async def test_the_api_cannot_change_the_audit_log(db):
 
 
 async def test_settings_are_read_from_the_table(db):
-    assert (await db.settings())["passages_k"] == 5
+    assert (await db.settings())["passages_k"] == 10

@@ -13,11 +13,27 @@ from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel
 
-from app.models.api import ChatFinal, ChatRequest, Followup, MetaEvent, Source, StateEvent, TokenEvent
+from app.models.api import (
+    ChatFinal,
+    ChatRequest,
+    Followup,
+    HistoryItem,
+    MetaEvent,
+    Source,
+    StateEvent,
+    TokenEvent,
+)
 from app.pipeline import citation_checker, evidence_gate, fact_matcher, referral, reranker, retriever
 from app.pipeline.generator import NO_ANSWER, AnswerGenerator, Stopped, separator
 from app.pipeline.replies import REPLIES
-from app.pipeline.types import PROFILE_FIELDS, AnswerLanguage, Passage, Profile, profile_missing
+from app.pipeline.types import (
+    PROFILE_FIELDS,
+    AnswerLanguage,
+    FactCandidate,
+    Passage,
+    Profile,
+    profile_missing,
+)
 from app.pipeline.understand import QuestionUnderstanding, Understanding
 from app.services.auth import User
 from app.services.db import Database
@@ -26,6 +42,7 @@ from app.services.logging import LogEntry, create_conversation, write_log, write
 
 log = logging.getLogger(__name__)
 BAHRAIN = ZoneInfo("Asia/Bahrain")
+MAX_MAJORS = 3  # compared in one question
 
 Event = tuple[str, BaseModel]
 
@@ -51,6 +68,7 @@ class Outcome:
     followup: Followup | None = None
     office_id: UUID | None = None  # the referral office
     refer: bool = False
+    office: bool = False  # an answer that leaves something open and gives the office for it
     reason: str = "unsure"  # why, a key of referral.REASONS
     passages: list[Passage] = field(default_factory=list)  # kept passages, on the rag path
     general: bool = False  # answer for every case (the student declined a detail)
@@ -69,9 +87,9 @@ class Pipeline:
         self.understand = understand
         self.generator = generator
 
-    async def embed(self, text: str) -> list[float] | None:
+    async def embed(self, texts: list[str]) -> list[list[float]] | None:
         try:
-            return (await asyncio.to_thread(self.embedder.embed, [text]))[0]
+            return await asyncio.to_thread(self.embedder.embed, texts)
         except Exception as error:  # noqa: BLE001 - any failure of the embedding API falls back (NFR8)
             log.warning("Embedding failed, falling back: %s", error)
             return None
@@ -115,9 +133,17 @@ class Pipeline:
             if understanding.topic in REPLIES:
                 # A greeting or a question about Faris: a reply the team wrote, with no search.
                 outcome = Outcome(path="fact", answer=REPLIES[understanding.topic][language])
+            elif understanding.topic == "chat":
+                # Light talk. It is logged like the replies, with the model that wrote it.
+                text = await self.generator.chat(
+                    understanding.question, request.history, language, settings["small_model"]
+                )
+                outcome = Outcome(path="fact", answer=text or REPLIES["greeting"][language])
             # 5(a) first: no search is needed to refer legal, visa, personal or out of scope questions.
             elif understanding.topic in evidence_gate.REFER_TOPICS:
                 outcome = Outcome(path="referral", answer="", refer=True, reason=understanding.topic)
+                async with self.db.connection() as connection:
+                    outcome.office_id = await referral.topic_office(connection, understanding.topic)
             else:
                 outcome = await self.search_and_decide(
                     understanding, profile, not_to_ask, terms, day, settings, language, entry
@@ -126,7 +152,7 @@ class Pipeline:
                 yield "meta", MetaEvent(path="rag")
                 streamed: list[str] = []
                 async for sentence in self.answer(
-                    understanding, outcome, settings, language, entry, started, streamed
+                    understanding, outcome, settings, language, entry, started, streamed, request.history, day
                 ):
                     yield "token", TokenEvent(text=sentence)
             else:
@@ -152,13 +178,24 @@ class Pipeline:
         language: AnswerLanguage,
         entry: LogEntry,
     ) -> Outcome:
-        # 2. Fact Matcher
-        embedding = await self.embed(understanding.question)
+        # What the question needs to know first: "What electives can I take?" has no answer without a major.
+        majors = understanding.programs or ([profile["major"]] if profile.get("major") else [])
+        if understanding.needs_major and not majors and "major" not in not_to_ask:
+            return followup_outcome("major", language)
+
+        # 2. Fact Matcher. An Arabic question is searched in English as well.
+        questions = list(dict.fromkeys([understanding.question, understanding.question_en]))
+        embeddings = await self.embed(questions)
         current_term = next((t["code"] for t in terms if t["starts_on"] <= day <= t["ends_on"]), None)
         async with self.db.connection() as connection:
-            candidates = await fact_matcher.candidates(
-                connection, embedding, understanding.question, profile, understanding.term_code
-            )
+            candidates: list[FactCandidate] = []
+            for embedding in embeddings or [None]:
+                candidates += await fact_matcher.candidates(
+                    connection, embedding, understanding.question, profile, understanding.term_code
+                )
+            if not fact_matcher.about_time(*questions):
+                # A fact with a date answers only a question about time.
+                candidates = [candidate for candidate in candidates if candidate.event_date is None]
             match = fact_matcher.decide(
                 candidates,
                 day,
@@ -177,19 +214,37 @@ class Pipeline:
                 # The student declined the detail the fact needs: try the passages.
 
         # 3. Hybrid Retriever (needs the embedding for dense search)
-        if embedding is None:
+        if embeddings is None:
             return Outcome(path="referral", answer="", refer=True)
         async with self.db.connection() as connection:
-            passages = await retriever.retrieve(
-                connection, embedding, understanding.question_en, profile, int(settings["rrf_k"])
-            )
+            named = await retriever.courses(connection, retriever.course_codes(*questions))
+            named += await retriever.overviews(connection, understanding.programs[:MAX_MAJORS])
+            searches = [
+                await retriever.retrieve(
+                    connection,
+                    embeddings,
+                    understanding.question_en,
+                    {**profile, "major": major} if major else profile,
+                    int(settings["rrf_k"]),
+                )
+                for major in majors[:MAX_MAJORS] or [None]
+            ]
+        passages = retriever.join(named, searches)
+        count = int(settings["passages_k"])
+        passages = retriever.with_general(passages, count) if majors else retriever.without_crowding(passages)
         # 4. Reranker (pass-through in Semester 1)
-        kept = reranker.rerank(understanding.question_en, passages, int(settings["passages_k"]))
+        kept = reranker.rerank(understanding.question_en, passages, count)
         score = reranker.evidence_score(kept)
         entry.top_score = score
         # 5. Evidence Gate
+        # The major is asked for above. A passage of one major can still answer a general question.
         missing = sorted(
-            {f for p in kept for f in profile_missing(p.applies_to, profile) if f in PROFILE_FIELDS}
+            {
+                f
+                for p in kept
+                for f in profile_missing(p.applies_to, profile)
+                if f in PROFILE_FIELDS and f != "major"
+            }
         )
         gate = evidence_gate.decide(
             understanding.topic, missing, not_to_ask, score, float(settings["evidence_threshold"])
@@ -210,25 +265,60 @@ class Pipeline:
         entry: LogEntry,
         started: float,
         streamed: list[str],
+        history: list[HistoryItem],
+        day: date,
     ) -> AsyncIterator[str]:
-        """6 and 7. Streams checked lines; a failing line stops the
-        answer and turns it into a referral (Section 5, Stopped answers)."""
+        """6 and 7. Streams checked lines. A line that fails the check is never
+        sent. When it is the first one there is no answer, and the student is
+        referred. Later ones are left out, and the review queue shows it."""
         passages = outcome.passages
+        texts = [f"{p.title_en}\n{p.heading or ''}\n{p.text_en}" for p in passages]
         entry.models.append(settings["large_model"])
         previous = None
+        cited = False  # a line with a source was sent
+        free = 0
+        group = ""  # the markers of a line such as "**Core courses**: [P2]", for the list under it
         try:
             async for sentence in self.generator.sentences(
-                understanding.question, passages, language, outcome.general, settings["large_model"]
+                understanding.question,
+                passages,
+                language,
+                outcome.general,
+                settings["large_model"],
+                history=history,
+                today=day,
             ):
                 if not streamed and sentence.strip() == NO_ANSWER:
-                    outcome.refer = True
                     break
-                if citation_checker.only_introduces(sentence):
+                kind = citation_checker.free_kind(sentence)
+                if kind:
+                    line = citation_checker.free_line(sentence)
+                    if (
+                        line is None
+                        or free >= citation_checker.MAX_FREE_LINES
+                        or (kind == "chat" and not cited)
+                    ):
+                        continue
+                    free += 1
+                    outcome.office = outcome.office or kind == "office"
+                    sentence = line
+                elif citation_checker.only_introduces(sentence):
                     continue
-                if not citation_checker.check(sentence, len(passages)):
-                    outcome.refer = True
-                    entry.citation_failed = True
-                    break
+                else:
+                    markers = " ".join(f"[P{n}]" for n in citation_checker.cited_in_order(sentence))
+                    if sentence.startswith("- ") and not markers and group:
+                        sentence, markers = f"{sentence} {group}", group
+                    if not sentence.startswith("- "):
+                        introduces = citation_checker.MARKER.sub("", sentence).rstrip("* ").endswith(":")
+                        group = markers if introduces else ""
+                    if not citation_checker.check(sentence, len(passages)) or not citation_checker.supported(
+                        sentence, texts
+                    ):
+                        entry.citation_failed = True
+                        if not cited:
+                            break
+                        continue
+                    cited = True
                 text = separator(previous, sentence) + sentence
                 previous = sentence
                 streamed.append(text)
@@ -239,7 +329,7 @@ class Pipeline:
             log.warning("The Answer Generator stopped: %s", stop)
             outcome.refer = True
             entry.citation_failed = bool(streamed)
-        if not streamed:
+        if not cited:
             outcome.refer = True
         outcome.answer = "".join(streamed)
         outcome.sources = passage_sources(outcome.answer, passages, language)
@@ -260,11 +350,11 @@ class Pipeline:
         conversation_id are known."""
         referral_details = None
         try:
-            if outcome.refer:
+            if outcome.refer or outcome.office:
                 async with self.db.connection() as connection:
                     office = await referral.office(connection, outcome.office_id)
                 outcome.office_id = office["id"]
-                outcome.path = "referral"
+                outcome.path = "referral" if outcome.refer else outcome.path
                 referral_details = referral.to_referral(office, language)
                 if not outcome.answer:
                     outcome.answer = referral.referral_sentence(outcome.reason, office, language)
@@ -272,7 +362,7 @@ class Pipeline:
             log.exception("Could not load the referral office")
             outcome = Outcome(path="error", answer=referral.ERROR_ANSWER[language])
 
-        entry.referred_office_id = outcome.office_id if outcome.path == "referral" else None
+        entry.referred_office_id = outcome.office_id if referral_details else None
         entry.total_ms = elapsed_ms(started)
         if entry.first_token_ms is None:
             entry.first_token_ms = entry.total_ms

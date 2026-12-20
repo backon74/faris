@@ -278,7 +278,7 @@ def test_the_review_queue_and_stats(client):
 def test_settings_are_admin_only_and_checked(client):
     client.who["user"] = User(id=ADMIN, role="admin")
     before = client.get("/api/v1/admin/settings").json()
-    assert before["passages_k"] == 5
+    assert before["passages_k"] == 10
     assert client.put("/api/v1/admin/settings", json={"fact_threshold": 1.5}).status_code == 422
     assert client.put("/api/v1/admin/settings", json={"unknown": 1}).status_code == 422
     assert client.put("/api/v1/admin/settings", json={"passages_k": 6}).json()["passages_k"] == 6

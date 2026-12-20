@@ -1,8 +1,8 @@
 """Reranker (design contract, Section 6, step 4).
 
-Semester 1: no API call. The top passages_k passages by RRF rank pass
-through unchanged, so the rest of the pipeline stays the same when the real
-reranker (bge-reranker-v2-m3) is added in Semester 2.
+Semester 1: no API call. The top passages_k passages pass through unchanged,
+so the rest of the pipeline stays the same when the real reranker
+(bge-reranker-v2-m3) is added in Semester 2.
 """
 
 from app.pipeline.types import Passage

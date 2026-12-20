@@ -11,8 +11,8 @@ insert into public.settings (key, value) values
   ('reranker_model',     '"bge-reranker-v2-m3"'),  -- not called in Semester 1
   ('fact_threshold',     '0.75'),
   ('fact_margin',        '0.05'),
-  ('evidence_threshold', '0.55'),
-  ('passages_k',         '5'),
+  ('evidence_threshold', '0.50'),
+  ('passages_k',         '10'),
   ('rrf_k',              '60');
 
 -- Offices from web/mocks/answers.ts, checked on aubh.edu.bh on 19 December

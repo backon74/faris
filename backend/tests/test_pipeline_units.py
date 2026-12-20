@@ -1,8 +1,8 @@
 from datetime import date
 from uuid import uuid4
 
-from app.pipeline import citation_checker, evidence_gate, fact_matcher, referral
-from app.pipeline.types import FactCandidate
+from app.pipeline import citation_checker, evidence_gate, fact_matcher, referral, retriever
+from app.pipeline.types import FactCandidate, Passage
 from app.pipeline.understand import heuristic
 from app.services.logging import scrub
 
@@ -119,7 +119,7 @@ def test_every_topic_is_searched_answered_or_referred():
     from app.pipeline.replies import REPLIES
     from app.pipeline.understand import Topic
 
-    assert set(get_args(Topic)) == {"university"} | set(REPLIES) | evidence_gate.REFER_TOPICS
+    assert set(get_args(Topic)) == {"university", "chat"} | set(REPLIES) | evidence_gate.REFER_TOPICS
     assert evidence_gate.REFER_TOPICS | {"unsure"} == set(referral.REASONS)
     for texts in (*REPLIES.values(), *referral.REASONS.values()):
         assert set(texts) == {"en", "ar"}
@@ -131,3 +131,137 @@ def test_a_referral_names_the_office_unless_it_is_the_main_contact():
     assert referral.referral_sentence("unsure", office, "ar").endswith("**مكتب التسجيل**.")
     main = {"name_en": referral.MAIN_CONTACT, "name_ar": "التواصل العام مع الجامعة"}
     assert "main contact" not in referral.referral_sentence("visa", main, "en")
+
+
+def test_a_line_must_not_name_a_course_amount_or_email_that_is_not_in_its_passage():
+    passages = [
+        "FINC 231 Managerial Finance (3 credits). Prerequisites: FINC 201",
+        "Tuition is BHD 3,400. Write to studentfinance@aubh.edu.bh",
+    ]
+    assert citation_checker.supported("FINC 231 needs FINC 201. [P1]", passages)
+    assert not citation_checker.supported("FINC 231 needs FINC 311. [P1]", passages)
+    assert not citation_checker.supported("FINC 231 needs FINC 201. [P2]", passages)
+    assert citation_checker.supported("You pay **BHD 3400** each semester. [P2]", passages)
+    assert citation_checker.supported("تدفع ٣٬٤٠٠ دينار. [P2]", passages)
+    assert not citation_checker.supported("You pay BHD 3,500 each semester. [P2]", passages)
+    assert not citation_checker.supported("Write to finance@aubh.edu.bh. [P2]", passages)
+
+
+def test_a_friendly_line_is_shown_without_its_mark():
+    line = "Tell me which one you like and I'll check what it needs. [chat]"
+    assert citation_checker.free_kind(line) == "chat"
+    assert citation_checker.free_line(line) == "Tell me which one you like and I'll check what it needs."
+    assert citation_checker.free_kind("Pay online. [P1]") is None
+
+
+def test_a_friendly_line_cannot_carry_a_claim():
+    for line in (
+        "You have 3 weeks left. [chat]",
+        "The deadline is soon. [chat]",
+        "You must ask your advisor. [chat]",
+        "It costs BHD 50. [gap]",
+        "Write to registrar@aubh.edu.bh. [office]",
+        "I can't see who teaches it, but it needs 60 credits. [gap]",
+        "**Good luck** with it. [chat]",
+        "يجب أن تدفع الرسوم الآن. [chat]",
+    ):
+        assert citation_checker.free_line(line) is None, line
+
+
+def test_a_gap_may_name_the_year_and_the_course():
+    for line in (
+        "The catalog doesn't say which electives run in Spring 2027. [office]",
+        "AUBH's documents don't say who teaches COSC 372. [gap]",
+    ):
+        assert citation_checker.free_line(line) == line.rsplit(" [", 1)[0]
+
+
+def test_course_codes_are_read_as_students_write_them():
+    from app.pipeline.retriever import course_codes
+
+    assert course_codes("What do I need before finc231?", "prereq for FINC 231 or BIOL-101L") == [
+        "FINC 231",
+        "BIOL 101L",
+    ]
+    assert course_codes("I need 120 credits in Spring 2027") == []
+
+
+def test_two_searches_take_turns_after_the_named_course():
+    from app.pipeline.retriever import join
+    from app.pipeline.types import Passage
+
+    def passage(name):
+        return Passage(name, name, "", {}, "", "", "", date(2026, 12, 19), None, None, None, 0.0, 0.0)
+
+    a, b, c, d = map(passage, "abcd")
+    assert [p.heading for p in join([d], [[a, b], [c, a]])] == ["d", "a", "c", "b"]
+
+
+def test_light_talk_says_nothing_about_aubh():
+    from app.pipeline.generator import light_talk
+
+    assert light_talk("Take a breath. You've got this!") == "Take a breath. You've got this!"
+    assert light_talk("Try 25 minutes of work, then a short break.") is not None
+    assert light_talk("Finals start soon. The deadline is on Sunday.") == "Finals start soon."
+    assert light_talk("Tuition is BHD 220 per credit.") is None
+
+
+def test_the_history_is_shortened_and_has_no_markers():
+    from app.models.api import HistoryItem
+    from app.pipeline.generator import render_history
+
+    text = render_history(
+        [
+            HistoryItem(sender="student", content="Electives?"),
+            HistoryItem(sender="faris", content="Nine credits. [P1][P2]" + "x" * 2000),
+        ]
+    )
+    assert text.startswith("Student: Electives?\nYou: Nine credits.")
+    assert "[P1]" not in text and len(text) < 800
+
+
+def test_the_major_codes_are_the_same_everywhere():
+    """The profile form, Question Understanding and the catalogs use one list."""
+    import csv
+    from typing import get_args
+
+    from app.pipeline.understand import Major
+    from scripts.collect import REPO
+
+    with (REPO / "data" / "catalog" / "programs.csv").open(encoding="utf-8") as file:
+        majors = {row["major"] for row in csv.DictReader(file)}
+    assert majors | {"human_resources", "other"} == set(get_args(Major))
+
+
+def test_only_a_question_about_time_gets_a_fact_with_a_date():
+    """ "Can I take a semester off?" was answered with the first day of classes."""
+    for question in (
+        "When are finals?",
+        "Is it too late to drop a course?",
+        "متى الحذف والإضافة؟",
+        "لين متى أقدر أنسحب؟",
+    ):
+        assert fact_matcher.about_time(question), question
+    for question in (
+        "Can I take a semester off?",
+        "How long can I take to finish my degree?",
+        "How do I withdraw from a course?",
+        "كيف أنسحب من مقرر؟",
+    ):
+        assert not fact_matcher.about_time(question), question
+
+
+def test_a_question_about_a_major_keeps_places_for_the_pages_for_everyone():
+    def passage(name: str, major: str | None):
+        return Passage(
+            id=name, heading=name, text_en="", applies_to={"major": [major]} if major else {}, title_en="",
+            title_ar="", url="", last_verified=None, term_en=None, term_ar=None, office_id=None, rrf_score=0,
+            dense_similarity=0,
+        )  # fmt: skip
+
+    catalog = [passage(f"Catalog {n}", "finance") for n in range(8)]
+    fees, gpa = passage("Fees", None), passage("GPA", None)
+    kept = retriever.with_general([*catalog, fees, gpa], 5)[:5]
+    assert kept == [*catalog[:3], fees, gpa]
+    # And the other way around: no major named, so the catalogs get three places at most.
+    assert retriever.without_crowding([*catalog, fees]) == [*catalog[:3], fees]

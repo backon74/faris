@@ -1,5 +1,6 @@
 """Fact Matcher (design contract, Section 6, step 2). No language model call."""
 
+import re
 from dataclasses import dataclass
 from datetime import date
 
@@ -10,6 +11,16 @@ from app.pipeline.types import FactCandidate, Profile
 from app.services.embeddings import to_pgvector
 
 MATCH_COUNT = 10
+# "Can I take a semester off?" is close to "When does the semester start?" for the embedding model.
+ABOUT_TIME = re.compile(
+    r"\b(when|dates?|deadlines?|until|till|too late|still|(what|which|last|first) day|how many days|start today"
+    r"|today|tomorrow|this week|next week)\b|متى|موعد|مواعيد|تاريخ|أي يوم|آخر يوم|أول يوم|لين متى",
+    re.IGNORECASE,
+)
+
+
+def about_time(*questions: str) -> bool:
+    return any(ABOUT_TIME.search(question) for question in questions)
 
 
 @dataclass(frozen=True)
