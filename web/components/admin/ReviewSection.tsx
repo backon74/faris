@@ -89,7 +89,7 @@ export function ReviewSection({ notify }: { notify: (text: string) => void }) {
                       {item.answer_text && (
                         <>
                           <dt>{r.answer}</dt>
-                          <dd dir="auto">{item.answer_text}</dd>
+                          <dd dir="auto">{item.answer_text.replaceAll("**", "")}</dd>
                         </>
                       )}
                       {item.referred_office && (

@@ -27,5 +27,9 @@ trap 'kill 0' EXIT INT TERM
 (cd backend && .venv/bin/uvicorn app.main:app --factory --reload --port 8000) &
 NEXT_PUBLIC_API_BASE_URL=http://localhost:8000/api/v1 npm --prefix web run dev -- -p 3000 &
 
+if ! grep -qE '^ELEVENLABS_API_KEY=.+' backend/.env; then
+  echo "Voice: no ElevenLabs key, so the browser's own voice reads the answers and the microphone is off."
+  echo "       A 503 for /speech in this window is expected and breaks nothing."
+fi
 echo "Backend: http://localhost:8000/docs   Web app: http://localhost:3000"
 wait

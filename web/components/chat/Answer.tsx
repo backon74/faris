@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { SmallStar } from "@/components/stage/SmallStar";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { citationNumbers, detectTextLanguage, displayLanguage, formatDate, formatNumber } from "@/lib/format";
+import { groupSources, detectTextLanguage, displayLanguage, formatDate, formatNumber } from "@/lib/format";
 import { useSteadyText } from "@/lib/useSteadyText";
 import type { Turn } from "@/lib/useChat";
 import type { Speech } from "@/lib/useSpeech";
@@ -37,7 +37,7 @@ export function Answer({ turn, newest, speech, onAsk, onCopied }: AnswerProps) {
   const [live] = useState(turn.status === "writing");
   const text = fullText(turn);
   const steady = useSteadyText(text, final !== null, live);
-  const numbers = citationNumbers(text);
+  const { documents, numbers } = groupSources(final?.sources ?? []);
 
   const language = final ? displayLanguage(final.language, text) : detectTextLanguage(text);
   const t = strings[language].answer;
@@ -46,7 +46,8 @@ export function Answer({ turn, newest, speech, onAsk, onCopied }: AnswerProps) {
     <AnswerActions final={final} text={text} turnId={turn.id} canRate={!turn.saved} speech={speech} />
   );
 
-  if (final?.path === "fact") {
+  // A reply about Faris himself has no source, so it is an ordinary answer.
+  if (final?.path === "fact" && final.sources.length > 0) {
     return (
       <div className={styles.answer}>
         <FactCard final={final} live={newest} />
@@ -67,7 +68,7 @@ export function Answer({ turn, newest, speech, onAsk, onCopied }: AnswerProps) {
             text={steady.text}
             live={live}
             citeLabel={t.source}
-            numberOf={(ref) => numbers.get(ref) ?? 0}
+            numbers={numbers}
             formatNumber={(value) => formatNumber(value, language)}
             onCite={(number) =>
               card.current?.querySelector<HTMLElement>(`[data-source="${number}"]`)?.focus()
@@ -88,7 +89,7 @@ export function Answer({ turn, newest, speech, onAsk, onCopied }: AnswerProps) {
                 onCopied={onCopied}
               />
             )}
-            {final.sources.length > 0 && <Sources sources={final.sources} language={language} />}
+            {documents.length > 0 && <Sources sources={documents} language={language} />}
           </>
         )}
       </div>
@@ -106,11 +107,13 @@ function Sources({ sources, language }: { sources: Source[]; language: UiLanguag
   const englishSource = strings[language].sources.english_source;
   return (
     <section className={`arrive ${styles.sources}`}>
-      <h3>{t.sources}</h3>
+      <h3>{sources.length > 1 ? t.sources : t.source}</h3>
       <ol>
         {sources.map((source, index) => (
           <li key={source.id}>
-            <span className={styles.number}>{formatNumber(index + 1, language)}</span>
+            {sources.length > 1 && (
+              <span className={styles.number}>{formatNumber(index + 1, language)}</span>
+            )}
             <div>
               <a
                 href={source.url}

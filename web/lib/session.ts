@@ -1,3 +1,4 @@
+import { isAuthError } from "@supabase/supabase-js";
 import { IS_MOCK } from "./config";
 import { supabase } from "./supabase";
 
@@ -46,6 +47,38 @@ export async function signUp(email: string, password: string): Promise<boolean> 
   });
   if (error) throw error;
   return data.session !== null;
+}
+
+export type AuthProblem =
+  | "wrongLogin"
+  | "notConfirmed"
+  | "accountExists"
+  | "weakPassword"
+  | "emailRefused"
+  | "tooMany"
+  | "signUpOff"
+  | "unavailable";
+
+// https://supabase.com/docs/guides/auth/debugging/error-codes
+const AUTH_PROBLEMS: Record<string, AuthProblem> = {
+  invalid_credentials: "wrongLogin",
+  email_not_confirmed: "notConfirmed",
+  user_already_exists: "accountExists",
+  email_exists: "accountExists",
+  weak_password: "weakPassword",
+  email_address_invalid: "emailRefused",
+  email_address_not_authorized: "emailRefused",
+  over_email_send_rate_limit: "tooMany",
+  over_request_rate_limit: "tooMany",
+  signup_disabled: "signUpOff",
+  email_provider_disabled: "signUpOff",
+};
+
+/** Why signIn or signUp failed. The full error goes to the browser console. */
+export function authProblem(error: unknown): AuthProblem {
+  console.error("Sign-in:", error);
+  const code = isAuthError(error) ? error.code : undefined;
+  return (code && AUTH_PROBLEMS[code]) || "unavailable";
 }
 
 export async function signOut() {

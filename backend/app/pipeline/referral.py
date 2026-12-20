@@ -34,6 +34,32 @@ FOLLOWUPS: dict[ProfileField, dict[AnswerLanguage, str]] = {
     },
 }
 
+# Why Faris does not answer, by the topic of the question. "unsure" is for
+# questions about AUBH without enough evidence. The Arabic is checked by a team
+# member, like the follow-up questions.
+REASONS: dict[str, dict[AnswerLanguage, str]] = {
+    "visa": {
+        "en": "Visa and residency rules depend on your own case, so I won’t guess.",
+        "ar": "تختلف قواعد التأشيرة والإقامة حسب حالتك، لذلك لن أخمّن.",
+    },
+    "legal": {
+        "en": "I can’t give legal advice, because a wrong answer could cause you problems.",
+        "ar": "لا أستطيع تقديم استشارة قانونية، لأن الإجابة الخاطئة قد تسبب لك مشكلة.",
+    },
+    "personal": {
+        "en": "This is better to talk about with a person than with an AI like me.",
+        "ar": "من الأفضل أن تتحدث عن هذا مع شخص، لا مع مساعد ذكاء اصطناعي مثلي.",
+    },
+    "out_of_scope": {
+        "en": "I can’t help with that one. I only know about AUBH and studying here.",
+        "ar": "لا أستطيع المساعدة في هذا السؤال. أعرف فقط ما يخص الجامعة والدراسة فيها.",
+    },
+    "unsure": {
+        "en": "I couldn’t find a clear answer in AUBH’s documents, and I won’t guess.",
+        "ar": "لم أجد إجابة واضحة في وثائق الجامعة، ولن أخمّن.",
+    },
+}
+
 ERROR_ANSWER: dict[AnswerLanguage, str] = {
     "en": "Sorry, something went wrong while answering. Please try again.",
     "ar": "عذرًا، حدث خطأ أثناء الإجابة. يرجى المحاولة مرة أخرى.",
@@ -46,11 +72,27 @@ def asked_fields(faris_messages: list[str]) -> set[ProfileField]:
     return {field for field, texts in FOLLOWUPS.items() if asked & set(texts.values())}
 
 
-def referral_sentence(office_en: str, office_ar: str, language: AnswerLanguage) -> str:
-    """The one-sentence answer of the referral path, in the question's language."""
-    if language == "ar":
-        return f"لهذا السؤال، يرجى التواصل مع: {office_ar}."
-    return f"For this question, please contact: {office_en}."
+def referral_sentence(reason: str, office: dict, language: AnswerLanguage) -> str:
+    """The answer of the referral path: why Faris does not answer, then who
+    can help, in the question's language."""
+    why = REASONS.get(reason, REASONS["unsure"])[language]
+    if reason == "out_of_scope":
+        who = (
+            "إن كان سؤالك عن الجامعة، يمكنك التواصل معها هنا."
+            if language == "ar"
+            else "If your question is about AUBH, you can contact them here."
+        )
+    elif office["name_en"] == MAIN_CONTACT:
+        who = (
+            "يمكن للجامعة توجيهك إلى الشخص المناسب."
+            if language == "ar"
+            else "AUBH can point you to the right person."
+        )
+    elif language == "ar":
+        who = f"يمكنك التواصل مع: **{office['name_ar']}**."
+    else:
+        who = f"Please contact: **{office['name_en']}**."
+    return f"{why}\n\n{who}"
 
 
 async def office(connection: AsyncConnection, office_id: UUID | None) -> dict:

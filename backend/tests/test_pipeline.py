@@ -12,6 +12,7 @@ from app.models.api import ChatRequest
 from app.pipeline import referral
 from app.pipeline.answer import Pipeline
 from app.pipeline.generator import NO_ANSWER
+from app.pipeline.replies import REPLIES
 from app.pipeline.understand import SessionDetails, Understanding
 from app.services.auth import User
 from app.services.db import Database
@@ -202,7 +203,7 @@ async def test_a_rag_answer_streams_checked_sentences(parts, db):
     final = events[-1][1]
     assert (
         final["path"] == "rag"
-        and final["answer"] == tokens == "You can pay online. [P1] Bank transfer also works. [P1]"
+        and final["answer"] == tokens == "You can pay online. [P1]\n\nBank transfer also works. [P1]"
     )
     assert [(s["ref"], s["title"]) for s in final["sources"]] == [("P1", "Methods of Payment")]
     [row] = await logs(db)
@@ -241,7 +242,52 @@ async def test_a_first_sentence_that_fails_is_an_ordinary_referral(parts):
     events = await ask(pipeline, PASSAGE_QUESTION)
     assert "token" not in [name for name, _ in events]
     final = events[-1][1]
-    assert final["path"] == "referral" and final["answer"].startswith("For this question, please contact")
+    assert final["path"] == "referral" and final["answer"].startswith(referral.REASONS["unsure"]["en"])
+
+
+async def test_a_list_keeps_its_lines_together(parts):
+    pipeline, _, generator = parts
+    generator.lines = [
+        "Pay in the **portal**. [P1]",
+        "- **Cash**: at the bank. [P1]",
+        "- **Card**: online. [P1]",
+        "Add your ID. [P1]",
+    ]
+    events = await ask(pipeline, PASSAGE_QUESTION)
+    final = events[-1][1]
+    assert final["path"] == "rag"
+    assert final["answer"] == (
+        "Pay in the **portal**. [P1]\n\n- **Cash**: at the bank. [P1]\n- **Card**: online. [P1]\n\nAdd your ID. [P1]"
+    )
+    assert final["answer"] == "".join(data["text"] for name, data in events if name == "token")
+
+
+async def test_a_line_that_only_introduces_a_list_is_left_out(parts, db):
+    pipeline, _, generator = parts
+    generator.lines = ["Pay online. [P1]", "You can also pay by:", "- Bank transfer. [P1]"]
+    final = (await ask(pipeline, PASSAGE_QUESTION))[-1][1]
+    assert final["path"] == "rag" and final["answer"] == "Pay online. [P1]\n\n- Bank transfer. [P1]"
+    assert not (await logs(db))[0]["citation_failed"]
+
+
+async def test_faris_answers_about_himself_without_searching(parts, db):
+    pipeline, understand, generator = parts
+    for topic, language in (("about_faris", "en"), ("greeting", "ar"), ("thanks", "en")):
+        understand.result = understood("Who is Faris?", topic=topic, language=language)
+        final = (await ask(pipeline, "Who is Faris?"))[-1][1]
+        assert final["path"] == "fact" and final["mascot_state"] == "answering"
+        assert final["answer"] == REPLIES[topic][language]
+        assert final["sources"] == [] and final["headline"] is None and final["referral"] is None
+    assert generator.calls == 0
+    assert all(row["fact_id"] is None and row["path"] == "fact" for row in await logs(db))
+
+
+async def test_a_referral_says_why(parts):
+    pipeline, understand, _ = parts
+    for topic in ("visa", "legal", "personal", "out_of_scope"):
+        understand.result = understood("A question", topic=topic)
+        final = (await ask(pipeline, "A question"))[-1][1]
+        assert final["path"] == "referral" and final["answer"].startswith(referral.REASONS[topic]["en"])
 
 
 async def test_no_answer_becomes_a_referral(parts):

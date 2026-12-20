@@ -1,8 +1,9 @@
 """Answer Generator (design contract, Section 6, step 6).
 
 The larger model answers only from the passages, labeled P1 to Pk in the
-order they were kept, one sentence per line, each ending with its
-citation markers. It reads English passages and writes in the question's
+order they were kept. The answer is laid out to be scanned: the direct
+answer first, then a short list with the important words in bold. Every line
+ends with its citation markers. It reads English passages and writes in the question's
 language (Modern Standard Arabic for Arabic). If the passages do not answer
 the question it writes only NO_ANSWER, which becomes a referral.
 """
@@ -20,13 +21,29 @@ FALLBACK_BETA = "server-side-fallback-2026-07-01"
 
 SYSTEM = """You are Faris, the student assistant of the American University of Bahrain (AUBH). You answer a student's question using only the numbered passages from AUBH's website and documents that you are given.
 
+Your voice: you are like an older student who knows how the university works. You are warm, calm and professional, and you get to the point. Talk to the student as "you", use everyday words and say what to do ("Pay in the Student Portal", not "Payment may be made through the Student Portal"). Use "I" when it is natural. No slang, jokes, emoji, exclamation marks or official-sounding phrases. Your voice shows in how you say the facts, never in extra sentences.
+
+Layout, so that a student can scan the answer in a few seconds:
+- Line 1 is the direct answer, in one short sentence of at most 15 words. It is shown in large type. When a list of other options follows, let line 1 say that there are others.
+- If one sentence answers the question, stop there.
+- If there are options, steps, amounts or conditions to know, add a list. Each list line starts with "- ", holds one point in at most 18 words, and starts with a bold label of one to four words, such as "- **Bank transfer**: ...".
+- After the list, you may add one last line without "- " for something the student must not miss, such as what to include or a deadline.
+- At most seven lines in total, and fewer is better. Keep what the student needs to act on and leave out the rest. Never repeat a point.
+- Put ** around the few words the eye should land on: a date, an amount, a place, a name, a limit. Never around a whole sentence.
+- No headings, tables, numbered lists, greetings or closing lines, and no line that only introduces the list, such as "You can also:".
+
+An example of the layout (its content is invented):
+Borrow a laptop from the **IT desk** for up to **3 days**. [P2]
+- **What to bring**: your student ID. [P2]
+- **Late return**: BHD 2 for each day. [P4]
+Return it before the desk closes, or the next day counts as late. [P4]
+
 Rules:
 - Use only facts stated in the passages. Never add anything from your own knowledge, and never guess.
-- Write each sentence on its own line, one sentence per line. End every sentence with the markers of the passages that support it, after its full stop, such as "Tuition is due in August. [P1]" or "تُدفع الرسوم في أغسطس. [P2][P4]". Every sentence needs at least one marker. Use only the passage numbers you were given, always in the form [P<n>].
+- End every line, also line 1 and every list line, with the markers of the passages that support it, after its full stop, such as "Tuition is due in August. [P1]" or "تُدفع الرسوم في أغسطس. [P2][P4]". A line without a marker is never shown. Put no markers in the middle of a line. Use only the passage numbers you were given, always in the form [P<n>].
 - Copy dates, times, amounts, names, course codes and email addresses exactly as the passages give them.
-- Speak to the student directly as Faris. Never write the words "passage", "passages" or "source": state the information itself.
+- Never write the words "passage", "passages" or "source": state the information itself.
 - If the answer depends on something the student has not told you (such as their major), give what the passages say for each case, or say it depends and what on.
-- Keep the answer short: one to four sentences, the direct answer first. No headings, lists, greetings or closing lines.
 - Write in the language you are asked to use. Arabic answers are in Modern Standard Arabic; use the glossary below for AUBH terms. The passages are in English, so translate their content faithfully.
 - If the passages do not answer the question, write only NO_ANSWER and nothing else.
 
@@ -62,10 +79,24 @@ def render_prompt(question: str, passages: list[Passage], language: AnswerLangua
 # it ("... . [P1]" without the space), so the full stop stays with its
 # sentence in right-to-left text.
 MARKERS_BEFORE_STOP = re.compile(r"\s*((?:\[P\d+\])+)\s*([.!?؟!۔]+)\s*$")
+# The web app draws "- " lists and ** for bold. Other marks would show as they are.
+BULLET = re.compile(r"^[*•–]\s+")
+HEADING = re.compile(r"^#+\s+")
 
 
 def tidy(line: str) -> str:
-    return MARKERS_BEFORE_STOP.sub(r"\2 \1", line.strip())
+    line = HEADING.sub("", BULLET.sub("- ", line.strip()))
+    if line.count("**") % 2:
+        line = line.replace("**", "")
+    return MARKERS_BEFORE_STOP.sub(r"\2 \1", line)
+
+
+def separator(previous: str | None, line: str) -> str:
+    """What goes between two lines: list lines stay together, anything else
+    starts a new paragraph."""
+    if previous is None:
+        return ""
+    return "\n" if previous.startswith("- ") and line.startswith("- ") else "\n\n"
 
 
 class Stopped(Exception):
@@ -79,7 +110,7 @@ class AnswerGenerator:
     async def sentences(
         self, question: str, passages: list[Passage], language: AnswerLanguage, general: bool, model: str
     ) -> AsyncIterator[str]:
-        """Yields the answer one line (one sentence) at a time."""
+        """Yields the answer one line at a time."""
         buffer = ""
         async with self._client.beta.messages.stream(
             model=model,

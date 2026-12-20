@@ -107,6 +107,16 @@ test.describe("answers", () => {
     await expect(page.getByRole("link", { name: "Undergraduate Academic Calendar" })).toBeFocused();
   });
 
+  test("Faris says who he is, without a source or an office", async ({ page }) => {
+    await openChat(page);
+    await ask(page, "who is faris");
+    await expect(page.getByText("I’m Faris, the AI assistant for AUBH students.")).toBeVisible();
+    await expect(page.getByRole("listitem").filter({ hasText: "Money: tuition and ways to pay" })).toBeVisible();
+    await expect(page.getByRole("log")).not.toContainText("*");
+    await expect(page.getByRole("link", { name: "Open a helpdesk request" })).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: /^Source/ })).toHaveCount(0);
+  });
+
   test("a follow-up question can be answered with one tap", async ({ page }) => {
     await openChat(page);
     await ask(page, "How many credits do I need to graduate?");
@@ -189,6 +199,58 @@ test.describe("design contract, Section 5", () => {
     await ask(page, "When is the library open?");
     await expect(page.getByText("The library is open every day.")).toBeVisible();
     await expect(page.getByRole("log").getByRole("heading", { level: 2 })).toHaveCount(0);
+  });
+
+  test("a list answer is laid out to be scanned, with bold words and no marks", async ({ page }) => {
+    const answer =
+      "Pay in the **Student Portal**. [P1]\n\n- **Cash**: at the bank. [P1]\n- **Card**: on campus. [P2]\n\nInclude your **student ID**. [P1]";
+    await serve(page, [
+      { event: "meta", data: { path: "rag" } },
+      { event: "token", data: { text: "Pay in the **Student Portal**. [P1]" } },
+      { event: "token", data: { text: "\n\n- **Cash**: at the bank. [P1]" } },
+      { event: "token", data: { text: "\n- **Card**: on campus. [P2]" } },
+      { event: "token", data: { text: "\n\nInclude your **student ID**. [P1]" } },
+      final({
+        answer,
+        sources: [
+          { ...passage("P1", "Student Handbook") },
+          { ...passage("P2", "Student Handbook") },
+        ],
+      }),
+    ]);
+    await openChat(page);
+    await ask(page, "How do I pay?");
+    const log = page.getByRole("log");
+    await expect(page.getByRole("button", { name: "Copy" })).toBeVisible();
+    await expect(log.getByRole("listitem").filter({ hasText: "Cash: at the bank." })).toBeVisible();
+    await expect(log.locator("strong")).toHaveText(["Student Portal", "Cash", "Card", "student ID"]);
+    await expect(log).not.toContainText("*");
+    await expect(log).not.toContainText("[P");
+    // Both passages are from one document: it is listed once, and its number is not repeated.
+    await expect(page.getByRole("link", { name: "Student Handbook" })).toHaveCount(1);
+    await expect(page.getByRole("button", { name: /^Source/ })).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Source", exact: true })).toBeVisible();
+  });
+
+  test("passages of one document share a number", async ({ page }) => {
+    const answer = "One. [P1][P3]\n\nTwo. [P2]\n\nThree. [P3]";
+    await serve(page, [
+      { event: "meta", data: { path: "rag" } },
+      { event: "token", data: { text: answer } },
+      final({
+        answer,
+        sources: [
+          passage("P1", "Student Handbook"),
+          { ...passage("P3", "Student Handbook") },
+          passage("P2", "Methods of Payment"),
+        ],
+      }),
+    ]);
+    await openChat(page);
+    await ask(page, "Three passages");
+    await expect(page.getByRole("button", { name: "Source 1" })).toHaveCount(2);
+    await expect(page.getByRole("button", { name: "Source 2" })).toHaveCount(1);
+    await expect(page.getByRole("button", { name: "Source 3" })).toHaveCount(0);
   });
 
   test("markers keep the prompt numbers but are shown as 1, 2", async ({ page }) => {
@@ -358,6 +420,31 @@ test.describe("voice", () => {
     const body = (await sent).postDataJSON();
     expect(body.language).toBe("ar");
     expect(body.text).not.toContain("[");
+  });
+
+  test("without a speech provider the browser reads, and the server is asked only once", async ({ page }) => {
+    let asked = 0;
+    await page.route("**/api/v1/speech/**", (route) => {
+      if (route.request().url().endsWith("/synthesize")) asked++;
+      return route.fulfill({ status: 503, json: { detail: "No speech provider is set up" } });
+    });
+    await page.addInitScript(() => {
+      window.speechSynthesis.getVoices = () => [];
+    });
+    await openChat(page);
+    await ask(page, "who is faris");
+    for (let count = 0; count < 2; count++) {
+      await page.getByRole("button", { name: "Listen" }).click();
+      await expect(page.getByRole("button", { name: "Loading…" })).toBeVisible();
+      await expect(page.getByRole("button", { name: "Listen" })).toBeVisible();
+      await expect(page.getByRole("status").filter({ hasText: "Voice is not available" })).toBeVisible();
+    }
+    expect(asked).toBe(1);
+
+    await page.getByRole("button", { name: "Talk to Faris" }).click();
+    await page.waitForTimeout(1200);
+    await page.getByRole("button", { name: "Finish" }).click();
+    await expect(page.getByRole("status").filter({ hasText: "The microphone is not set up yet" })).toBeVisible();
   });
 });
 

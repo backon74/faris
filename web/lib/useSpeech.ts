@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { UiLanguage } from "@shared/api";
-import { synthesize } from "./api";
+import { ApiError, synthesize } from "./api";
 
 interface SpeechOptions {
   /** Called while Faris speaks with the loudness of the voice, 0 to 1. */
@@ -17,6 +17,9 @@ export interface Speech {
   toggle: (id: string, text: string, language: UiLanguage) => void;
   stop: () => void;
 }
+
+/** True after the server said that no speech provider is set up (503). Asking again would not help. */
+let noProvider = false;
 
 /** Reads one answer aloud at a time. */
 export function useSpeech(options: SpeechOptions): Speech {
@@ -48,10 +51,13 @@ export function useSpeech(options: SpeechOptions): Speech {
     // Resuming the audio must happen inside the click, before any waiting.
     const audio = new AudioContext();
     try {
-      const recording = await synthesize({ text, language }, signal).catch((error) => {
-        if (signal.aborted) throw error;
-        return null;
-      });
+      const recording = noProvider
+        ? null
+        : await synthesize({ text, language }, signal).catch((error) => {
+            if (signal.aborted) throw error;
+            noProvider = error instanceof ApiError && error.status === 503;
+            return null;
+          });
       if (recording) await play(audio, recording, signal, started, level);
       else await speakInBrowser(text, language, signal, started, level);
     } catch {

@@ -3,7 +3,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { rateAnswer } from "@/lib/api";
-import { displayLanguage, plainText } from "@/lib/format";
+import { displayLanguage, groupSources, plainText, spokenText } from "@/lib/format";
 import type { Speech } from "@/lib/useSpeech";
 import type { ChatFinal, RatingRequest } from "@shared/api";
 import styles from "./AnswerActions.module.css";
@@ -28,7 +28,7 @@ export function AnswerActions({
   const speaking = speech.id === turnId;
 
   async function copy() {
-    const sources = final.sources.map(({ title, url }) => `${title}: ${url}`);
+    const sources = groupSources(final.sources).documents.map(({ title, url }) => `${title}: ${url}`);
     try {
       await navigator.clipboard.writeText([plainText(text), ...sources].join("\n"));
       setCopied(true);
@@ -54,7 +54,7 @@ export function AnswerActions({
       <Button
         aria-pressed={speaking}
         onClick={() =>
-          speech.toggle(turnId, plainText(text).replace(/\n+/g, ". "), displayLanguage(final.language, text))
+          speech.toggle(turnId, spokenText(text), displayLanguage(final.language, text))
         }
       >
         <Icon name={speaking ? "stop" : "listen"} />

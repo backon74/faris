@@ -75,6 +75,25 @@
   padding-inline-start: 22px;
 }
 
+/* The direct answer, read at a glance. */
+.text .lead {
+  font-size: 26px;
+  font-weight: 350;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.card[dir="rtl"] .lead {
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.text strong {
+  font-weight: 650;
+  color: #fff;
+}
+
 .text li::marker {
   color: var(--text-soft);
 }
@@ -280,6 +299,10 @@
 
   .text h2 {
     font-size: 24px;
+  }
+
+  .text .lead {
+    font-size: 22px;
   }
 }
 

@@ -119,11 +119,19 @@
     "guest": "Continue as a guest",
     "emailError": "Enter your email address, for example name@aubh.edu.bh.",
     "passwordError": "Enter your password.",
-    "failed": "We could not sign you in. Check your email and password, then try again.",
     "create": "Create an account",
     "checkEmail": "Check your email and open the link to confirm your account. Then sign in here.",
-    "createFailed": "We could not create your account. Use a password of at least 6 characters, or sign in if you already have an account.",
-    "demo": "This is a prototype without real accounts. Type any email and password, but not your real AUBH password."
+    "demo": "This is a prototype without real accounts. Type any email and password, but not your real AUBH password.",
+    "problems": {
+      "wrongLogin": "The email or password is not right. Try again, or create an account if you are new.",
+      "notConfirmed": "Confirm your email first. Open the link we sent you, then sign in here.",
+      "accountExists": "There is already an account with this email. Sign in instead.",
+      "weakPassword": "Use a longer password, with at least 6 characters.",
+      "emailRefused": "This email address was not accepted. Check it, or use another one.",
+      "tooMany": "Too many tries in a short time. Wait a few minutes, then try again.",
+      "signUpOff": "New accounts are closed right now. You can keep using Faris as a guest.",
+      "unavailable": "Sign-in is not working right now. This is not about your email or password. You can keep using Faris as a guest."
+    }
   },
   "profile": {
     "title": "My profile",
@@ -211,7 +219,8 @@
     "signedIn": "You are signed in",
     "signedOut": "You are signed out",
     "copied": "Question copied",
-    "chatFailed": "This chat could not be opened. Try again."
+    "chatFailed": "This chat could not be opened. Try again.",
+    "micOff": "The microphone is not set up yet. Please type your question."
   },
   "sources": {
     "english_source": "English source"
