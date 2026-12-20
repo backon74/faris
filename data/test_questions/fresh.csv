@@ -1,0 +1,41 @@
+id,split,type,group,history,question,question_en,topic,programs,needs_major,term_code,expected_path,expected_fact,evidence,expected_answer
+f1,fresh,en,requirements,,Which classes are compulsory for Industrial Engineering students?,Which classes are compulsory for Industrial Engineering students?,university,industrial_engineering,,,rag,,all:NDSE 301 & NDSE 404 & NDSE 423 & ENGR 342,Core and major requirements
+f2,fresh,en,requirements,,How many major credits are in Computer Engineering?,How many major credits are in Computer Engineering?,university,computer_engineering,,,rag,,Major requirements & Computer Engineering & 124 credits,The major requirements figure of the catalog
+f3,fresh,en,requirements,,Do I need to take Arabic if I study Cybersecurity?,Do I need to take Arabic if I study Cybersecurity?,university,cybersecurity,,,rag,,ARHG 104 & Cybersecurity,"Yes, ARHG 104 or ARHG 101"
+f4,fresh,en,requirements,,Is an internship mandatory in Civil Engineering?,Is an internship mandatory in Civil Engineering?,university,civil_engineering,,,rag,,CIVL 406 & Civil Engineering|internship requirements & Civil Engineering,"Yes, CIVL 406"
+f5,fresh,en,requirements,,total credits for multimedia design,total credits for multimedia design,university,multimedia_design,,,rag,,Multimedia Design & 125 credits,125
+f6,fresh,en,electives,,Can I choose an AI elective as a Finance student?,Can I choose an AI elective as a Finance student?,university,finance,,,rag,,BUSN 410 & Artificial Intelligence for Business,"Yes, BUSN 410 (and FINC 410)"
+f7,fresh,en,electives,,What are the elective options in Data Science and AI?,What are the elective options in Data Science and AI?,university,data_science_ai,,,rag,,Major electives & Data Science,The electives of the program
+f8,fresh,en,electives,,how many electives do i take in civil engineering,how many electives do i take in civil engineering,university,civil_engineering,,,rag,,Major electives & Civil Engineering & Professional electives,9 major and the professional elective credits
+f9,fresh,en,electives,,Which arts and humanities courses can I pick in Management?,Which arts and humanities courses can I pick in Management?,university,management,,,rag,,PHIL 101 & HUMS 101 & MUSC 101,The arts and humanities list
+f10,fresh,en,prerequisites,,What should I finish before MECH 453?,What should I finish before MECH 453?,university,,,,rag,,MECH 453 & MECH 451,MECH 451 Fluid Mechanics
+f11,fresh,en,prerequisites,,Does Intermediate Accounting have a prerequisite?,Does Intermediate Accounting have a prerequisite?,university,,,,rag,,ACCT 311 & ACCT 201,ACCT 201
+f12,fresh,en,prerequisites,,What does MATH 203 unlock?,What does MATH 203 unlock?,university,,,,rag,,MATH 203 & COSC 312 & COSC 248,"COSC 248, COSC 312 and others"
+f13,fresh,en,prerequisites,,I passed COSC 101. Which programming course comes next?,I passed COSC 101. Which programming course comes next?,university,,,,rag,,COSC 102 & COSC 101,COSC 102
+f14,fresh,en,plan,,What is in semester 4 of the Software Engineering plan?,What is in semester 4 of the Software Engineering plan?,university,software_engineering,,,rag,,Software Engineering & Semester 4,Semester 4
+f15,fresh,en,plan,,What will I study in my last year of Accounting Technology?,What will I study in my last year of Accounting Technology?,university,accounting_technology,,,rag,,Accounting Technology & fourth year & ACCT 499,Semesters 7 and 8
+f16,fresh,en,courses,,Tell me about DSGN 323,Tell me about DSGN 323,university,,,,rag,,DSGN 323 & animation,2D Animation and Motion Graphics
+f17,fresh,en,courses,,Is there a course on cryptography?,Is there a course on cryptography?,university,,,,rag,,CYBR 470 & Cryptography,CYBR 470
+f18,fresh,en,courses,,Which majors take Operating Systems?,Which majors take Operating Systems?,university,,,,rag,,COSC 372 & Required in,The programs that require COSC 372
+f19,fresh,en,compare,,Should I pick Cybersecurity or Computer Engineering? What is different?,Should I pick Cybersecurity or Computer Engineering? What is different?,university,cybersecurity|computer_engineering,,,rag,,all:BSc in Cybersecurity & BSc in Computer Engineering & 130 credits & 124 credits,130 and 124 credits and the different courses
+f20,fresh,en,careers,,Where do civil engineers from AUBH work?,Where do civil engineers from AUBH work?,university,civil_engineering,,,rag,,Structural Engineer & Transportation Engineer,The careers of the program page
+f21,fresh,en,admissions,,"I studied A levels, what do I need?","I studied A levels, what do I need?",university,,,,rag,,two A-Level,"Two A-Level subjects with an average of C, 13 years of school"
+f22,fresh,en,admissions,,Is the Duolingo test accepted?,Is the Duolingo test accepted?,university,,,,rag,,Duolingo & 105,"Yes, 105"
+f23,fresh,en,admissions,,How do I transfer my credits to AUBH?,How do I transfer my credits to AUBH?,university,,,,rag,,transfer & transcripts & course descriptions|Transfer credit & equivalen,"Transcripts and course descriptions, C or better"
+f24,fresh,en,scholarships,,Is there a scholarship for international students?,Is there a scholarship for international students?,university,,,,rag,,Global Scholarship & 15%|President & 25%,"Global 15%, President 25%"
+f25,fresh,en,scholarships,,What documents do I need for the full scholarship?,What documents do I need for the full scholarship?,university,,,,rag,,Personal statement & Portfolio of achievement,"Transcript, English test, statement, portfolio"
+f26,fresh,en,money,,What are the installment dates this fall?,What are the installment dates this fall?,university,,,,rag,,30-10-2026,"30 September, 30 October, 30 November (and 30 December)"
+f27,fresh,en,money,,How much is the late registration fee?,How much is the late registration fee?,university,,,,rag,,Late Registration Fee & 50,BHD 50
+f28,fresh,en,money,,How much do I pay per semester for Digital Marketing?,How much do I pay per semester for Digital Marketing?,university,digital_marketing,,,rag,,"BHD 3,400","BHD 3,400"
+f29,fresh,en,rules,,What is the lowest GPA to stay in good standing?,What is the lowest GPA to stay in good standing?,university,,,,rag,,GPA of at least 2.0|2.0 & good academic standing,2.0
+f30,fresh,en,rules,,How long can I take to finish my degree?,How long can I take to finish my degree?,university,,,,rag,,eight years|8 years,8 years
+f31,fresh,en,rules,,What is an incomplete grade?,What is an incomplete grade?,university,,,,rag,,I & unable to complete,The grade I
+f32,fresh,en,rules,,Can I appeal a grade?,Can I appeal a grade?,university,,,,rag,,grade & appeal,"Yes, the grade appeal procedure"
+f33,fresh,en,services,,Can I get help with special needs?,Can I get help with special needs?,university,,,,rag,,special needs & accommodations|special circumstances,"Yes, Counseling Center and special circumstances"
+f34,fresh,en,services,,How do I download an enrollment letter?,How do I download an enrollment letter?,university,,,,rag,,Enrollment Letter (English),"Student Portal, Reports"
+f35,fresh,en,services,,Who do I call in an emergency on campus?,Who do I call in an emergency on campus?,university,,,,rag,,77997034|7799 7034,Security +973 77997034
+f36,fresh,ar,requirements,,كم عدد الساعات المطلوبة للتخرج من الهندسة الميكانيكية؟,How many credits are required to graduate from Mechanical Engineering?,university,mechanical_engineering,,,rag,,132 credits & Mechanical,132
+f37,fresh,ar,scholarships,,هل توجد منح للطلبة الدوليين؟,Are there scholarships for international students?,university,,,,rag,,Global Scholarship & 15%|President & 25%,Yes
+f38,fresh,gulf,prerequisites,,شنو لازم آخذ قبل COSC 372؟,What do I need to take before COSC 372?,university,,,,rag,,COSC 372 & CMPE 271,CMPE 271
+f39,fresh,gulf,services,,وين أقدر أشوف جدولي؟,Where can I see my schedule?,university,,,,rag,,Click on Timetable,"Student Portal, Timetable"
+f40,fresh,mixed,plan,,شنو المواد مال second year في الـ management؟,What are the second year courses in Management?,university,management,,,rag,,Management & second year & Semester 3,Semesters 3 and 4

@@ -35,3 +35,6 @@ Thumbs.db
 
 # Source pages saved by backend/scripts/collect.py (AUBH text; rebuilt, not committed)
 data/sources/pages/
+
+# Answers saved by backend/scripts/poc.py
+data/test_questions/results*.csv

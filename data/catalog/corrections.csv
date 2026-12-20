@@ -1,0 +1,11 @@
+major,part,group,code,field,note,reason
+multimedia_design,general,National requirements,*,prerequisites,"The catalog prints prerequisites next to these general education courses that belong to other courses (for example MGMT 101 for ENGL 101), so check them with your academic advisor.","Page 74 of the 2026-2027 catalog: the column does not match the other 12 programs"
+multimedia_design,,English requirements,*,prerequisites,,Same
+multimedia_design,,Mathematics requirements,*,prerequisites,,Same
+multimedia_design,,ICT requirements,*,prerequisites,,Same
+multimedia_design,,Lifelong learning requirements,*,prerequisites,,Same
+multimedia_design,,Mathematics list,*,prerequisites,,Same
+multimedia_design,,Arts and humanities list,*,prerequisites,,Same
+multimedia_design,,Natural sciences list,*,prerequisites,,Same
+multimedia_design,,Social and behavioral sciences list,*,prerequisites,,Same
+multimedia_design,plan-1,,,,"The catalog's plan for this year is not complete: MATH 115 is printed in semester 2 without its 3 credits, and COSC 101 is not placed, so check this year with your academic advisor.","Page 76: the semesters add up to 119 of 125 credits"

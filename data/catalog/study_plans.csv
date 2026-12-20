@@ -1,0 +1,691 @@
+major,track,year,semester,code,title,credits,page
+finance,standard,1,1,ENGL 101,Composition I,3,4
+finance,standard,1,1,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non-Arabic Speakers,3,4
+finance,standard,1,1,MATH XXX,Math Requirement*,3,4
+finance,standard,1,1,UNSS 101,University Success,1,4
+finance,standard,1,1,XXXX,Arts and Humanities Requirements,3,4
+finance,standard,1,1,XXXX,Free General Education Elective l,3,4
+finance,standard,1,2,ENGL 102,Composition II,3,4
+finance,standard,1,2,ARHG 106,Modern History of Bahrain,2,4
+finance,standard,1,2,ARHG 107,Human Rights,2,4
+finance,standard,1,2,COSC 101,Introduction to Computing,3,4
+finance,standard,1,2,XXXX,Natural Science Requirement,3,4
+finance,standard,1,2,XXXX,Natural Science Lab Requirement,1,4
+finance,standard,1,2,MATH 115,Introduction to Probability and Statistics,3,4
+finance,standard,2,3,ACCT 201,Introduction to Financial Accounting,3,4
+finance,standard,2,3,BUSN 101,Introduction to Business,3,4
+finance,standard,2,3,ECON 201,Principles of Microeconomics,3,4
+finance,standard,2,3,MGMT 101,Principles of Management,3,4
+finance,standard,2,3,MRKG 101,Principles of Marketing,3,4
+finance,standard,2,4,FINC 201,Essentials of Financial Analysis,3,4
+finance,standard,2,4,ACCT 202,Introduction to Managerial Accounting,3,4
+finance,standard,2,4,MSYS 201,Principles of Management Information Systems,3,4
+finance,standard,2,4,XXXX,Free General Education Elective ll,2,4
+finance,standard,2,4,ENGL 205,Business Communication,3,4
+finance,standard,2,4,ECON 202,Principles of Macroeconomics,3,4
+finance,standard,3,5,FINC 221,Banking,3,4
+finance,standard,3,5,MGMT 205,Organizational Behavior,3,4
+finance,standard,3,5,FINC 231,Managerial Finance,3,4
+finance,standard,3,5,ACCT 311,Intermediate Accounting,3,4
+finance,standard,3,5,XXXX,Professional Elective l,3,4
+finance,standard,3,6,BUSN 301,Business Law,3,4
+finance,standard,3,6,MGMT 350,Business Ethics If CBM Studen,3,4
+finance,standard,3,6,FINC 312,International Finance,3,4
+finance,standard,3,6,FINC 411,Investments and Portfolio Management,3,4
+finance,standard,3,6,XXXX,Professional Elective ll,3,4
+finance,standard,3,Summer,FINC 480,Finance Internship,3,4
+finance,standard,4,7,FINC 311,Corporate Finance,3,4
+finance,standard,4,7,BUSN 401,Business Research Methods,3,4
+finance,standard,4,7,MGMT 410,Business Policy and Strategic If CBM Student: Management,3,4
+finance,standard,4,7,FINC 421,Alternative Investments,3,4
+finance,standard,4,7,XXXX,Major Elective l,3,4
+finance,standard,4,8,XXXX,Major Elective ll,3,4
+finance,standard,4,8,XXXX,Major Elective lll,3,4
+finance,standard,4,8,FINC 499,"401, Passing 75 Credits Capstone Project",6,4
+management,standard,1,1,ENGL 101,Composition I,3,4
+management,standard,1,1,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non- Arabic Speakers,3,4
+management,standard,1,1,MATH XXX,Math Requirement*,3,4
+management,standard,1,1,UNSS 101,University Success,1,4
+management,standard,1,1,XXXX,Arts and Humanities Requirements,3,4
+management,standard,1,1,XXXX,Free General Education Elective l,3,4
+management,standard,1,2,ENGL 102,Composition II,3,4
+management,standard,1,2,ARHG 106,Modern History of Bahrain,2,4
+management,standard,1,2,ARHG 107,Human Rights,2,4
+management,standard,1,2,COSC 101,Introduction to Computing,3,4
+management,standard,1,2,XXXX,Natural Science Requirement,3,4
+management,standard,1,2,XXXX,Natural Science Lab Requirement,1,4
+management,standard,1,2,MATH 115,Introduction to Probability and Statistics,3,4
+management,standard,2,3,ACCT 101,Introduction to Financial Accounting,3,4
+management,standard,2,3,BUSN 101,Introduction to Business,3,4
+management,standard,2,3,ECON 101,Principles of Microeconomics,3,4
+management,standard,2,3,MGMT 101,Principles of Management,3,4
+management,standard,2,3,MRKG 101,Principles of Marketing,3,4
+management,standard,2,4,ECON 102,Principles of Macroeconomics,3,4
+management,standard,2,4,ACCT 102,Introduction to Managerial Accounting,3,4
+management,standard,2,4,MSYS 101,Principles of Management Information Systems,3,4
+management,standard,2,4,XXXX,Free General Education Elective,2,4
+management,standard,2,4,ENGL 205,Business Communication,3,4
+management,standard,3,5,FINC 101,Essentials of Financial Analysis,3,4
+management,standard,3,5,MGMT 302,Managing Human Resources,3,4
+management,standard,3,5,MGMT 205,Organizational Behavior,3,4
+management,standard,3,5,MGMT 303,Management and Leadership Development,3,4
+management,standard,3,5,XXXX,Professional Elective l,3,4
+management,standard,3,5,XXXX,Major Elective l,3,4
+management,standard,3,6,BUSN 301,Business Law,3,4
+management,standard,3,6,MGMT 350,Business Ethics,3,4
+management,standard,3,6,MGMT 301,Operations Management,3,4
+management,standard,3,6,MGMT 305,International Business,3,4
+management,standard,3,6,XXXX,Professional Elective ll,3,4
+management,standard,3,Summer,MGMT 401,Internship,3,4
+management,standard,4,7,BUSN 401,Business Research Methods,3,4
+management,standard,4,7,MGMT 410,Business Policy and Strategic Management,3,4
+management,standard,4,7,MGMT 306,Cross-Cultural Management,3,4
+management,standard,4,7,MGMT 380,Project Management,3,4
+management,standard,4,7,XXXX,Professional Elective llI,3,4
+management,standard,4,8,XXXX,Major Elective ll,3,4
+management,standard,4,8,XXXX,Major Elective lll,3,4
+management,standard,4,8,BUSN 402,"Case study, project or dissertation",6,4
+digital_marketing,standard,1,1,ENGL 101,Composition I,3,4
+digital_marketing,standard,1,1,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non-Arabic Speakers,3,4
+digital_marketing,standard,1,1,MATH XXX,Math Requirement*,3,4
+digital_marketing,standard,1,1,UNSS 101,University Success,1,4
+digital_marketing,standard,1,1,XXXX,Arts and Humanities Requirements,3,4
+digital_marketing,standard,1,1,XXXX,Free General Education Elective l,3,4
+digital_marketing,standard,1,2,ENGL 102,Composition II,3,4
+digital_marketing,standard,1,2,ARHG 106,Modern History of Bahrain,2,4
+digital_marketing,standard,1,2,ARHG 107,Human Rights,2,4
+digital_marketing,standard,1,2,COSC 101,Introduction to Computing,3,4
+digital_marketing,standard,1,2,XXXX,Natural Science Requirement,3,4
+digital_marketing,standard,1,2,XXXX,Natural Science Lab Requirement,1,4
+digital_marketing,standard,1,2,MATH 115,Introduction to Probability and Statistics,3,4
+digital_marketing,standard,2,3,ACCT 201,Introduction to Financial Accounting,3,4
+digital_marketing,standard,2,3,BUSN 101,Introduction to Business,3,4
+digital_marketing,standard,2,3,ECON 201,Principles of Microeconomics,3,4
+digital_marketing,standard,2,3,MGMT 101,Principles of Management,3,4
+digital_marketing,standard,2,3,MRKG 101,Principles of Marketing,3,4
+digital_marketing,standard,2,4,ACCT 202,Introduction to Managerial Accounting,3,4
+digital_marketing,standard,2,4,ECON 202,Principles of Macroeconomics,3,4
+digital_marketing,standard,2,4,MSYS 201,Principles of Management Information Systems,3,4
+digital_marketing,standard,2,4,XXXX,Free General Education Elective ll,2,4
+digital_marketing,standard,2,4,ENGL 205,Business Communication,3,4
+digital_marketing,standard,3,5,FINC 201,Essentials of Financial Analysis,3,4
+digital_marketing,standard,3,5,MGMT 205,Organizational Behavior,3,4
+digital_marketing,standard,3,5,DSGN 141,Computer Culture I,3,4
+digital_marketing,standard,3,5,MRKG 201,Consumer Behavior,3,4
+digital_marketing,standard,3,5,MRKG 202,Online Marketing Channels,3,4
+digital_marketing,standard,3,5,XXXX,Major Elective l,3,4
+digital_marketing,standard,3,6,BUSN 301,Business Law,3,4
+digital_marketing,standard,3,6,MGMT 350,Business Ethics,3,4
+digital_marketing,standard,3,6,MRKG 302,Marketing Strategy and Planning in a Digital World,3,4
+digital_marketing,standard,3,6,MRKG 421,Data Analytics and Visualization,3,4
+digital_marketing,standard,3,6,XXXX,Professional Elective l,3,4
+digital_marketing,standard,3,Summer,MRKG 480,Marketing Internship,3,4
+digital_marketing,standard,4,7,MGMT 410,Business Policy and Strategic Management,3,4
+digital_marketing,standard,4,7,MRKG 401,Principles of Marketing Research,3,4
+digital_marketing,standard,4,7,MGMT 430,Project Management,3,4
+digital_marketing,standard,4,7,XXXX,Major Elective ll,3,4
+digital_marketing,standard,4,7,XXXX,Major Elective lll,3,4
+digital_marketing,standard,4,8,MRKG 431,Contemporary Issues in Social Media Campaigns,3,4
+digital_marketing,standard,4,8,XXXX,Professional Elective ll,3,4
+digital_marketing,standard,4,8,MRKG 499,Capstone Project,6,4
+civil_engineering,standard,1,1,ENGL 101,Composition I,3,5
+civil_engineering,standard,1,1,UNSS 101,University Success,1,5
+civil_engineering,standard,1,1,COSC 101,Introduction to Computing,3,5
+civil_engineering,standard,1,1,MATH 153,Calculus I,4,5
+civil_engineering,standard,1,1,CHEM 101,Introductory Chemistry,3,5
+civil_engineering,standard,1,1,CHEM 101L,Introductory Chemistry Laboratory,1,5
+civil_engineering,standard,1,2,ENGL 102,Composition II,3,5
+civil_engineering,standard,1,2,ARHG 106,Modern History of Bahrain,2,5
+civil_engineering,standard,1,2,MATH 154,Calculus II,4,5
+civil_engineering,standard,1,2,PHYS 101,Principles of Physics I,3,5
+civil_engineering,standard,1,2,PHYS 101L,Principles of Physics I Laboratory,1,5
+civil_engineering,standard,1,2,XXXX,Arts and Humanities Requirements,3,5
+civil_engineering,standard,1,2,ENGR 100,Introduction to Engineering,1,5
+civil_engineering,standard,2,3,CIVL 200,Engineering Mechanics - Statics,3,5
+civil_engineering,standard,2,3,PHYS 102,Principles of Physics II,3,5
+civil_engineering,standard,2,3,PHYS 102L,Principles of Physics II Laboratory,1,5
+civil_engineering,standard,2,3,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non-Arabic Speakers,3,5
+civil_engineering,standard,2,3,MATH 252,Calculus III,4,5
+civil_engineering,standard,2,3,ENGR 105,Programming for Engineers,2,5
+civil_engineering,standard,2,4,XXXX,Social Sciences Requirements,3,5
+civil_engineering,standard,2,4,CIVL 210,Statistical Methods for the Built Environment,3,5
+civil_engineering,standard,2,4,ARHG 107,Human Rights,2,5
+civil_engineering,standard,2,4,ENGR 202,Engineering Mathematics,3,5
+civil_engineering,standard,2,4,ENGR 205,Multidisciplinary Research Methods,2,5
+civil_engineering,standard,2,4,CIVL 121,Computer Graphics for the Built Environment,3,5
+civil_engineering,standard,3,5,CIVL 218,Surveying for Civil Engineering and Construction,3,5
+civil_engineering,standard,3,5,MECH 241,Engineering Materials,2,5
+civil_engineering,standard,3,5,MECH 241L,Engineering Materials Laboratory,1,5
+civil_engineering,standard,3,5,CIVL 302,Mechanics of Materials,3,5
+civil_engineering,standard,3,5,CIVL 302L,Mechanics of Materials Laboratory,1,5
+civil_engineering,standard,3,5,ENGR 342,Engineering Economic Analysis,3,5
+civil_engineering,standard,3,5,ENGR 401,Entrepreneurship for Engineers,2,5
+civil_engineering,standard,3,5,CIVL 330,Construction Engineering and Management,3,5
+civil_engineering,standard,3,6,CIVL 303,Engineering Geology,3,5
+civil_engineering,standard,3,6,CIVL 321,Structural Analysis I,3,5
+civil_engineering,standard,3,6,CIVL 355,Environmental Engineering,3,5
+civil_engineering,standard,3,6,MECH 451,Fluid Mechanics,3,5
+civil_engineering,standard,3,6,MECH 451L,Fluid Mechanics Laboratory,1,5
+civil_engineering,standard,3,6,XXXX,Professional Elective (1),3,5
+civil_engineering,standard,3,Summer,CIVL 406,Civil Engineering Internship,3,5
+civil_engineering,standard,4,7,CIVL 481,Transportation Engineering,3,5
+civil_engineering,standard,4,7,XXXX,Major Elective (1),3,5
+civil_engineering,standard,4,7,CIVL 499A,Engineering Design: Capstone Project I,2,5
+civil_engineering,standard,4,7,CIVL 421,Reinforced Concrete Design,3,5
+civil_engineering,standard,4,7,CIVL 462,Geotechnical Engineering,3,5
+civil_engineering,standard,4,7,CIVL 462L,Geotechnical Engineering Laboratory,1,5
+civil_engineering,standard,4,8,CIVL 499B,Engineering Design: Capstone Project II,2,5
+civil_engineering,standard,4,8,XXXX,Major Elective (2),3,5
+civil_engineering,standard,4,8,XXXX,Major Elective (3),3,5
+civil_engineering,standard,4,8,XXXX,Professional Elective (2),3,5
+civil_engineering,standard,4,8,CIVL 465,Foundation Engineering and Earth Retaining Structures,3,5
+civil_engineering,diploma,1,1,CIVL 218,Surveying for Civil Engineering and Construction,3,6
+civil_engineering,diploma,1,1,MECH 241,Engineering Materials,2,6
+civil_engineering,diploma,1,1,MECH 241L,Engineering Materials Laboratory,1,6
+civil_engineering,diploma,1,1,CIVL 302,Mechanics of Materials,3,6
+civil_engineering,diploma,1,1,CIVL 302L,Mechanics of Materials Laboratory,1,6
+civil_engineering,diploma,1,1,ENGR 205,Multidisciplinary Research Methods,2,6
+civil_engineering,diploma,1,1,ENGR 342,Engineering Economic Analysis,3,6
+civil_engineering,diploma,1,1,CIVL 330,Construction Engineering and Management,3,6
+civil_engineering,diploma,1,2,CIVL 303,Engineering Geology,3,6
+civil_engineering,diploma,1,2,CIVL 321,Structural Analysis I,3,6
+civil_engineering,diploma,1,2,CIVL 355,Environmental Engineering,3,6
+civil_engineering,diploma,1,2,ENGR 401,Entrepreneurship for Engineers,2,6
+civil_engineering,diploma,1,2,MECH 451,Fluid Mechanics,3,6
+civil_engineering,diploma,1,2,MECH 451L,Fluid Mechanics Laboratory,1,6
+civil_engineering,diploma,1,2,XXXX,Professional Elective 1,3,6
+civil_engineering,diploma,1,Summer,CIVL 406,Civil Engineering Internship,3,6
+civil_engineering,diploma,2,3,CIVL 481,Transportation Engineering,3,6
+civil_engineering,diploma,2,3,XXXX CIVL 499A,Major Elective 1 Engineering Design: Capstone Project I,2,6
+civil_engineering,diploma,2,3,CIVL 421,Reinforced Concrete Design,3,6
+civil_engineering,diploma,2,3,CIVL 462,Geotechnical Engineering,3,6
+civil_engineering,diploma,2,3,CIVL 462L,Geotechnical Engineering Laboratory,1,6
+civil_engineering,diploma,2,3,ARHG 106,Modern History of Bahrain,2,6
+civil_engineering,diploma,2,3,ARHG 107,Human Rights,2,6
+civil_engineering,diploma,2,4,CIVL 499B,Engineering Design: Capstone Project II,2,6
+civil_engineering,diploma,2,4,XXXX,Major Elective 2,3,6
+civil_engineering,diploma,2,4,XXXX,Major Elective 3,3,6
+civil_engineering,diploma,2,4,XXXX,Professional Elective 2,3,6
+civil_engineering,diploma,2,4,CIVL 465,Foundation Engineering and Earth Retaining Structures,3,6
+civil_engineering,diploma,2,4,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non-Arabic Speakers,3,6
+mechanical_engineering,standard,1,1,ENGL 101,Composition I,3,5
+mechanical_engineering,standard,1,1,UNSS 101,University Success,1,5
+mechanical_engineering,standard,1,1,COSC 101,Introduction to Computing,3,5
+mechanical_engineering,standard,1,1,MATH 153,Calculus I,4,5
+mechanical_engineering,standard,1,1,CHEM 101,Introductory Chemistry,3,5
+mechanical_engineering,standard,1,1,CHEM 101L,Introductory Chemistry Laboratory,1,5
+mechanical_engineering,standard,1,2,ENGL 102,Composition II,3,5
+mechanical_engineering,standard,1,2,ARHG 106,Modern History of Bahrain,2,5
+mechanical_engineering,standard,1,2,MATH 154,Calculus II,4,5
+mechanical_engineering,standard,1,2,PHYS 101,Principles of Physics I,3,5
+mechanical_engineering,standard,1,2,PHYS 101L,Principles of Physics I Laboratory,1,5
+mechanical_engineering,standard,1,2,XXXX,Art and Humanities Requirements,3,5
+mechanical_engineering,standard,1,2,ENGR 100,Introduction to Engineering,1,5
+mechanical_engineering,standard,2,3,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non-Arabic Speakers,3,5
+mechanical_engineering,standard,2,3,CIVL 200,Engineering Mechanics - Statics,3,5
+mechanical_engineering,standard,2,3,PHYS 102,Principles of Physics II,3,5
+mechanical_engineering,standard,2,3,PHYS 102L,Principles of Physics II Laboratory,1,5
+mechanical_engineering,standard,2,3,ENGR 105,Programming for Engineers,2,5
+mechanical_engineering,standard,2,3,MATH 252,Calculus III,4,5
+mechanical_engineering,standard,2,4,ENGR 202,Engineering Mathematics,3,5
+mechanical_engineering,standard,2,4,ELEC 204,Principles of Electrical Engineering,3,5
+mechanical_engineering,standard,2,4,MECH 101 102L,Solid Modeling I,3,5
+mechanical_engineering,standard,2,4,ARHG 107 102,Human Rights,2,5
+mechanical_engineering,standard,2,4,MECH 220,Engineering Mechanics - Dynamics,3,5
+mechanical_engineering,standard,2,4,ENGR 205,Multidisciplinary Research Methods,2,5
+mechanical_engineering,standard,2,4,XXXX,Professional Elective,3,5
+mechanical_engineering,standard,3,5,MECH 241,Engineering Materials,2,5
+mechanical_engineering,standard,3,5,MECH 241L,Engineering Materials Laboratory,1,5
+mechanical_engineering,standard,3,5,XXXX,Social and Behavioral Science Requirements,3,5
+mechanical_engineering,standard,3,5,MECH 313,Numerical Analysis of Engineering Systems,3,5
+mechanical_engineering,standard,3,5,ENGR 342,Engineering Economic Analysis,3,5
+mechanical_engineering,standard,3,5,CIVL 302,Mechanics of Materials,3,5
+mechanical_engineering,standard,3,5,ENGR 401,Entrepreneurship for Engineers,2,5
+mechanical_engineering,standard,3,6,MECH 310,Introduction to Engineering Design,3,5
+mechanical_engineering,standard,3,6,MECH 350,Thermodynamics,3,5
+mechanical_engineering,standard,3,6,XXXX,Professional Elective 2,3,5
+mechanical_engineering,standard,3,6,XXXX,Major Elective 1,3,5
+mechanical_engineering,standard,3,6,MECH 451,Fluid Mechanics,3,5
+mechanical_engineering,standard,3,6,MECH 451L,Fluid Mechanics Laboratory,1,5
+mechanical_engineering,standard,3,Summer,MECH 406,Mechanical Engineering Internship,3,5
+mechanical_engineering,standard,4,7,XXXX,Major Elective 2,3,5
+mechanical_engineering,standard,4,7,MECH 458,Automatic Control Systems,2,5
+mechanical_engineering,standard,4,7,MECH 458L,Automatic Control Systems Laboratory,1,5
+mechanical_engineering,standard,4,7,MECH 453,Heat Transfer,3,5
+mechanical_engineering,standard,4,7,MECH 341,Manufacturing Processes,3,5
+mechanical_engineering,standard,4,7,MECH 314,Engineering Design: Mechanical Components,3,5
+mechanical_engineering,standard,4,7,MECH 499A,Mechanical Engineering Design: Capstone Project I,2,5
+mechanical_engineering,standard,4,8,MECH 490L,Mechanical And Thermal Systems Laboratory,1,5
+mechanical_engineering,standard,4,8,MECH 499B,Mechanical Engineering Design: Capstone Project II,2,5
+mechanical_engineering,standard,4,8,MECH 496,Advanced Machine Design,3,5
+mechanical_engineering,standard,4,8,MECH 498,Thermal Systems Analysis and Design,3,5
+mechanical_engineering,standard,4,8,XXXX,Major Elective 3 2.0,3,5
+mechanical_engineering,diploma,1,1,ARHG 106,Modern History of Bahrain,2,6
+mechanical_engineering,diploma,1,1,MECH 241,Engineering Materials,2,6
+mechanical_engineering,diploma,1,1,MECH 241L,Engineering Materials Laboratory,1,6
+mechanical_engineering,diploma,1,1,ENGR 342,Engineering Economic Analysis,3,6
+mechanical_engineering,diploma,1,1,MECH 313,Numerical Analysis of Engineering Systems,3,6
+mechanical_engineering,diploma,1,1,CIVL 302,Mechanics of Materials,3,6
+mechanical_engineering,diploma,1,1,ENGR 205,Multidisciplinary Research Methods,2,6
+mechanical_engineering,diploma,1,2,MECH 310,Introduction to Engineering Design,3,6
+mechanical_engineering,diploma,1,2,MECH 350,Thermodynamics,3,6
+mechanical_engineering,diploma,1,2,XXXX,Major Elective 1,3,6
+mechanical_engineering,diploma,1,2,XXXX,Professional Elective 1,3,6
+mechanical_engineering,diploma,1,2,MECH 451,Fluid Mechanics,3,6
+mechanical_engineering,diploma,1,2,MECH 451L,Fluid Mechanics Laboratory,1,6
+mechanical_engineering,diploma,1,2,ENGR 401,Entrepreneurship for Engineers,2,6
+mechanical_engineering,diploma,1,Summer,MECH 406,Mechanical Engineering Internship,3,6
+mechanical_engineering,diploma,2,3,XXXX,Major Elective 2,3,6
+mechanical_engineering,diploma,2,3,MECH 453,Heat Transfer,3,6
+mechanical_engineering,diploma,2,3,MECH 341,Manufacturing Processes,3,6
+mechanical_engineering,diploma,2,3,MECH 314,Engineering Design: Mechanical Components,3,6
+mechanical_engineering,diploma,2,3,MECH 499A,Mechanical Engineering Design: Capstone Project I,2,6
+mechanical_engineering,diploma,2,3,MECH 458,Automatic Control Systems,2,6
+mechanical_engineering,diploma,2,3,MECH 458L,Automatic Control Systems Laboratory,1,6
+mechanical_engineering,diploma,2,4,MECH 490L,Mechanical And Thermal Systems Laboratory,1,6
+mechanical_engineering,diploma,2,4,MECH 499B,Mechanical Engineering Design: Capstone Project II,2,6
+mechanical_engineering,diploma,2,4,XXXX,Professional Elective 2,3,6
+mechanical_engineering,diploma,2,4,MECH 496,Advanced Machine Design,3,6
+mechanical_engineering,diploma,2,4,MECH 498,Thermal Systems Analysis and Design,3,6
+mechanical_engineering,diploma,2,4,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non-Arabic Speakers,3,6
+mechanical_engineering,diploma,2,4,ARHG 107,Human Rights,2,6
+industrial_engineering,standard,1,1,CHEM 101,Introductory Chemistry,3,4
+industrial_engineering,standard,1,1,CHEM 101L,Introductory Chemistry Laboratory,1,4
+industrial_engineering,standard,1,1,COSC 101,Introduction to Computing,3,4
+industrial_engineering,standard,1,1,ENGL 101,Composition I,3,4
+industrial_engineering,standard,1,1,UNSS 101,University Success,1,4
+industrial_engineering,standard,1,1,MATH 153,Calculus I,4,4
+industrial_engineering,standard,1,2,ENGR 100,Introduction to Engineering,1,4
+industrial_engineering,standard,1,2,PHYS 101,Principles of Physics I,3,4
+industrial_engineering,standard,1,2,PHYS 101L,Principles of Physics I Laboratory,1,4
+industrial_engineering,standard,1,2,ENGL 102,Composition II,3,4
+industrial_engineering,standard,1,2,ARHG 106,Modern History of Bahrain,2,4
+industrial_engineering,standard,1,2,XXXX,Arts and Humanities Requirement,3,4
+industrial_engineering,standard,1,2,MATH 154,Calculus II,4,4
+industrial_engineering,standard,2,3,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non- Arabic Speakers,3,4
+industrial_engineering,standard,2,3,PHYS 102,Principles of Physics II,3,4
+industrial_engineering,standard,2,3,PHYS 102L,Principles of Physics II Laboratory,1,4
+industrial_engineering,standard,2,3,ENGR 105,Programming for Engineers,2,4
+industrial_engineering,standard,2,3,CIVL 200,Engineering Mechanics - Statics,3,4
+industrial_engineering,standard,2,3,MATH 252,Calculus III,4,4
+industrial_engineering,standard,2,4,MECH 101,Solid Modeling I,3,4
+industrial_engineering,standard,2,4,ARHG 107,Human Rights,2,4
+industrial_engineering,standard,2,4,ENGR 202,Engineering Mathematics,3,4
+industrial_engineering,standard,2,4,MECH 204,Thermofluids,2,4
+industrial_engineering,standard,2,4,MECH 204L,Thermofluids Laboratory,1,4
+industrial_engineering,standard,2,4,MATH 260,Probability and Statistics,4,4
+industrial_engineering,standard,2,4,ENGR 205,Multidisciplinary Research Methods,2,4
+industrial_engineering,standard,3,5,XXXX,Professional Elective 1,3,4
+industrial_engineering,standard,3,5,MECH 241,Engineering Materials,2,4
+industrial_engineering,standard,3,5,NDSE 301,Operations Research: Modeling,3,4
+industrial_engineering,standard,3,5,ENGR 342,Engineering Economic Analysis,3,4
+industrial_engineering,standard,3,5,COSC 390,Introduction to Machine Learning and Data Analytics,3,4
+industrial_engineering,standard,3,5,ENGR 401,Entrepreneurship for Engineers,2,4
+industrial_engineering,standard,3,6,NDSE 302,Stochastic and Probability Modeling,4,4
+industrial_engineering,standard,3,6,NDSE 306,Systems Simulation,3,4
+industrial_engineering,standard,3,6,NDSE 404,Design and Analysis of Experiments,3,4
+industrial_engineering,standard,3,6,NDSE 412,Facilities Design and Planning,3,4
+industrial_engineering,standard,3,6,NDSE 481,Safety Engineering,3,4
+industrial_engineering,standard,3,Summer,NDSE 406,Industrial Engineering Internship,3,4
+industrial_engineering,standard,4,7,NDSE 415,Supply Chain Management,3,4
+industrial_engineering,standard,4,7,NDSE 423,Quality Engineering,3,4
+industrial_engineering,standard,4,7,NDSE 499A,Engineering Design: Capstone Project I,2,4
+industrial_engineering,standard,4,7,XXXX,Social and Behavioral Science Requirements,3,4
+industrial_engineering,standard,4,7,XXXX,Major Elcetive 1,3,4
+industrial_engineering,standard,4,8,NDSE 499B,Engineering Design: Capstone Project II,2,4
+industrial_engineering,standard,4,8,XXXX,Major Elective 2,3,4
+industrial_engineering,standard,4,8,XXXX,2.0 Major Elective 3,3,4
+industrial_engineering,standard,4,8,XXXX,Professional Elective 2,3,4
+software_engineering,standard,1,1,ENGL 101,Composition I,3,4
+software_engineering,standard,1,1,MATH 153,Calculus I,4,4
+software_engineering,standard,1,1,XXXX,National Science Requirement,3,4
+software_engineering,standard,1,1,XXXX,National Science Requirement Laboratory,1,4
+software_engineering,standard,1,1,UNSS 101,University Success,1,4
+software_engineering,standard,1,1,COSC 101,Introduction to Computing,3,4
+software_engineering,standard,1,2,ENGL 102,Composition II,3,4
+software_engineering,standard,1,2,MATH 154,Calculus II,4,4
+software_engineering,standard,1,2,XXXX,National Science Requirement,3,4
+software_engineering,standard,1,2,XXXX,National Science Requirement Laboratory,1,4
+software_engineering,standard,1,2,COSC 102,Object-Oriented Programming,3,4
+software_engineering,standard,1,2,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non- Arabic Speakers,3,4
+software_engineering,standard,2,3,MATH 203,Discrete Mathematics,3,4
+software_engineering,standard,2,3,CMPE 270,Digital Systems,3,4
+software_engineering,standard,2,3,CMPE 270L,Digital Systems Laboratory,1,4
+software_engineering,standard,2,3,XXXX,Social and Behavioral Science Requirements,3,4
+software_engineering,standard,2,3,MATH 255,Introduction to Linear Algebra,3,4
+software_engineering,standard,2,3,COSC 125,Data Structure and Programming Techniques,3,4
+software_engineering,standard,2,4,MATH 260,Probability and Statistics,4,4
+software_engineering,standard,2,4,SWEN 320,Human Computer Interaction,2,4
+software_engineering,standard,2,4,CMPE 271,Computer Organization,3,4
+software_engineering,standard,2,4,ARHG 106,Modern History of Bahrain,2,4
+software_engineering,standard,2,4,CMPE 215,Communication Networks,3,4
+software_engineering,standard,2,4,ENGR 205,Multidisciplinary Research Methods,2,4
+software_engineering,standard,3,5,CYBR 310,Introduction to Cybersecurity,3,4
+software_engineering,standard,3,5,COSC 372,Operating Systems,3,4
+software_engineering,standard,3,5,COSC 372L,Operating Systems Laboratory,1,4
+software_engineering,standard,3,5,COSC 312,Design and Usage of Databases,3,4
+software_engineering,standard,3,5,SWEN 360,Software Design and Engineering,3,4
+software_engineering,standard,3,5,SWEN 360L,Software Design and Engineering Laboratory,1,4
+software_engineering,standard,3,5,ENGR 401,Entrepreneurship for Engineers,2,4
+software_engineering,standard,3,6,PHYS 102,Principles of Physics II,3,4
+software_engineering,standard,3,6,PHYS 102L,Principles of Physics II Laboratory,1,4
+software_engineering,standard,3,6,XXXX,Arts and Humanities Requirements,3,4
+software_engineering,standard,3,6,DSAI 310,Introduction to Data Science,3,4
+software_engineering,standard,3,6,SWEN 370,Software Requirements Engineering,3,4
+software_engineering,standard,3,6,XXXX,Major Elective 1,3,4
+software_engineering,standard,3,Summer,SWEN 406,Software Engineering Internship,3,4
+software_engineering,standard,4,7,COSC 485,Web Engineering,3,4
+software_engineering,standard,4,7,CYBR 460,Secure Software Design and Engineering,3,4
+software_engineering,standard,4,7,SWEN 499A,Software Engineering Design Project A,1,4
+software_engineering,standard,4,7,SWEN 470,Software Design and Architecture,3,4
+software_engineering,standard,4,7,XXXX,Major Elective 2,3,4
+software_engineering,standard,4,7,XXXX,Professional Elective 1,3,4
+software_engineering,standard,4,8,SWEN 460,Software Testing and Quality Assurance,3,4
+software_engineering,standard,4,8,SWEN 499B,Software Engineering Design Project B,3,4
+software_engineering,standard,4,8,SWEN 410L,Software Engineering Professional Certificate,1,4
+software_engineering,standard,4,8,ARHG 107,Human Rights,2,4
+software_engineering,standard,4,8,XXXX,Professional Elective 2,3,4
+software_engineering,standard,4,8,XXXX,Major Elective 3,3,4
+computer_engineering,standard,1,1,ENGL 101,Composition I,3,4
+computer_engineering,standard,1,1,UNSS 101,University Success,1,4
+computer_engineering,standard,1,1,COSC 101,Introduction to Computing,3,4
+computer_engineering,standard,1,1,MATH 153,Calculus I,4,4
+computer_engineering,standard,1,1,,Natural Science Requirement,3,4
+computer_engineering,standard,1,1,,Natural Science Lab Requirement,1,4
+computer_engineering,standard,1,2,ENGL 102,Composition II,3,4
+computer_engineering,standard,1,2,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non-Arabic Speakers,3,4
+computer_engineering,standard,1,2,MATH 154,Calculus II,4,4
+computer_engineering,standard,1,2,COSC 102,Object-Oriented Programming,3,4
+computer_engineering,standard,1,2,,Natural Science Requirement,3,4
+computer_engineering,standard,1,2,,Natural Science Lab Requirement,1,4
+computer_engineering,standard,2,3,COSC 125,Data Structure and Programming Techniques,3,4
+computer_engineering,standard,2,3,MATH 203,Discrete Mathematics,3,4
+computer_engineering,standard,2,3,CMPE 270,Digital Systems,3,4
+computer_engineering,standard,2,3,CMPE 270L,Digital Systems Laboratory,1,4
+computer_engineering,standard,2,3,MATH 255,Introduction to Linear Algebra,3,4
+computer_engineering,standard,2,4,MATH 260,Probability and Statistics,4,4
+computer_engineering,standard,2,4,CMPE 215,Communication Networks,3,4
+computer_engineering,standard,2,4,CMPE 271,Computer Organization,3,4
+computer_engineering,standard,2,4,ENGR 205,Multidisciplinary Research Methods,2,4
+computer_engineering,standard,2,4,ENGR 202,Engineering Mathematics,3,4
+computer_engineering,standard,3,5,PHYS 102,Principles of Physics II,3,4
+computer_engineering,standard,3,5,PHYS 102L,Principles of Physics II Laboratory,1,4
+computer_engineering,standard,3,5,COSC 372,Operating Systems,3,4
+computer_engineering,standard,3,5,COSC 372L,Operating Systems Laboratory,1,4
+computer_engineering,standard,3,5,COSC 312,Design and Usage of Databases,3,4
+computer_engineering,standard,3,5,SWEN 360,Software Design and Engineering,3,4
+computer_engineering,standard,3,5,ENGR 401,Entrepreneurship for Engineers,2,4
+computer_engineering,standard,3,6,ELEC 320,Circuit Analysis,3,4
+computer_engineering,standard,3,6,CMPE 470,Digital Circuits,3,4
+computer_engineering,standard,3,6,CMPE 412,Microprocessors,3,4
+computer_engineering,standard,3,6,XXXX,Arts and Humanities Requirements,3,4
+computer_engineering,standard,3,6,ARHG 107,Human Rights,2,4
+computer_engineering,standard,3,6,XXXX,Major Electives 1,3,4
+computer_engineering,standard,3,Summer,CMPE 406,Computer Engineering Internship,3,4
+computer_engineering,standard,4,7,CMPE 478,Embedded Systems Programming,3,4
+computer_engineering,standard,4,7,CMPE 499A,Engineering Design: Capstone Project I,1,4
+computer_engineering,standard,4,7,CMPE 410L,Computer Engineering Professional Certificate,1,4
+computer_engineering,standard,4,7,ARHG 106,Modern History of Bahrain,2,4
+computer_engineering,standard,4,7,XXXX,Professional Elective 1,3,4
+computer_engineering,standard,4,7,XXXX,Major Elective 2,3,4
+computer_engineering,standard,4,8,ELEC 330,Fundamentals of Engineering Electronics,3,4
+computer_engineering,standard,4,8,XXXX,Social and Behaviroal Science Requiremetns,3,4
+computer_engineering,standard,4,8,CMPE 499B,Engineering Design: Capstone Project II,3,4
+computer_engineering,standard,4,8,XXXX,Professional Elective 2,3,4
+computer_engineering,standard,4,8,XXXX,Major Elective 3,3,4
+computer_science,standard,1,1,ENGL 101,Composition I,3,5
+computer_science,standard,1,1,MATH 153,Calculus I,4,5
+computer_science,standard,1,1,XXXX,Natural Science Requirement,3,5
+computer_science,standard,1,1,XXXX,Natural Science Requirement Lab,1,5
+computer_science,standard,1,1,UNSS 101,University Success,1,5
+computer_science,standard,1,1,COSC 101,Introduction to Computing,3,5
+computer_science,standard,1,2,ENGL 102,Composition II,3,5
+computer_science,standard,1,2,MATH 154,Calculus II,4,5
+computer_science,standard,1,2,XXXX,Natural Science Requirement,3,5
+computer_science,standard,1,2,XXXX,Natural Science Requirement Lab,1,5
+computer_science,standard,1,2,COSC 102,Object-Oriented Programming,3,5
+computer_science,standard,1,2,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non-Arabic Speakers,3,5
+computer_science,standard,2,3,MATH 203,Discrete Mathematics,3,5
+computer_science,standard,2,3,CMPE 270,Digital Systems,3,5
+computer_science,standard,2,3,CMPE 270L,Digital Systems Laboratory,1,5
+computer_science,standard,2,3,XXXX,Social and Behavioral Science Requirements,3,5
+computer_science,standard,2,3,MATH 255,Introduction to Linear Algebra,3,5
+computer_science,standard,2,3,COSC 125,Data Structure and Programming Techniques,3,5
+computer_science,standard,2,4,MATH 260,Probability and Statistics,4,5
+computer_science,standard,2,4,ARHG 106,Modern History of Bahrain,2,5
+computer_science,standard,2,4,CMPE 271,Computer Organization,3,5
+computer_science,standard,2,4,COSC 248,Algorithms and Complexity,3,5
+computer_science,standard,2,4,CMPE 215,Communication Networks,3,5
+computer_science,standard,2,4,ENGR 205,Multidisciplinary Research Methods,2,5
+computer_science,standard,3,5,CYBR 310,Introduction to Cybersecurity,3,5
+computer_science,standard,3,5,COSC 372,Operating Systems,3,5
+computer_science,standard,3,5,COSC 372L,Operating Systems Laboratory,1,5
+computer_science,standard,3,5,COSC 312,Design and Usage of Databases,3,5
+computer_science,standard,3,5,SWEN 360,Software Design and Engineering,3,5
+computer_science,standard,3,5,SWEN 360L,Software Design and Engineering Laboratory,1,5
+computer_science,standard,3,5,ENGR 401,Entrepreneurship for Engineers,2,5
+computer_science,standard,3,6,ARHG 107,Human Rights,2,5
+computer_science,standard,3,6,XXXX,Arts and Humanitites Requirements,3,5
+computer_science,standard,3,6,COSC 210,Management Information Systems,3,5
+computer_science,standard,3,6,DSAI 310,Introduction to Data Science,3,5
+computer_science,standard,3,6,COSC 415,Cloud Computing,3,5
+computer_science,standard,3,Summer,COSC 406,Computer Science Internship,3,5
+computer_science,standard,4,7,COSC 485,Web Engineering,3,5
+computer_science,standard,4,7,COSC 499A,Computer Science Design Project A,1,5
+computer_science,standard,4,7,COSC 410L,Computer Science Professional Certificate,1,5
+computer_science,standard,4,7,XXXX,Major Elective 1,3,5
+computer_science,standard,4,7,XXXX,Major Elective 2,3,5
+computer_science,standard,4,7,XXXX,Professional Elective 1,3,5
+computer_science,standard,4,8,DSAI 465,Artificial Intelligence,3,5
+computer_science,standard,4,8,CMPE 467,Network Management,3,5
+computer_science,standard,4,8,COSC 499B,Computer Science Design Project B,3,5
+computer_science,standard,4,8,XXXX,Professional Elective 2,3,5
+computer_science,standard,4,8,XXXX,Major Elective 3,3,5
+computer_science,diploma,1,1,CMPE 215,Communication Networks,3,6
+computer_science,diploma,1,1,COSC 372,Operating Systems,3,6
+computer_science,diploma,1,1,COSC 372L,Operating Systems Laboratory,1,6
+computer_science,diploma,1,1,COSC 312,Design and Usage of Databases,3,6
+computer_science,diploma,1,1,SWEN 360,Software Design and Engineering,3,6
+computer_science,diploma,1,1,SWEN 360L,Software Design and Engineering Laboratory,1,6
+computer_science,diploma,1,1,ENGR 205,Multidisciplinary Research Methods,2,6
+computer_science,diploma,1,2,ARHG 107,Human Rights,2,6
+computer_science,diploma,1,2,CYBR 310,Introduction to Cybersecurity,3,6
+computer_science,diploma,1,2,COSC 210,Management Information Systems,3,6
+computer_science,diploma,1,2,ENGR 401,Entrepreneurship for Engineers,2,6
+computer_science,diploma,1,2,DSAI 310,Introduction to Data Science,3,6
+computer_science,diploma,1,2,COSC 415,Cloud Computing,3,6
+computer_science,diploma,1,Summer,COSC 406,Computer Science Internship,3,6
+computer_science,diploma,2,3,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non- Arabic Speakers,3,6
+computer_science,diploma,2,3,COSC 485,Web Engineering,3,6
+computer_science,diploma,2,3,COSC 499A,Computer Science Design Project A,1,6
+computer_science,diploma,2,3,COSC 410L,Computer Science Professional Certificate,1,6
+computer_science,diploma,2,3,,Major Elective 1,3,6
+computer_science,diploma,2,3,,Major Elective 2,3,6
+computer_science,diploma,2,3,,Professional Elective 1,3,6
+computer_science,diploma,2,4,ARHG 106,Modern History of Bahrain,2,6
+computer_science,diploma,2,4,DSAI 465,Artificial Intelligence,3,6
+computer_science,diploma,2,4,CMPE 467,Network Management,3,6
+computer_science,diploma,2,4,COSC 499B,Computer Science Design Project B,3,6
+computer_science,diploma,2,4,,Professional Elective 2,3,6
+computer_science,diploma,2,4,,Major Elective 3,3,6
+cybersecurity,standard,1,1,ENGL 101,Composition I,3,4
+cybersecurity,standard,1,1,UNSS 101,University Success,1,4
+cybersecurity,standard,1,1,COSC 101,Introduction to Computing,3,4
+cybersecurity,standard,1,1,MATH 153,Calculus I,4,4
+cybersecurity,standard,1,1,XXXX,Science Requirement,3,4
+cybersecurity,standard,1,1,XXXX,Science Lab Requirement,1,4
+cybersecurity,standard,1,2,ENGL 102,Composition II,3,4
+cybersecurity,standard,1,2,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non-Arabic Speakers,3,4
+cybersecurity,standard,1,2,MATH 154,Calculus II,4,4
+cybersecurity,standard,1,2,COSC 102,Object-Oriented Programming,3,4
+cybersecurity,standard,1,2,XXXX,Science Requirement,3,4
+cybersecurity,standard,1,2,XXXX,Science Lab Requirement,1,4
+cybersecurity,standard,2,3,COSC 125,Data Structure and Programming Techniques,3,4
+cybersecurity,standard,2,3,MATH 203,Discrete Mathematics,3,4
+cybersecurity,standard,2,3,CMPE 270,Digital Systems,3,4
+cybersecurity,standard,2,3,CMPE 270L,Digital Systems Laboratory,1,4
+cybersecurity,standard,2,3,MATH 255,Introduction to Linear Algebra,3,4
+cybersecurity,standard,2,3,XXXX,Social Science Requirements,3,4
+cybersecurity,standard,2,4,MATH 260,Probability and Statistics,4,4
+cybersecurity,standard,2,4,CMPE 215,Communication Networks,3,4
+cybersecurity,standard,2,4,CMPE 271,Computer Organization,3,4
+cybersecurity,standard,2,4,ENGR 205,Multidisciplinary Research Methods,2,4
+cybersecurity,standard,2,4,COSC 248,Algorithms and Complexity,3,4
+cybersecurity,standard,2,4,ARHG 106,Modern History of Bahrain,2,4
+cybersecurity,standard,3,5,CYBR 310,Introduction to Cybersecurity,3,4
+cybersecurity,standard,3,5,SWEN 360L,Software Design and Engineering Laboratory,1,4
+cybersecurity,standard,3,5,COSC 372,Operating Systems,3,4
+cybersecurity,standard,3,5,COSC 372L,Operating Systems Laboratory,1,4
+cybersecurity,standard,3,5,COSC 312,Design and Usage of Databases,3,4
+cybersecurity,standard,3,5,SWEN 360,Software Design and Engineering,3,4
+cybersecurity,standard,3,5,ENGR 401,Entrepreneurship for Engineers,2,4
+cybersecurity,standard,3,6,CYBR 362,Security Vulnerabilities and Threats,3,4
+cybersecurity,standard,3,6,CYBR 315,Network Security and Forensics Analysis,3,4
+cybersecurity,standard,3,6,CYBR 375,Cybercrime,3,4
+cybersecurity,standard,3,6,XXXX,Arts and Humanities Requirements,3,4
+cybersecurity,standard,3,6,ARHG 107,Human Rights,2,4
+cybersecurity,standard,3,6,XXXX,Major Electives 1,3,4
+cybersecurity,standard,3,Summer,CYBR 405,Cybersecurity Internship,3,4
+cybersecurity,standard,4,7,CYBR 460,Secure Software Design and Engineering,3,4
+cybersecurity,standard,4,7,CYBR 462,Information System Risk Management,3,4
+cybersecurity,standard,4,7,CYBR 470,Cryptography,3,4
+cybersecurity,standard,4,7,CYBR 495A,Cybersecurity Design Project A,1,4
+cybersecurity,standard,4,7,XXXX,Professional Elective 1,3,4
+cybersecurity,standard,4,7,XXXX,Major Elective 2,3,4
+cybersecurity,standard,4,8,CYBR 480,Security Standards and Audits,3,4
+cybersecurity,standard,4,8,CYBR 410L,Social and Behaviroal Science Requiremetns,1,4
+cybersecurity,standard,4,8,CYBR 495B,Cybersecurity Design Project B,3,4
+cybersecurity,standard,4,8,XXXX,Professional Elective 2,3,4
+cybersecurity,standard,4,8,XXXX,Major Elective 3,3,4
+data_science_ai,standard,1,1,ENGL 101,Composition I,3,4
+data_science_ai,standard,1,1,MATH 153,Calculus I,4,4
+data_science_ai,standard,1,1,XXXX,Natural Science Requirement,3,4
+data_science_ai,standard,1,1,XXXX,Natural Science Requirement Lab,1,4
+data_science_ai,standard,1,1,UNSS 101,University Success,1,4
+data_science_ai,standard,1,1,COSC 101,Introduction to Computing,3,4
+data_science_ai,standard,1,2,ENGL 102,Composition II,3,4
+data_science_ai,standard,1,2,MATH 154,Calculus II,4,4
+data_science_ai,standard,1,2,XXXX,Natural Science Requirement,3,4
+data_science_ai,standard,1,2,XXXX,Natural Science Requirement Lab,1,4
+data_science_ai,standard,1,2,COSC 102,Object-Oriented Programming,3,4
+data_science_ai,standard,1,2,104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non-Arabic Speakers,3,4
+data_science_ai,standard,2,3,MATH 203,Discrete Mathematics,3,4
+data_science_ai,standard,2,3,CMPE 270,Digital Systems,3,4
+data_science_ai,standard,2,3,CMPE 270L,Digital Systems Laboratory,1,4
+data_science_ai,standard,2,3,XXXX,Social and Behavioral Science Requirements,3,4
+data_science_ai,standard,2,3,MATH 255,Introduction to Linear Algebra,3,4
+data_science_ai,standard,2,3,COSC 125,Data Structure and Programming Techniques,3,4
+data_science_ai,standard,2,4,MATH 260,Probability and Statistics,4,4
+data_science_ai,standard,2,4,ARHG 106,Modern History of Bahrain,2,4
+data_science_ai,standard,2,4,CMPE 271,Computer Organization,3,4
+data_science_ai,standard,2,4,COSC 248,Algorithms and Complexity,3,4
+data_science_ai,standard,2,4,CMPE 215,Communication Networks,3,4
+data_science_ai,standard,2,4,ENGR 205,Multidisciplinary Research Methods,2,4
+data_science_ai,standard,3,5,DSAI 310,Introduction to Data Science,3,4
+data_science_ai,standard,3,5,COSC 372,Operating Systems,3,4
+data_science_ai,standard,3,5,COSC 372L,Operating Systems Laboratory,1,4
+data_science_ai,standard,3,5,COSC 312,Design and Usage of Databases,3,4
+data_science_ai,standard,3,5,SWEN 360,Software Design and Engineering,3,4
+data_science_ai,standard,3,5,SWEN 360L,Software Design and Engineering Laboratory,1,4
+data_science_ai,standard,3,5,ENGR 401,Entrepreneurship for Engineers,2,4
+data_science_ai,standard,3,6,ARHG 107,Human Rights,2,4
+data_science_ai,standard,3,6,XXXX,Arts and Humanities Requirements,3,4
+data_science_ai,standard,3,6,DSAI 370,Data Analytics Ethics,3,4
+data_science_ai,standard,3,6,CYBR 310,Introduction to Cybersecurity,3,4
+data_science_ai,standard,3,6,DSAI 380,Data Visualization,3,4
+data_science_ai,standard,3,6,DSAI 482,Big Data Technologies,3,4
+data_science_ai,standard,3,Summer,DSAI 406,Data Science Internship,3,4
+data_science_ai,standard,4,7,DSAI 465,Artificial Intelligence,3,4
+data_science_ai,standard,4,7,DSAI 499A,Data Science Design Project A,1,4
+data_science_ai,standard,4,7,DSAI 410L,Data Science Professional Certificate,1,4
+data_science_ai,standard,4,7,XXXX,Major Elective 1,3,4
+data_science_ai,standard,4,7,XXXX,Major Elective 2,3,4
+data_science_ai,standard,4,7,XXXX,Professional Elective 1,3,4
+data_science_ai,standard,4,8,DSAI 462,Advanced Computational Statistics,3,4
+data_science_ai,standard,4,8,DSAI 474,Computer Vision,3,4
+data_science_ai,standard,4,8,DSAI 499B,Data Science Design Project B,3,4
+data_science_ai,standard,4,8,XXXX,Professional Elective 2,3,4
+data_science_ai,standard,4,8,XXXX,Major Elective 3,3,4
+multimedia_design,standard,1,1,ENGL 101,Composition I,3,4
+multimedia_design,standard,1,1,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non-Arabic Speakers,3,4
+multimedia_design,standard,1,1,UNSS 101,University Success,1,4
+multimedia_design,standard,1,1,CMAD 110,Drawing I,3,4
+multimedia_design,standard,1,1,CMAD 111,Basic Design I,3,4
+multimedia_design,standard,1,1,XXXX,Arts and Humanities Requirements,3,4
+multimedia_design,standard,1,2,ENGL 102,Composition II,3,4
+multimedia_design,standard,1,2,ARHG 106,Modern History of Bahrain,2,4
+multimedia_design,standard,1,2,MATH 115 CMAD 210,Drawing II,3,4
+multimedia_design,standard,1,2,CMAD 205,Digital Media,3,4
+multimedia_design,standard,2,3,ENGL 205,Business Communication,3,4
+multimedia_design,standard,2,3,ARHG 107,Human Rights,2,4
+multimedia_design,standard,2,3,DSGN 201,Typography,3,4
+multimedia_design,standard,2,3,DSGN 221,Introduction to Multimedia,3,4
+multimedia_design,standard,2,3,CMAD 125,"History of Media, Art, and Design",3,4
+multimedia_design,standard,2,3,XXXX,Natural science lab requirement,1,4
+multimedia_design,standard,2,3,XXXX,Natural science requirement,3,4
+multimedia_design,standard,2,4,CMAD 211,Photography Techniques,3,4
+multimedia_design,standard,2,4,DSGN 344,Multimedia Design Studio I,3,4
+multimedia_design,standard,2,4,CMAD 331,Video Production,3,4
+multimedia_design,standard,2,4,DSGN 323,2D Animation and Motion Graphics,3,4
+multimedia_design,standard,2,4,CMAD 212,Basic Design II,3,4
+multimedia_design,standard,3,5,CMAD 311,UI/UX Design,3,4
+multimedia_design,standard,3,5,DSGN 352,Multimedia Design Studio II,6,4
+multimedia_design,standard,3,5,DSGN 341,3-D Computer Graphics,3,4
+multimedia_design,standard,3,5,XXXX,Major Elective,3,4
+multimedia_design,standard,3,6,DSGN 442,Multimedia Design Studio III,6,4
+multimedia_design,standard,3,6,XXXX,Free General Education,3,4
+multimedia_design,standard,3,6,,Major Elective 2,3,4
+multimedia_design,standard,3,6,,Professional Elective 1,3,4
+multimedia_design,standard,3,Summer,DSGN 405,Multimedia Design Internship,3,4
+multimedia_design,standard,4,7,CMAD 431,Entrepreneurship for Media and Design,3,4
+multimedia_design,standard,4,7,CMAD 401,Multimedia Research Methods,3,4
+multimedia_design,standard,4,7,XXXX,Professional Electives 2,3,4
+multimedia_design,standard,4,7,XXXX,Free General Education Elective 2,2,4
+multimedia_design,standard,4,7,XXXX,Professional Electives 3,3,4
+multimedia_design,standard,4,8,DSGN 490,Capstone Project,6,4
+multimedia_design,standard,4,8,XXXX,Free General Education Elective 3,3,4
+multimedia_design,standard,4,8,XXXX,Major Electives 3,3,4
+accounting_technology,standard,1,1,ENGL 101,Composition I,3,7
+accounting_technology,standard,1,1,ARHG 104/ARHG 101,Arabic for Arabic Speakers/Arabic for Non-Arabic Speakers,3,7
+accounting_technology,standard,1,1,MATH XXX,Math Requirement*,3,7
+accounting_technology,standard,1,1,UNSS 101,University Success,1,7
+accounting_technology,standard,1,1,ACCT 201,Introduction to Financial Accounting,3,7
+accounting_technology,standard,1,1,XXXX,Free General Education Elective I,3,7
+accounting_technology,standard,1,2,ENGL 102,Composition II,3,7
+accounting_technology,standard,1,2,ARHG 106,Modern History of Bahrain,2,7
+accounting_technology,standard,1,2,ARHG 107,Human Rights,2,7
+accounting_technology,standard,1,2,COSC 101,Introduction to Computing,3,7
+accounting_technology,standard,1,2,ACCT 202,Introduction to Managerial Accounting,3,7
+accounting_technology,standard,1,2,MATH 115,Introduction to Probability and Statistics,3,7
+accounting_technology,standard,2,3,XXXX,Natural Science Requirement,3,8
+accounting_technology,standard,2,3,XXXX,Natural Science Lab Requirement,1,8
+accounting_technology,standard,2,3,BUSN 101,Introduction to Business,3,8
+accounting_technology,standard,2,3,ACCT 315,Financial Reporting I,3,8
+accounting_technology,standard,2,3,ECON 201,Principles of Microeconomics,3,8
+accounting_technology,standard,2,3,MGMT 101,Principles of Management,3,8
+accounting_technology,standard,2,4,FINC 201,Essentials of Financial Analysis,3,8
+accounting_technology,standard,2,4,ECON 202,Principles of Macroeconomics,3,8
+accounting_technology,standard,2,4,MSYS 201,Principles of Management Information Systems,3,8
+accounting_technology,standard,2,4,XXXX,Free General Education Elective II,2,8
+accounting_technology,standard,2,4,ACCT 301,Performance Management I,3,8
+accounting_technology,standard,2,4,ENGL 205,Business Communication,3,8
+accounting_technology,standard,3,5,BUSN 301,Business Law,3,9
+accounting_technology,standard,3,5,MRKG 101,Principles of Marketing,3,9
+accounting_technology,standard,3,5,ACCT 316,Accounting Information System and Internal Control,3,9
+accounting_technology,standard,3,5,ACCT 330,Audit Principles and Procedures I,3,9
+accounting_technology,standard,3,5,XXXX,Arts and Humanities Requirement,3,9
+accounting_technology,standard,3,6,ACCT 318,ERP Financial Accounting and Controlling,3,9
+accounting_technology,standard,3,6,ACCT 320,Performance Management II,3,9
+accounting_technology,standard,3,6,MGMT 350,Business Ethics,3,9
+accounting_technology,standard,3,6,XXXX,Professional Elective I,3,9
+accounting_technology,standard,3,6,ACCT 430,Method and Practice of Computerized Audit,3,9
+accounting_technology,standard,3,Summer,ACCT 480,Accounting Internship,3,10
+accounting_technology,standard,4,7,BUSN 401,Business Research Methods,3,11
+accounting_technology,standard,4,7,ACCT 410,Taxation,3,11
+accounting_technology,standard,4,7,ACCT XXX,Major Elective I,3,11
+accounting_technology,standard,4,7,ACCT 431,Financial Reporting II,3,11
+accounting_technology,standard,4,7,XXXX,Professional Elective II,3,11
+accounting_technology,standard,4,8,XXXX,Major Elective II,3,11
+accounting_technology,standard,4,8,ACCT 440,Accounting and the Blockchain,3,11
+accounting_technology,standard,4,8,ACCT 445,Big Data Analytics in Accounting and Finance,3,11
+accounting_technology,standard,4,8,ACCT 499,Capstone Project,6,11

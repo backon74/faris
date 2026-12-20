@@ -11,6 +11,8 @@ RUN pip install --no-cache-dir .
 COPY backend/app ./app
 COPY backend/scripts ./scripts
 COPY data/glossary.csv ./data/glossary.csv
+COPY data/catalog ./data/catalog
+COPY data/sources/sources.csv data/sources/cuts.csv ./data/sources/
 
 RUN useradd --create-home faris
 USER faris
