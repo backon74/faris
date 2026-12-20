@@ -14,7 +14,7 @@ from app.pipeline.generator import AnswerGenerator
 from app.pipeline.understand import QuestionUnderstanding
 from app.services.auth import TokenVerifier
 from app.services.db import Database
-from app.services.embeddings import DeepInfraEmbedder, Embedder
+from app.services.embeddings import Embedder, hosted_embedder
 from app.services.speech import Speech
 
 API_PREFIX = "/api/v1"
@@ -41,8 +41,11 @@ def create_app(
             app.state.embedder = embedder or getattr(pipeline, "embedder", None)
         else:
             settings = await app.state.db.settings()
-            app.state.embedder = embedder or DeepInfraEmbedder(
-                config.deepinfra_api_key, settings["embedding_model"]
+            app.state.embedder = embedder or hosted_embedder(
+                config.deepinfra_api_key,
+                config.cloudflare_account_id,
+                config.cloudflare_api_token,
+                settings["embedding_model"],
             )
             claude = anthropic.AsyncAnthropic(api_key=config.anthropic_api_key or None)
             app.state.pipeline = Pipeline(

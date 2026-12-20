@@ -16,6 +16,9 @@ class Config(BaseSettings):
     # https://<project-ref>.supabase.co, for verifying sign-in tokens.
     supabase_url: str
     deepinfra_api_key: str = ""
+    # The same embedding model on Cloudflare, used when DeepInfra has no key.
+    cloudflare_account_id: str = ""
+    cloudflare_api_token: str = ""
     anthropic_api_key: str = ""
     # ElevenLabs (speech). Without a key, /speech answers 503 and the web app
     # reads answers with the browser's voice.

@@ -16,7 +16,7 @@
 | Backend | FastAPI (Python 3.12) in `backend/`, Docker, hosted on Render (starter instance, always on) | `render.yaml` in the repo root |
 | Database | Supabase Postgres 15+ with `pgvector`, `pg_trgm` | Migrations in `supabase/migrations/` |
 | Auth | Supabase Auth (email + password, magic link optional) | Staff roles in `user_roles`, copied into the JWT by a Custom Access Token hook; FastAPI verifies the JWT on every request |
-| Embeddings | BGE-M3 [20] through DeepInfra, model id `BAAI/bge-m3`, 1024 dimensions | OpenAI-compatible endpoint `https://api.deepinfra.com/v1/openai/embeddings`, called with the `openai` Python package; key in `DEEPINFRA_API_KEY`. Not `BAAI/bge-m3-multi` (different output, shorter input). Model id in `settings` (`embedding_model`) |
+| Embeddings | BGE-M3 [20] through DeepInfra, model id `BAAI/bge-m3`, 1024 dimensions | OpenAI-compatible endpoint `https://api.deepinfra.com/v1/openai/embeddings`, called with the `openai` Python package; key in `DEEPINFRA_API_KEY`. Without this key, the same model on Cloudflare Workers AI (`@cf/baai/bge-m3`, free daily allowance), with `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Not `BAAI/bge-m3-multi` (different output, shorter input). Model id in `settings` (`embedding_model`) |
 | Reranker | **Deferred to Semester 2 (COSC 499B).** Planned: `bge-reranker-v2-m3` (multilingual cross-encoder) through Pinecone Inference | DeepInfra's public reranker list does not include this model (checked 19 December 2026). Alternative to decide in Semester 2: Qwen3-Reranker-0.6B on DeepInfra (one provider for embeddings and reranking). The Semester 1 proof of concept runs without reranking (Section 6, step 4); model name in `settings` |
 | Language models | Claude API: small model for understanding and rewriting, larger model for answers | Model names in `settings`, never hard coded |
 | Speech | ElevenLabs: Scribe for speech to text, Eleven TTS for text to speech | One Arabic voice (Gulf sounding) and one English voice, chosen after a 10-question Gulf Arabic test |
@@ -28,7 +28,7 @@
 
 Accounts the team creates (agents cannot): Supabase, Anthropic and DeepInfra now (needed for the Semester 1 proof of concept); Vercel, Render, ElevenLabs, Expo and the reranker provider when their features are built. Keys go in each platform's secret settings and in local `.env` files that are git-ignored. Never commit a key.
 
-**Privacy notice (FR15) names every outside service that receives student text or audio:** Anthropic (Claude API), DeepInfra (embeddings), the reranker provider once reranking is added (Pinecone as planned), ElevenLabs (speech), and the hosts Supabase, Render and Vercel. All process data outside Bahrain (PDPL [25]).
+**Privacy notice (FR15) names every outside service that receives student text or audio:** Anthropic (Claude API), DeepInfra or Cloudflare (embeddings), the reranker provider once reranking is added (Pinecone as planned), ElevenLabs (speech), and the hosts Supabase, Render and Vercel. All process data outside Bahrain (PDPL [25]).
 
 **Time zone:** every "today" in this contract (current term, `log_date`) is computed in `Asia/Bahrain`.
 

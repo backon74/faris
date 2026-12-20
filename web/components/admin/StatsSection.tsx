@@ -143,7 +143,7 @@ export function StatsSection() {
                   <span>{day(to)}</span>
                 </div>
               </figure>
-              <div className={styles.scroll}>
+              <div className={styles.scroll} tabIndex={0} role="region" aria-label={s.chartTitle}>
                 <table className={styles.table}>
                   <thead>
                     <tr>
