@@ -12,7 +12,7 @@ keys+='|vc[a-z]_[A-Za-z0-9]{20,}'                                # Vercel
 keys+='|(gh[pousr]_|github_pat_)[A-Za-z0-9_]{20,}'               # GitHub
 keys+='|eyJ[A-Za-z0-9_-]{15,}\.eyJ[A-Za-z0-9_-]{15,}\.'          # signed tokens, older Supabase keys
 keys+='|postgres(ql)?://[^:@/[:space:]]+:[^@[:space:]]+@[^/[:space:]]*supabase\.'  # database password
-keys+='|(DEEPINFRA|ANTHROPIC|ELEVENLABS|RENDER)_API_KEY["'"'"']?[[:space:]]*[=:][[:space:]]*["'"'"']?[A-Za-z0-9_-]{20,}'
+keys+='|(DEEPINFRA|ANTHROPIC|ELEVENLABS|RENDER|CLOUDFLARE)_API_(KEY|TOKEN)["'"'"']?[[:space:]]*[=:][[:space:]]*["'"'"']?[A-Za-z0-9_-]{20,}'
 
 # Only the place is shown, never the key itself.
 places="$(git diff --cached --no-color --unified=0 --diff-filter=ACMR | awk '

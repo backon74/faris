@@ -33,7 +33,7 @@ The API connects to Postgres and then switches to `service_role`, so it has the 
 `POST /api/v1/chat` runs the steps of contract Section 6 in `app/pipeline/answer.py` and streams `state`, `meta`, `token` and `final` events.
 
 1. **Question Understanding** (`understand.py`): the small model (`small_model` setting) with structured output gives the language, the full question, `question_en`, the topic, details the student stated, a named term and a declined follow-up. If the call fails, the question is used as it is.
-2. **Fact Matcher** (`fact_matcher.py`): `match_facts` on the question's embedding, one fact per `fact_key` (the next `event_date`, else the current term), then `fact_threshold` and `fact_margin`. Falls back to `match_facts_trgm` when DeepInfra fails.
+2. **Fact Matcher** (`fact_matcher.py`): `match_facts` on the question's embedding, one fact per `fact_key` (the next `event_date`, else the current term), then `fact_threshold` and `fact_margin`. Falls back to `match_facts_trgm` when the embeddings service fails.
 3. **Hybrid Retriever** (`retriever.py`): one `hybrid_search` call (dense with the original question, full text with `question_en`).
 4. **Reranker** (`reranker.py`): Semester 1 pass-through of the top `passages_k`.
 5. **Evidence Gate** (`evidence_gate.py`): rules (a) to (d). Legal, visa, personal and out-of-scope questions are referred before any search.
@@ -65,6 +65,8 @@ Under `/api/v1/admin`, for the dashboard (contract Section 5). `staff_editor` an
 ```
 
 `ingest` can run again at any time. It updates rows in place and embeds a text again only when it has changed. See `data/README.md` for the files it reads.
+
+The embeddings use DeepInfra when `DEEPINFRA_API_KEY` has a value, and Cloudflare Workers AI otherwise. Both host BGE-M3. After changing from one to the other, run `.venv/bin/python -m scripts.ingest --embed-again`, so that the stored texts and the questions are embedded by the same service.
 
 ## The 20-question proof of concept
 
@@ -100,7 +102,7 @@ The database tests (ingest, pipeline, `db`, `/health/db`) need `TEST_DATABASE_UR
 | `app/services/logging.py` | Query Logger |
 | `app/services/db.py` | Connection pool, `staff_transaction`, cached `settings` table |
 | `app/services/auth.py` | Token checks and the `optional_user`, `require_student`, `require_staff`, `require_admin` dependencies |
-| `app/services/embeddings.py` | BGE-M3 on DeepInfra, and a fake embedder for tests |
+| `app/services/embeddings.py` | BGE-M3 on DeepInfra or Cloudflare, and a fake embedder for tests |
 | `scripts/collect.py` | Fetches the sources and saves their text in `data/sources/pages/` |
 | `scripts/chunking.py` | Splits a saved page into passages of up to 300 words under one heading |
 | `scripts/ingest.py` | Loads terms, offices, facts, question forms, documents and passages |

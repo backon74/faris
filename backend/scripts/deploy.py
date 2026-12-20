@@ -2,7 +2,7 @@
 
 The backend goes to Render and the web app to Vercel. Both get the code of
 main on GitHub, never the files of this computer, so a local .env file cannot
-be uploaded. The four secret values go from backend/.env straight to the
+be uploaded. The secret values go from backend/.env straight to the
 settings of the Render service. Vercel gets only the three public values. The
 Render API key is asked for, kept in memory, and not saved. No value is printed.
 """
@@ -27,7 +27,9 @@ RENDER = "https://api.render.com/v1"
 VERCEL = ["npx", "--yes", "vercel@69"]
 SERVICE = "faris-api"
 PROJECT = "faris-app"  # the backend accepts https://faris-*.vercel.app
-SECRETS = ["DATABASE_URL", "SUPABASE_URL", "DEEPINFRA_API_KEY", "ANTHROPIC_API_KEY"]
+SECRETS = ["DATABASE_URL", "SUPABASE_URL", "ANTHROPIC_API_KEY"]
+DEEPINFRA = ["DEEPINFRA_API_KEY"]
+CLOUDFLARE = ["CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN"]
 OPTIONAL = ["ELEVENLABS_API_KEY", "ELEVENLABS_VOICE_EN", "ELEVENLABS_VOICE_AR"]
 DEPLOY_MINUTES = 25
 POLL_SECONDS = 10
@@ -68,7 +70,8 @@ def site_names(domain: str) -> list[str]:
 def read_values() -> tuple[dict[str, str], dict[str, str]]:
     backend = dotenv_values(REPO / "backend" / ".env")
     web = dotenv_values(REPO / "web" / ".env.local")
-    secret = {key: backend.get(key) or "" for key in SECRETS}
+    embeddings = DEEPINFRA if backend.get("DEEPINFRA_API_KEY") else CLOUDFLARE
+    secret = {key: backend.get(key) or "" for key in SECRETS + embeddings}
     public = {
         key: web.get(key) or ""
         for key in ("NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY")

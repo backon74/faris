@@ -60,7 +60,15 @@ say "3 of 5  Keys (what you paste stays hidden, and is saved only on this comput
 ask backend/.env SUPABASE_URL "Supabase > Project Settings > Data API: the project URL, https://....supabase.co"
 ask web/.env.local NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY "Supabase > Project Settings > API Keys: the publishable key (sb_publishable_...)"
 ask backend/.env DATABASE_URL "Supabase > Connect > Session pooler: the address, with your database password in place of [YOUR-PASSWORD]"
-ask backend/.env DEEPINFRA_API_KEY "deepinfra.com > API keys"
+if ! grep -qE '^(DEEPINFRA_API_KEY|CLOUDFLARE_API_TOKEN)=.+' backend/.env; then
+  echo "The search model runs on DeepInfra (needs a balance) or on Cloudflare (free, no card)."
+  read -rp "  Type d for DeepInfra, or press Enter for Cloudflare: " host
+  [[ "$host" != [dD]* ]] || ask backend/.env DEEPINFRA_API_KEY "deepinfra.com > API keys"
+fi
+if ! grep -qE '^DEEPINFRA_API_KEY=.+' backend/.env; then
+  ask backend/.env CLOUDFLARE_API_TOKEN "dash.cloudflare.com > Workers AI > Use REST API > Create a Workers AI API Token"
+  ask backend/.env CLOUDFLARE_ACCOUNT_ID "The same page: Account ID"
+fi
 ask backend/.env ANTHROPIC_API_KEY "platform.claude.com > API keys"
 url="$(sed -n 's/^SUPABASE_URL=//p' backend/.env)"
 grep -qE '^NEXT_PUBLIC_SUPABASE_URL=.+' web/.env.local || echo "NEXT_PUBLIC_SUPABASE_URL=$url" >>web/.env.local

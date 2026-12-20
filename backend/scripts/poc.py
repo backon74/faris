@@ -12,7 +12,7 @@ write y or n in its "correct" column, then print the results table:
 --no-llm uses the question_en, topic and term_code columns in place of
 Question Understanding and stops before the Answer Generator. It checks the
 Fact Matcher, the Hybrid Retriever and the Evidence Gate, and needs
-DATABASE_URL and DEEPINFRA_API_KEY.
+DATABASE_URL and the key for the embeddings.
 
 Facts that are still drafts are never matched, so publish them first.
 """
@@ -124,16 +124,20 @@ async def no_llm() -> None:
     from app.pipeline.answer import Pipeline, today
     from app.pipeline.understand import SessionDetails, Understanding
     from app.services.db import Database
-    from app.services.embeddings import DeepInfraEmbedder
+    from app.services.embeddings import hosted_embedder
     from app.services.logging import LogEntry
 
     config = get_config()
     db = Database(config.database_url, config.database_role)
     await db.open()
     settings = await db.settings()
-    pipeline = Pipeline(
-        db, DeepInfraEmbedder(config.deepinfra_api_key, settings["embedding_model"]), None, None
+    embedder = hosted_embedder(
+        config.deepinfra_api_key,
+        config.cloudflare_account_id,
+        config.cloudflare_api_token,
+        settings["embedding_model"],
     )
+    pipeline = Pipeline(db, embedder, None, None)
     urls = {source["id"]: source["url"] for source in read_csv(DATA / "sources" / "sources.csv")}
     async with db.connection() as connection:
         terms = await (await connection.execute("select * from public.terms order by starts_on")).fetchall()

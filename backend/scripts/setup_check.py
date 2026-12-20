@@ -1,11 +1,12 @@
 """Checks used by ./setup.sh. Not meant to be run by hand.
 
-keys      the database, DeepInfra and Claude answer with the keys in backend/.env
+keys      the database, the embedding model and Claude answer with the keys in backend/.env
 database  exit code 0 when the migrations and the seed are already applied
 facts     how many facts are published
 admin     gives an account the admin role
 """
 
+import math
 import re
 import sys
 
@@ -18,6 +19,27 @@ from scripts.deploy import is_public_key
 SMALL_MODEL = "claude-haiku-5-5"
 
 
+# The similarity of each text to the first one, measured with BAAI/bge-m3
+# itself. The thresholds in the settings table only fit this model.
+MODEL_CHECK = [
+    ("When does add/drop end?", 1.0),
+    ("متى تنتهي فترة الحذف والإضافة؟", 0.786),
+    ("How can I pay my tuition?", 0.395),
+    ("Where is the library?", 0.378),
+]
+
+
+def check_model(vectors: list[list[float]]) -> None:
+    for vector, (_, expected) in zip(vectors, MODEL_CHECK, strict=True):
+        dot = sum(a * b for a, b in zip(vectors[0], vector, strict=True))
+        similarity = dot / (math.hypot(*vectors[0]) * math.hypot(*vector))
+        if abs(similarity - expected) > 0.05:
+            raise ValueError(
+                f"It answers, but not like BGE-M3 ({similarity:.2f}, expected {expected:.2f}), so Faris could "
+                "choose wrong facts. Do not go on with it"
+            )
+
+
 def connect() -> psycopg.Connection:
     return psycopg.connect(get_config().database_url, connect_timeout=15, autocommit=True)
 
@@ -28,7 +50,8 @@ def reason(error: Exception) -> str:
     text = (str(error).strip().splitlines() or [type(error).__name__])[0]
     password = config.database_url.split("://")[-1].rsplit("@", 1)[0].partition(":")[2]
     parts = [part for part in re.split(r"[^A-Za-z0-9]+", password) if len(part) > 2]
-    for value in (password, config.anthropic_api_key, config.deepinfra_api_key, *parts):
+    keys = (config.anthropic_api_key, config.deepinfra_api_key, config.cloudflare_api_token)
+    for value in (password, *keys, *parts):
         if value:
             text = text.replace(value, "***")
     return text[:200]
@@ -37,7 +60,7 @@ def reason(error: Exception) -> str:
 def keys() -> int:
     import anthropic
 
-    from app.services.embeddings import DeepInfraEmbedder
+    from app.services.embeddings import hosted_embedder
 
     config = get_config()
     web = dotenv_values(BACKEND.parent / "web" / ".env.local")
@@ -51,8 +74,11 @@ def keys() -> int:
     def database() -> None:
         connect().close()
 
-    def deepinfra() -> None:
-        DeepInfraEmbedder(config.deepinfra_api_key).embed(["hello"])
+    def embeddings() -> None:
+        embedder = hosted_embedder(
+            config.deepinfra_api_key, config.cloudflare_account_id, config.cloudflare_api_token
+        )
+        check_model(embedder.embed([text for text, _ in MODEL_CHECK]))
 
     def claude() -> None:
         anthropic.Anthropic(api_key=config.anthropic_api_key).messages.create(
@@ -62,7 +88,9 @@ def keys() -> int:
     failed = False
     for name, key, check in (
         ("Supabase database", "DATABASE_URL", database),
-        ("DeepInfra", "DEEPINFRA_API_KEY", deepinfra),
+        ("DeepInfra", "DEEPINFRA_API_KEY", embeddings)
+        if config.deepinfra_api_key
+        else ("Cloudflare", "CLOUDFLARE_API_TOKEN (or CLOUDFLARE_ACCOUNT_ID)", embeddings),
         ("Claude", "ANTHROPIC_API_KEY", claude),
     ):
         try:

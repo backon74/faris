@@ -4,7 +4,7 @@ Knowledge Base.
     python -m scripts.ingest                  # facts, offices, terms and documents
     python -m scripts.ingest --skip-documents  # only the CSV files in data/facts
 
-Reads DATABASE_URL and DEEPINFRA_API_KEY from the environment or backend/.env.
+Reads DATABASE_URL and DEEPINFRA_API_KEY (or the two CLOUDFLARE_ values) from the environment or backend/.env.
 Safe to run again: rows are updated in place, and texts are embedded again
 only when they change. Run from a terminal, it writes with no acting user,
 so audit_log rows have actor_id null (Section 4).
@@ -31,7 +31,13 @@ from urllib.parse import urlparse
 import psycopg
 from dotenv import load_dotenv
 
-from app.services.embeddings import DeepInfraEmbedder, Embedder, FakeEmbedder, to_pgvector
+from app.services.embeddings import (
+    DeepInfraEmbedder,
+    Embedder,
+    FakeEmbedder,
+    hosted_embedder,
+    to_pgvector,
+)
 from scripts.chunking import chunk_markdown
 
 REPO = Path(__file__).resolve().parents[2]
@@ -343,7 +349,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--fake-embeddings",
         action="store_true",
-        help="deterministic vectors instead of DeepInfra; for tests on a local database only",
+        help="deterministic vectors instead of the real model; for tests on a local database only",
+    )
+    parser.add_argument(
+        "--embed-again",
+        action="store_true",
+        help="embed every text again, after changing between DeepInfra and Cloudflare",
     )
     args = parser.parse_args(argv)
 
@@ -356,10 +367,15 @@ def main(argv: list[str] | None = None) -> int:
             parser.error("--fake-embeddings only works with a local database")
         embedder: Embedder = FakeEmbedder()
     else:
-        api_key = os.environ.get("DEEPINFRA_API_KEY")
-        if not api_key:
-            parser.error("DEEPINFRA_API_KEY is not set (backend/.env or the environment)")
-        embedder = DeepInfraEmbedder(api_key)
+        keys = [
+            os.environ.get(name) or ""
+            for name in ("DEEPINFRA_API_KEY", "CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN")
+        ]
+        if not keys[0] and not all(keys[1:]):
+            parser.error(
+                "Set DEEPINFRA_API_KEY, or CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN, in backend/.env"
+            )
+        embedder = hosted_embedder(*keys)
 
     with psycopg.connect(database_url) as connection:
         if isinstance(embedder, DeepInfraEmbedder):
@@ -368,6 +384,9 @@ def main(argv: list[str] | None = None) -> int:
             ).fetchone()
             if setting and setting[0]:
                 embedder.model = setting[0]
+        if args.embed_again:
+            connection.execute("update public.fact_question_forms set embedding = null")
+            connection.execute("update public.passages set embedding_en = null")
         report = Ingest(connection, embedder).run(documents=not args.skip_documents)
     print(f"Done: {report}")
     return 0

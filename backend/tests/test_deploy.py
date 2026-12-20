@@ -30,7 +30,9 @@ def test_only_the_publishable_key_is_public(key: str, public: bool) -> None:
 def test_a_secret_key_in_the_web_app_stops_the_deploy(tmp_path, monkeypatch) -> None:
     (tmp_path / "backend").mkdir()
     (tmp_path / "web").mkdir()
-    (tmp_path / "backend" / ".env").write_text("".join(f"{key}=x\n" for key in deploy.SECRETS))
+    (tmp_path / "backend" / ".env").write_text(
+        "".join(f"{key}=x\n" for key in deploy.SECRETS + deploy.CLOUDFLARE)
+    )
     (tmp_path / "web" / ".env.local").write_text(
         "NEXT_PUBLIC_SUPABASE_URL=x\nNEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_secret_abc\n"
     )

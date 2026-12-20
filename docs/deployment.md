@@ -14,7 +14,8 @@ Only `main` goes online. Open a pull request for your branch, have it reviewed a
 |---|---|---|
 | [Supabase](https://supabase.com/dashboard) | New project, region Central EU (Frankfurt). Choose a database password with only letters and digits, and keep it | Free plan |
 | [Claude Console](https://platform.claude.com) | Add credit under Billing, keep auto-reload off, then create an API key | Prepaid credit |
-| [DeepInfra](https://deepinfra.com) | Add a balance, then create an API key | Prepaid or card |
+| [Cloudflare](https://dash.cloudflare.com) | Open Workers AI > Use REST API. Create a Workers AI API token, and copy the Account ID from the same page | Free, no card |
+| [DeepInfra](https://deepinfra.com) | Only if you prefer it to Cloudflare: add a balance, then create an API key | Prepaid or card |
 | [Render](https://dashboard.render.com) | Sign up, then create an API key in Account Settings | Free plan, may ask for a card |
 | [Vercel](https://vercel.com/signup) | Sign up with the Hobby plan | Free |
 
@@ -29,7 +30,7 @@ git clone https://github.com/backon74/faris && cd faris
 ./setup.sh
 ```
 
-It asks for five values, says where to find each one, and checks them. If a key is wrong, delete its line in `backend/.env` and run `./setup.sh` again.
+It asks for each value, says where to find each one, and checks them. If a key is wrong, delete its line in `backend/.env` and run `./setup.sh` again.
 
 ## 5. Change two settings in Supabase
 
@@ -102,7 +103,7 @@ Use this when `./deploy.sh` cannot create something.
 
 - Language Docker, branch `main`, region Frankfurt, instance type Free. Leave the root directory empty.
 - Dockerfile path `./backend/Dockerfile`, health check path `/api/v1/health`.
-- Environment: copy `DATABASE_URL`, `SUPABASE_URL`, `DEEPINFRA_API_KEY` and `ANTHROPIC_API_KEY` from `backend/.env`. With your own domain, add `CORS_ORIGINS` with `["https://yourdomain.me","https://www.yourdomain.me"]`.
+- Environment: copy `DATABASE_URL`, `SUPABASE_URL`, `ANTHROPIC_API_KEY`, `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` (or `DEEPINFRA_API_KEY`) from `backend/.env`. With your own domain, add `CORS_ORIGINS` with `["https://yourdomain.me","https://www.yourdomain.me"]`.
 
 **Vercel:** Add New > Project, and import the repository.
 

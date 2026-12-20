@@ -98,7 +98,7 @@
       },
       {
         "title": "Your questions leave Bahrain",
-        "body": "Cloud AI providers process them: Anthropic writes answers, DeepInfra searches AUBH information, and ElevenLabs handles voice."
+        "body": "Cloud AI providers process them: Anthropic writes answers, DeepInfra or Cloudflare searches AUBH information, and ElevenLabs handles voice."
       },
       {
         "title": "We keep questions without your name",

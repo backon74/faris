@@ -57,12 +57,12 @@ This is our capstone project (COSC 499A/B) at the American University of Bahrain
 ./dev.sh --mock   # only the web app, on its mock API (no setup or keys needed)
 ```
 
-`./setup.sh` needs Node 22 and Python 3.12 or newer. It asks for five values, checks that they work, and saves them in `backend/.env` and `web/.env.local`, which git ignores. Run it again at any time: finished steps are skipped.
+`./setup.sh` needs Node 22 and Python 3.12 or newer. It asks for the values below, checks that they work, and saves them in `backend/.env` and `web/.env.local`, which git ignores. Run it again at any time: finished steps are skipped.
 
 | Value | Where it comes from |
 |---|---|
 | Project URL, publishable key, database address | A [Supabase](https://supabase.com) project. Each team member can use their own free project |
-| `DEEPINFRA_API_KEY` | [deepinfra.com](https://deepinfra.com), for the embeddings |
+| `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, or `DEEPINFRA_API_KEY` | The embeddings: [Cloudflare Workers AI](https://dash.cloudflare.com) (free, no card) or [DeepInfra](https://deepinfra.com) (needs a balance) |
 | `ANTHROPIC_API_KEY` | [platform.claude.com](https://platform.claude.com), for understanding questions and writing answers |
 
 `ELEVENLABS_*` in `backend/.env` is optional: without it the microphone is unavailable and answers are read with the browser's voice.
