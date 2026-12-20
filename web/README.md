@@ -41,7 +41,7 @@ The mock knows only the answers in `mocks/answers.ts`. For any other question it
 
 ## Connect the backend
 
-`./dev.sh` in the repository root starts the backend and this app together, already connected (see the root README). To connect by hand:
+`./dev.sh` in the repository root starts the backend and this app together, already connected (see [docs/setup.md](../docs/setup.md)). To connect by hand:
 
 1. Set `NEXT_PUBLIC_API_BASE_URL` in `.env.local`, for example `http://localhost:8000/api/v1`, and restart.
 2. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (see `.env.example`). With the real API, `lib/session.ts` signs in with Supabase Auth (email and password) and sends the access token to the backend; with the mock it signs in locally. No other file knows how sign-in works.
