@@ -24,6 +24,8 @@ EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 AMOUNT = re.compile(r"(?:BHD|BD)\s*([\d,]+(?:\.\d+)?)|([\d,]+(?:\.\d+)?)\s*(?:BHD|BD\b|دينار|د\.ب)")
 ARABIC_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩٬٫", "0123456789,.")
 
+NOT_FOUND = re.compile(r"(?:- )?(?:I couldn['’]t find|I could not find|لم أجد)\b", re.IGNORECASE)
+
 MAX_FREE_LINES = 2
 MAX_FREE_WORDS = 30
 # Words that make a claim about AUBH out of a friendly line.
@@ -66,8 +68,12 @@ def supported(line: str, passages: list[str]) -> bool:
 
 
 def free_kind(line: str) -> Kind | None:
+    if MARKER.search(line):
+        return None
     match = FREE.search(line)
-    return match.group(1).lower() if match and not MARKER.search(line) else None  # type: ignore[return-value]
+    if match:
+        return match.group(1).lower()  # type: ignore[return-value]
+    return "gap" if NOT_FOUND.match(line) else None  # the mark was forgotten
 
 
 def free_line(line: str) -> str | None:

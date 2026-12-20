@@ -61,6 +61,42 @@ def curriculum() -> list[dict[str, str]]:
     return rows
 
 
+FEE_ROW = re.compile(
+    r"^\|([^|]+)\|\s*(Bachelor of [^|]+?)\s*\|([^|]*BHD[^|]*)\|\s*(BHD [\d,]+)\s*\|", re.MULTILINE
+)
+
+
+def fee_passages(body: str) -> list[tuple[str, str, str]]:
+    """The fee table has a row for each program, and a search for one program
+    does not find a long table well. So each row is also a passage of its own:
+    (major, heading, text)."""
+
+    def same(name: str) -> str:
+        return name.replace("&", "and").lower()
+
+    by_name = {same(program["name"]): program for program in programs()}
+    found = []
+    for college, name, fees, total in FEE_ROW.findall(body):
+        program = by_name.get(same(name))
+        if program is None:
+            continue
+        lines = re.findall(r"\*\*([^*:]+):\*\*\s*(BHD [\d,]+)", fees)
+        resources = re.search(rf"\| Learning Resources Fee - {college.strip()[:14]}[^|]*\|\s*([\d,]+)", body)
+        found.append(
+            (
+                program["major"],
+                f"Tuition fees and cost of the {program['short_name']}",
+                f"The fees of the {program['name']} ({program['short_name']}), {college.strip()}:\n"
+                + "".join(f"- {label}: {amount}\n" for label, amount in lines)
+                + f"- Total program fees: {total}\n"
+                + (f"- Learning Resources Fee of the college: BHD {resources[1]}\n" if resources else "")
+                + "\nThe amounts are for 15 credit hours in a semester, at BHD 220 per credit hour. They can "
+                "differ when a student repeats courses or takes more or fewer credits.",
+            )
+        )
+    return found
+
+
 @lru_cache
 def titles() -> dict[str, str]:
     names: dict[str, str] = {}

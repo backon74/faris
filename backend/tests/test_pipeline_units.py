@@ -261,7 +261,24 @@ def test_a_question_about_a_major_keeps_places_for_the_pages_for_everyone():
 
     catalog = [passage(f"Catalog {n}", "finance") for n in range(8)]
     fees, gpa = passage("Fees", None), passage("GPA", None)
-    kept = retriever.with_general([*catalog, fees, gpa], 5)[:5]
+    kept = retriever.with_general([*catalog, gpa], [fees, gpa], 5)[:5]
     assert kept == [*catalog[:3], fees, gpa]
     # And the other way around: no major named, so the catalogs get three places at most.
     assert retriever.without_crowding([*catalog, fees]) == [*catalog[:3], fees]
+
+
+def test_a_line_that_says_what_is_missing_needs_no_mark():
+    line = "I couldn’t find a minor in Finance."
+    assert citation_checker.free_kind(line) == "gap"
+    assert citation_checker.free_line(line) == line
+    assert citation_checker.free_kind("لم أجد تخصصًا فرعيًا في المالية.") == "gap"
+    assert citation_checker.free_kind("There is no minor in Finance.") is None
+    assert citation_checker.free_line("I couldn't find it, but it costs BHD 50.") is None
+
+
+def test_the_pages_for_everyone_are_searched_without_the_major():
+    assert (
+        retriever.without_major("How much does the BBA in Finance program cost?")
+        == "How much does program cost?"
+    )
+    assert retriever.without_major("What is the late payment fee?") == "What is the late payment fee?"

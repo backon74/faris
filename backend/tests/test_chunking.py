@@ -12,7 +12,7 @@ def test_paragraphs_under_one_heading_are_kept_together():
 
 
 def test_a_heading_names_the_section_it_is_in():
-    chunks = chunk_markdown(f"# Attendance\n\n{LONG}\n\n## Excused Absence\n\n{LONG} Again.")
+    chunks = chunk_markdown(f"# Attendance\n\n{LONG}\n\n## Excused Absence\n\n{LONG * 4} Again.")
     assert [chunk.heading for chunk in chunks] == ["Attendance", "Attendance: Excused Absence"]
 
 
