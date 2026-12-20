@@ -31,7 +31,8 @@ echo "Node $(node -v), $("$python" --version)"
 say "2 of 5  Packages"
 [[ -x backend/.venv/bin/python ]] || "$python" -m venv backend/.venv
 (cd backend && .venv/bin/pip install -q --disable-pip-version-check -e ".[dev]")
-[[ -d web/node_modules ]] || npm --prefix web ci --no-fund --no-audit
+# npm ls fails when a package is missing or older than package.json asks for.
+npm --prefix web ls --depth=0 >/dev/null 2>&1 || npm --prefix web ci --no-fund --no-audit
 git config core.hooksPath .githooks 2>/dev/null || true   # stops commits that contain a key
 echo "Done"
 
