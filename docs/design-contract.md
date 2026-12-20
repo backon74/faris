@@ -389,7 +389,7 @@ Git: one branch per task (`hana/<topic>`, `hamza/<topic>`), pull request reviewe
 - PR4 due date: **[confirm]**.
 - Catalog of the year a student entered: Faris uses the newest catalog (2026-2027; Accounting & Technology 2025-2026) and names its year. Older catalogs are not loaded.
 - To ask AUBH: the prerequisites on page 74 and the study plan on page 76 of the Multimedia Design catalog, the student housing prices, and the most credits in a semester (18 or 19). See `data/README.md`.
-- The reranker has less to fix now that the right passage is among the best 10 for nearly every question. Compare its gain with its cost and waiting time before adding it in Semester 2 (Hana).
+- The reranker has little left to fix. Tested on 20 December 2026 with `bge-reranker-v2-m3` on the 40 fresh questions: with it the search reaches the answer for 35 (3 passages) and 38 (5 passages), without it for 32 and 37, and without it for 39 with the 10 passages we use. Decide in Semester 2 whether it is worth its cost and waiting time (Hana).
 - A limit on questions from guests, because every question costs credit.
 - Arabic and English ElevenLabs voices (after the Gulf Arabic test).
 - Apple Developer account: yes or no.
