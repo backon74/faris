@@ -29,7 +29,8 @@ Everything runs on the mock API, in English and Arabic (right to left).
 |---|---|
 | Notice | Shown before the first question (FR15). Read it again with "About this AI" in the chats panel |
 | Fact answer | "When does add/drop end?" |
-| Answer from documents | "How can I pay my tuition?" The text is streamed, and each number leads to its source |
+| Answer from documents | "How can I pay my tuition?" The text is streamed. With two or more documents, each number leads to its source |
+| Who Faris is | "Who is Faris?" |
 | Follow-up question | "How many credits do I need to graduate?" Tap a major, type one, or skip |
 | Referral | "Can I work part time on my student visa?" |
 | Error | Stop the server and ask a question |
@@ -46,7 +47,7 @@ The mock knows only the answers in `mocks/answers.ts`. For any other question it
 2. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (see `.env.example`). With the real API, `lib/session.ts` signs in with Supabase Auth (email and password) and sends the access token to the backend; with the mock it signs in locally. No other file knows how sign-in works.
 3. The backend allows requests from `localhost:3000` and the Vercel addresses (CORS), with the headers `Authorization` and `Content-Type`.
 
-"Create an account" on the sign-in screen calls Supabase sign-up. When the project requires email confirmation, the student confirms by email, then signs in.
+"Create an account" on the sign-in screen calls Supabase sign-up. When the project requires email confirmation, the student confirms by email, then signs in. The sign-in screen says what went wrong, and the full error is in the browser console. `NEXT_PUBLIC_SUPABASE_URL` is the project address; `/rest/v1/` at its end is ignored.
 
 The app follows Section 5 of the design contract (v4.1), and `tests/chat.spec.ts` checks it:
 

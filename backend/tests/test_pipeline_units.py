@@ -94,3 +94,40 @@ def test_markers_move_after_the_full_stop():
     assert tidy("Pay online [P1][P3]. ") == "Pay online. [P1][P3]"
     assert tidy("Pay online. [P1]") == "Pay online. [P1]"
     assert tidy("هل تقيم في البحرين [P1]؟") == "هل تقيم في البحرين؟ [P1]"
+
+
+def test_marks_the_web_app_cannot_draw_are_cleaned():
+    from app.pipeline.generator import tidy
+
+    assert tidy("* **Cash**: at the bank. [P1]") == "- **Cash**: at the bank. [P1]"
+    assert tidy("• Cash. [P1]") == "- Cash. [P1]"
+    assert tidy("## Pay online. [P1]") == "Pay online. [P1]"
+    assert tidy("Pay by **card. [P1]") == "Pay by card. [P1]"
+    assert tidy("**BHD 220** for each credit. [P1]") == "**BHD 220** for each credit. [P1]"
+
+
+def test_only_a_line_without_a_source_that_ends_with_a_colon_introduces():
+    assert citation_checker.only_introduces("You can also pay by:")
+    assert citation_checker.only_introduces("**Other ways:**")
+    assert not citation_checker.only_introduces("You can also pay by: [P1]")
+    assert not citation_checker.only_introduces("Tuition is BHD 220.")
+
+
+def test_every_topic_is_searched_answered_or_referred():
+    from typing import get_args
+
+    from app.pipeline.replies import REPLIES
+    from app.pipeline.understand import Topic
+
+    assert set(get_args(Topic)) == {"university"} | set(REPLIES) | evidence_gate.REFER_TOPICS
+    assert evidence_gate.REFER_TOPICS | {"unsure"} == set(referral.REASONS)
+    for texts in (*REPLIES.values(), *referral.REASONS.values()):
+        assert set(texts) == {"en", "ar"}
+
+
+def test_a_referral_names_the_office_unless_it_is_the_main_contact():
+    office = {"name_en": "Registrar’s Office", "name_ar": "مكتب التسجيل"}
+    assert referral.referral_sentence("unsure", office, "en").endswith("**Registrar’s Office**.")
+    assert referral.referral_sentence("unsure", office, "ar").endswith("**مكتب التسجيل**.")
+    main = {"name_en": referral.MAIN_CONTACT, "name_ar": "التواصل العام مع الجامعة"}
+    assert "main contact" not in referral.referral_sentence("visa", main, "en")

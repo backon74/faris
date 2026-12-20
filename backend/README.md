@@ -32,16 +32,16 @@ The API connects to Postgres and then switches to `service_role`, so it has the 
 
 `POST /api/v1/chat` runs the steps of contract Section 6 in `app/pipeline/answer.py` and streams `state`, `meta`, `token` and `final` events.
 
-1. **Question Understanding** (`understand.py`): the small model (`small_model` setting) with structured output gives the language, the full question, `question_en`, the topic, details the student stated, a named term and a declined follow-up. If the call fails, the question is used as it is.
+1. **Question Understanding** (`understand.py`): the small model (`small_model` setting) with structured output gives the language, the full question, `question_en`, the topic, details the student stated, a named term and a declined follow-up. A greeting, a thank you or a question about Faris gets its reply from `replies.py` and stops here. If the call fails, the question is used as it is.
 2. **Fact Matcher** (`fact_matcher.py`): `match_facts` on the question's embedding, one fact per `fact_key` (the next `event_date`, else the current term), then `fact_threshold` and `fact_margin`. Falls back to `match_facts_trgm` when the embeddings service fails.
 3. **Hybrid Retriever** (`retriever.py`): one `hybrid_search` call (dense with the original question, full text with `question_en`).
 4. **Reranker** (`reranker.py`): Semester 1 pass-through of the top `passages_k`.
 5. **Evidence Gate** (`evidence_gate.py`): rules (a) to (d). Legal, visa, personal and out-of-scope questions are referred before any search.
-6. **Answer Generator** (`generator.py`): the larger model (`large_model`) streams one sentence per line, each ending with `[P<n>]` markers, or `NO_ANSWER`. Server-side refusal fallback is on (`fallbacks: "default"`).
-7. **Citation Checker** (`citation_checker.py`): a sentence without a valid marker is never sent; the answer stops and ends as a referral (contract Section 5, Stopped answers).
+6. **Answer Generator** (`generator.py`): the larger model (`large_model`) streams a short direct answer, then a list with bold labels when it helps. Each line ends with `[P<n>]` markers, or the model writes `NO_ANSWER`. Server-side refusal fallback is on (`fallbacks: "default"`).
+7. **Citation Checker** (`citation_checker.py`): a line without a valid marker is never sent; the answer stops and ends as a referral (contract Section 5, Stopped answers).
 8. **Query Logger** (`services/logging.py`): `query_logs` (no user id, date only, contact details scrubbed), and `messages` rows for signed-in students.
 
-The referral office is the fact's office, else the office of the top passage's document, else the AUBH main contact. An office with no email, phone or helpdesk form is skipped. Follow-up questions and the referral and error sentences are in `referral.py`; their Arabic needs checking by a team member.
+The referral office is the fact's office, else the office of the top passage's document, else the AUBH main contact. An office with no email, phone or helpdesk form is skipped. Follow-up questions and the referral and error texts are in `referral.py`, and what Faris says about himself is in `replies.py`; their Arabic needs checking by a team member.
 
 ## Admin API
 

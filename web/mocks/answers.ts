@@ -148,8 +148,8 @@ const answers: MockAnswer[] = [
     path: "rag",
     matches: [/\bpay|tuition|\bfees?\b|أدفع|ادفع|دفع|الرسوم/i],
     answer: {
-      en: "The main way is online, in the Student Portal, with any major debit or credit card. [P1]\n\nYou can also pay in other ways:\n\n- Fawateer, in your bank’s app or BenefitPay. Choose Education, then American University of Bahrain. [P1]\n- A payment link that you ask the Finance Department for. [P1]\n- A bank transfer. Send the proof of payment to the Finance Department. [P1]\n- A card payment on campus, or a cash deposit at a Khaleeji Bank branch. [P1]\n\nAlways include your student ID and full name. Without them, the payment may not reach your account until it is checked. [P1]",
-      ar: "الطريقة الأساسية هي الدفع إلكترونيًا عبر بوابة الطالب بأي بطاقة خصم أو ائتمان رئيسية. [P1]\n\nويمكنك أيضًا الدفع بطرق أخرى:\n\n- خدمة فواتير في تطبيق مصرفك أو بنفت بي. اختر التعليم ثم الجامعة الأمريكية بالبحرين. [P1]\n- رابط دفع تطلبه من قسم المالية. [P1]\n- تحويل مصرفي، مع إرسال إثبات الدفع إلى قسم المالية. [P1]\n- الدفع بالبطاقة في الحرم الجامعي، أو الإيداع النقدي في أي فرع لمصرف Khaleeji Bank. [P1]\n\nاكتب دائمًا رقمك الجامعي واسمك الكامل. من دونهما قد لا يصل المبلغ إلى حسابك قبل التحقق منه. [P1]",
+      en: "Pay in the **Student Portal** with any major debit or credit card. [P1]\n\n- **Fawateer**: in your bank’s app or BenefitPay, choose Education, then American University of Bahrain. [P1]\n- **Payment link**: ask the Finance Department for one. [P1]\n- **Bank transfer**: send the proof of payment to the Finance Department. [P1]\n- **Card or cash**: by card on campus, or a cash deposit at any Khaleeji Bank branch. [P1]\n\nAlways include your **student ID** and **full name**, or the payment may reach your account late. [P1]",
+      ar: "ادفع عبر **بوابة الطالب** بأي بطاقة خصم أو ائتمان رئيسية. [P1]\n\n- **فواتير**: في تطبيق مصرفك أو بنفت بي، اختر التعليم ثم الجامعة الأمريكية بالبحرين. [P1]\n- **رابط دفع**: اطلبه من قسم المالية. [P1]\n- **تحويل مصرفي**: أرسل إثبات الدفع إلى قسم المالية. [P1]\n- **بطاقة أو نقدًا**: بالبطاقة في الحرم الجامعي، أو بإيداع نقدي في أي فرع لمصرف Khaleeji Bank. [P1]\n\nاكتب دائمًا **رقمك الجامعي** و**اسمك الكامل**، وإلا فقد يتأخر وصول المبلغ إلى حسابك. [P1]",
     },
     sources: ["payment"],
   },
@@ -177,6 +177,18 @@ const answers: MockAnswer[] = [
     referral: office("Admissions Office", "مكتب القبول", "https://support.aubh.edu.bh/support/form/admissions"),
   },
 ];
+
+// The same texts as backend/app/pipeline/replies.py.
+const aboutFaris: MockAnswer = {
+  id: "about-faris",
+  path: "fact",
+  matches: [/who (are you|is faris)|what can you (do|help)|من أنت|من انت|من هو فارس|منو (أنت|انت|فارس)/i],
+  answer: {
+    en: "I’m **Faris**, the AI assistant for AUBH students.\n\nAsk me in English or Arabic, and I’ll look for the answer in AUBH’s own documents. I can help with:\n\n- **Dates**: add/drop, withdrawal and final exams\n- **Money**: tuition and ways to pay\n- **Studies**: GPA rules, credits and programs\n- **The right office**: who to contact when you need a person\n\nI can make mistakes, so check the source under my answer before you decide anything important.",
+    ar: "أنا **فارس**، مساعد الذكاء الاصطناعي لطلبة الجامعة الأمريكية بالبحرين.\n\nاسألني بالعربية أو الإنجليزية، وسأبحث عن الإجابة في وثائق الجامعة نفسها. أستطيع مساعدتك في:\n\n- **المواعيد**: الحذف والإضافة والانسحاب والاختبارات النهائية\n- **الرسوم**: الرسوم الدراسية وطرق الدفع\n- **الدراسة**: المعدل والساعات المعتمدة والبرامج\n- **المكتب المناسب**: من تتواصل معه عندما تحتاج إلى موظف\n\nقد أخطئ أحيانًا، فراجع المصدر أسفل إجابتي قبل أي قرار مهم.",
+  },
+};
+answers.push(aboutFaris);
 
 const unknown: MockAnswer = {
   id: "unknown",

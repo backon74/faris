@@ -15,7 +15,8 @@ from pydantic import BaseModel
 
 from app.models.api import ChatFinal, ChatRequest, Followup, MetaEvent, Source, StateEvent, TokenEvent
 from app.pipeline import citation_checker, evidence_gate, fact_matcher, referral, reranker, retriever
-from app.pipeline.generator import NO_ANSWER, AnswerGenerator, Stopped
+from app.pipeline.generator import NO_ANSWER, AnswerGenerator, Stopped, separator
+from app.pipeline.replies import REPLIES
 from app.pipeline.types import PROFILE_FIELDS, AnswerLanguage, Passage, Profile, profile_missing
 from app.pipeline.understand import QuestionUnderstanding, Understanding
 from app.services.auth import User
@@ -50,6 +51,7 @@ class Outcome:
     followup: Followup | None = None
     office_id: UUID | None = None  # the referral office
     refer: bool = False
+    reason: str = "unsure"  # why, a key of referral.REASONS
     passages: list[Passage] = field(default_factory=list)  # kept passages, on the rag path
     general: bool = False  # answer for every case (the student declined a detail)
 
@@ -110,9 +112,12 @@ class Pipeline:
             if understanding.declined_field:
                 not_to_ask.add(understanding.declined_field)
 
+            if understanding.topic in REPLIES:
+                # A greeting or a question about Faris: a reply the team wrote, with no search.
+                outcome = Outcome(path="fact", answer=REPLIES[understanding.topic][language])
             # 5(a) first: no search is needed to refer legal, visa, personal or out of scope questions.
-            if understanding.topic in evidence_gate.REFER_TOPICS:
-                outcome = Outcome(path="referral", answer="", refer=True)
+            elif understanding.topic in evidence_gate.REFER_TOPICS:
+                outcome = Outcome(path="referral", answer="", refer=True, reason=understanding.topic)
             else:
                 outcome = await self.search_and_decide(
                     understanding, profile, not_to_ask, terms, day, settings, language, entry
@@ -206,10 +211,11 @@ class Pipeline:
         started: float,
         streamed: list[str],
     ) -> AsyncIterator[str]:
-        """6 and 7. Streams checked sentences; a failing sentence stops the
+        """6 and 7. Streams checked lines; a failing line stops the
         answer and turns it into a referral (Section 5, Stopped answers)."""
         passages = outcome.passages
         entry.models.append(settings["large_model"])
+        previous = None
         try:
             async for sentence in self.generator.sentences(
                 understanding.question, passages, language, outcome.general, settings["large_model"]
@@ -217,11 +223,14 @@ class Pipeline:
                 if not streamed and sentence.strip() == NO_ANSWER:
                     outcome.refer = True
                     break
+                if citation_checker.only_introduces(sentence):
+                    continue
                 if not citation_checker.check(sentence, len(passages)):
                     outcome.refer = True
                     entry.citation_failed = True
                     break
-                text = sentence if not streamed else " " + sentence
+                text = separator(previous, sentence) + sentence
+                previous = sentence
                 streamed.append(text)
                 if entry.first_token_ms is None:
                     entry.first_token_ms = elapsed_ms(started)
@@ -258,9 +267,7 @@ class Pipeline:
                 outcome.path = "referral"
                 referral_details = referral.to_referral(office, language)
                 if not outcome.answer:
-                    outcome.answer = referral.referral_sentence(
-                        office["name_en"], office["name_ar"], language
-                    )
+                    outcome.answer = referral.referral_sentence(outcome.reason, office, language)
         except Exception:
             log.exception("Could not load the referral office")
             outcome = Outcome(path="error", answer=referral.ERROR_ANSWER[language])

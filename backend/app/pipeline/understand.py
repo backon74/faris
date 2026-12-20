@@ -29,7 +29,9 @@ HISTORY_ITEMS = 8  # the last 4 turns, a question and an answer each
 ARABIC = re.compile(r"[؀-ۿ]")
 LATIN = re.compile(r"[A-Za-z]")
 
-Topic = Literal["university", "legal", "visa", "personal", "out_of_scope"]
+Topic = Literal[
+    "university", "about_faris", "greeting", "thanks", "legal", "visa", "personal", "out_of_scope"
+]  # fmt: skip
 
 
 # The same codes as the profile form (shared/i18n options), so a detail
@@ -78,7 +80,7 @@ For the student's latest message:
 - language: "en", "ar" or "mixed" (Arabic and English words together in one message).
 - question: the full question in the student's own language. If the message is a follow-up ("and for Spring?", "what about me?") or an answer to Faris's question, rewrite it as one standalone question using the conversation. Otherwise keep it as it is.
 - question_en: the same full question in plain English. Turn Gulf dialect and mixed Arabic-English into standard English, using the AUBH terms from the glossary below. If the question is already English, copy it.
-- topic: "university" for anything about studying at AUBH (admissions, fees, registration, calendar, courses, advising, campus, services, student life). "legal" for legal advice, "visa" for visas, residency permits and immigration, "personal" for health, emotional or private matters, "out_of_scope" for anything not about AUBH.
+- topic: "university" for AUBH itself and anything about studying there (admissions, fees, registration, calendar, courses, advising, campus, services, student life). "about_faris" when the student asks who or what Faris is, what Faris can do or how Faris works ("who are you?", "who is Faris", "what can you help me with?", "منو أنت؟"). "greeting" for a message that is only a greeting or small talk ("hi", "how are you?", "السلام عليكم"), "thanks" for a message that only thanks Faris or says goodbye. A greeting followed by a question takes the topic of the question. "legal" for legal advice, "visa" for visas, residency permits and immigration, "personal" for health, emotional or private matters, "out_of_scope" for anything else that is not about AUBH.
 - session_details: profile details the student states about themselves anywhere in the conversation (nationality, residency, major, year, commuting). Null for anything not stated. Never guess.
 - term_code: the code of the term the question names ("next semester", "Spring", "this summer", "الفصل الجاي"), chosen from the term list using today's date. Null when no term is named.
 - declined_field: when Faris's last message asked for a profile detail and the student refused or skipped it ("I'd rather not say", "just tell me"), that field. Otherwise null.
