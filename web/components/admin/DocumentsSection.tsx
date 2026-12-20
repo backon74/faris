@@ -161,7 +161,7 @@ export function DocumentsSection({ role, notify }: { role: StaffRole; notify: (t
           onClick={() =>
             editor.open(null, null, {
               status: "draft",
-              doc_type: "web_page",
+              doc_type: "page",
               last_verified: localDay(),
             })
           }
