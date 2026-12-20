@@ -6,11 +6,14 @@ facts     how many facts are published
 admin     gives an account the admin role
 """
 
+import re
 import sys
 
 import psycopg
+from dotenv import dotenv_values
 
-from app.config import get_config
+from app.config import BACKEND, get_config
+from scripts.deploy import is_public_key
 
 SMALL_MODEL = "claude-haiku-5-5"
 
@@ -20,7 +23,15 @@ def connect() -> psycopg.Connection:
 
 
 def reason(error: Exception) -> str:
-    return str(error).strip().splitlines()[0][:200]
+    """The first line of the error, without any key or part of the password."""
+    config = get_config()
+    text = (str(error).strip().splitlines() or [type(error).__name__])[0]
+    password = config.database_url.split("://")[-1].rsplit("@", 1)[0].partition(":")[2]
+    parts = [part for part in re.split(r"[^A-Za-z0-9]+", password) if len(part) > 2]
+    for value in (password, config.anthropic_api_key, config.deepinfra_api_key, *parts):
+        if value:
+            text = text.replace(value, "***")
+    return text[:200]
 
 
 def keys() -> int:
@@ -29,6 +40,13 @@ def keys() -> int:
     from app.services.embeddings import DeepInfraEmbedder
 
     config = get_config()
+    web = dotenv_values(BACKEND.parent / "web" / ".env.local")
+    if not is_public_key(web.get("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY") or ""):
+        print(
+            "The Supabase key in web/.env.local is not the publishable key. Visitors can read this value, so it"
+        )
+        print("must start with sb_publishable_ (never sb_secret_). Delete its line and run ./setup.sh again.")
+        return 1
 
     def database() -> None:
         connect().close()

@@ -32,6 +32,7 @@ say "2 of 5  Packages"
 [[ -x backend/.venv/bin/python ]] || "$python" -m venv backend/.venv
 (cd backend && .venv/bin/pip install -q --disable-pip-version-check -e ".[dev]")
 [[ -d web/node_modules ]] || npm --prefix web ci --no-fund --no-audit
+git config core.hooksPath .githooks 2>/dev/null || true   # stops commits that contain a key
 echo "Done"
 
 # ask FILE KEY "what it is": asks only when FILE has no value for KEY yet.
@@ -82,6 +83,7 @@ cat <<'TEXT'
 Two settings to change once in the Supabase dashboard:
   - Authentication > Sign In / Providers > Email: turn off "Confirm email", so a new account works at once.
   - Authentication > Hooks > Customize Access Token: turn on public.custom_access_token_hook (staff roles).
+To put Faris online: ./deploy.sh (docs/deployment.md).
 For the staff dashboard: create an account in the app, then run ./setup.sh --admin your@email
 and sign in again.
 TEXT

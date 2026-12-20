@@ -26,7 +26,7 @@ cp .env.example .env   # then fill in the values
 
 The API connects to Postgres and then switches to `service_role`, so it has the rights the contract gives the service role key: it bypasses RLS but cannot change `audit_log`. Staff writes go through `db.staff_transaction(actor_id)`. Sign-in tokens are checked against the project's JWKS (ES256). Guests send no token; a token that fails the checks gets 401.
 
-`Dockerfile` builds the image for Render: `docker build -f backend/Dockerfile -t faris-api .` from the repository root (the image needs `data/glossary.csv`).
+`Dockerfile` builds the image for Render: `docker build -f backend/Dockerfile -t faris-api .` from the repository root (the image needs `data/glossary.csv`). `./deploy.sh` creates and updates the Render service, see [docs/deployment.md](../docs/deployment.md).
 
 ## The answering pipeline
 

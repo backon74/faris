@@ -77,6 +77,19 @@ cd backend && .venv/bin/python -m scripts.check_facts "Your Name"
 
 The steps by hand are in [backend/README.md](backend/README.md), [supabase/README.md](supabase/README.md) and [web/README.md](web/README.md).
 
+### Put it online
+
+```bash
+./deploy.sh                 # backend on Render, web app on Vercel
+./deploy.sh yourdomain.me   # the same, with your own domain
+```
+
+Every step, from the accounts to the domain, is in [docs/deployment.md](docs/deployment.md).
+
+### Keys
+
+`./setup.sh` turns on a check that stops a commit with a key or an `.env` file in it (`.githooks/pre-commit`). To turn it on without the script: `git config core.hooksPath .githooks`.
+
 The web app keeps its mock API (`web/app/api/v1`, `web/mocks`) for `--mock`, the Playwright tests and demos without keys. `./dev.sh` points it at the backend through `NEXT_PUBLIC_API_BASE_URL`, so `.env.local` does not change.
 
 ## Team
